@@ -1,0 +1,7 @@
+# Vídeos originales sin comprimir: no se suben al repo
+originales/
+*.mov
+*.mxf
+encode.log
+.DS_Store
+Thumbs.db
