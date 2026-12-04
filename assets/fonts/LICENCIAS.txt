@@ -1,10 +1,5 @@
 Fuentes incluidas (subconjunto latino, formato WOFF):
 
-- Gillius ADF (gillius-boldcond.woff, gillius-cond.woff)
-  © Hirwen Harendal, Arkandis Digital Foundry. Licencia GPL-2.0+ con excepción de fuentes:
-  incrustar la fuente en un documento no hace que el documento quede bajo la GPL.
-  https://arkandis.tuxfamily.org/
-
 - Fira Sans (fira-regular.woff, fira-medium.woff)
   © The Mozilla Foundation, Telefonica S.A. SIL Open Font License 1.1.
   https://openfontlicense.org
