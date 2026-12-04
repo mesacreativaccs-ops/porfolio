@@ -6,16 +6,18 @@
 <title>Robert Arocha · Director de postproducción y editor de vídeo senior</title>
 <meta name="description" content="Porfolio de Robert Arocha, director de postproducción y editor de vídeo senior con más de 25 años en televisión: reality shows, concursos, programas musicales multicámara y documentales.">
 <meta name="theme-color" content="#3B3D40">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%233B3D40'/%3E%3Crect x='3' y='5' width='10' height='6' fill='%23F2B134'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://mesacreativaccs-ops.github.io/porfolio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Robert Arocha · Director de postproducción y editor de vídeo senior">
 <meta property="og:description" content="Más de 25 años editando televisión para Venevisión, Discovery Channel, TV Azteca, HBO y Sony.">
 <meta property="og:image" content="https://mesacreativaccs-ops.github.io/porfolio/assets/img/demo-reel-1280.jpg">
 <meta property="og:url" content="https://mesacreativaccs-ops.github.io/porfolio/">
-<link rel="preload" href="assets/fonts/gillius-boldcond.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/demo-reel-640.avif 640w, assets/img/demo-reel-1280.avif 1280w" imagesizes="(min-width: 960px) 60vw, 100vw" fetchpriority="high">
 <style>
+@font-face{font-family:"Anton";src:url(assets/fonts/anton.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Gillius Cond";src:url(assets/fonts/gillius-boldcond.woff) format("woff");font-weight:700;font-display:swap}
 @font-face{font-family:"Gillius Cond";src:url(assets/fonts/gillius-cond.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(assets/fonts/fira-regular.woff) format("woff");font-weight:400;font-display:swap}
@@ -67,8 +69,9 @@ a:hover{color:var(--tc)}
 /* Portada: el nombre como titular y el reel como monitor */
 .hero{display:grid;gap:2rem 3rem;grid-template-columns:1fr;grid-template-areas:"name" "mon" "text";padding-block:1.5rem 4rem}
 .h-name{grid-area:name}.h-text{grid-area:text}.hero .monitor{grid-area:mon}
+@media (min-width:960px){.hero h1{font-size:min(10.6vw,9.4rem)}}
 @media (min-width:960px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-areas:"name mon" "text mon";grid-template-rows:auto 1fr;row-gap:0}.hero .monitor{align-self:start}}
-.hero h1{font:700 clamp(4.5rem,13vw,10.5rem)/.82 var(--display);margin:0;letter-spacing:-.01em}
+.hero h1{font:400 clamp(4.75rem,26vw,9rem)/.9 "Anton","Impact","Arial Narrow",sans-serif;margin:0;letter-spacing:.01em;text-transform:uppercase}
 .hero h1 span{display:block}
 .role{font:400 clamp(1.35rem,2.4vw,1.75rem)/1.2 var(--display);margin:1.25rem 0 1.25rem;color:var(--text);max-width:22ch}
 .intro{color:var(--muted);margin:0;max-width:44ch}
@@ -134,11 +137,21 @@ h3:first-of-type{margin-top:0}
 .clip small{font-size:.75rem;display:block}
 .clip:not(.short) > b,.clip:not(.short) > small{overflow:hidden;text-overflow:ellipsis}
 .clip.tv{background:var(--clip-tv)}
+.clip.seg{white-space:normal;height:auto;min-height:3.3rem;font-size:.76rem;border-left:2px solid #2E3033}
+.clip.seg:nth-child(even){background:#93A3D2}
+.clip.seg b,.clip.seg small{overflow:visible;text-overflow:clip}
 .clip.proj{background:var(--clip-proj)}
 .clip.own{background:var(--clip-own)}
 .clip.edu{background:var(--clip-edu);overflow:visible}
 .clip .lbl-left{position:absolute;right:calc(100% + .5rem);top:.3rem;text-align:right;color:var(--text)}
 .clip.short{overflow:visible;background:none;color:var(--text);border-left:6px solid var(--clip-proj);padding-left:.4rem}
+.vene-tag{font:500 .85rem/1.2 var(--body);color:var(--text);border-top:2px solid var(--clip-tv);padding-top:.3rem;align-self:start}
+.vene{margin:2.5rem 0 0}
+.vene h3{margin:0 0 1rem}
+.vene ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.5rem}
+.vene li{border-top:3px solid var(--clip-tv);padding-top:.6rem}
+.vene .yrs{display:block;color:var(--tc);font-variant-numeric:tabular-nums;font-size:.9rem}
+.vene li span:last-child{color:var(--muted);font-size:.95rem}
 .highlights{columns:2 22rem;column-gap:3rem;margin:2.5rem 0 0;padding:0;list-style:none}
 .highlights li{break-inside:avoid;padding:.6rem 0;border-bottom:1px solid var(--line)}
 .highlights li span{display:block;color:var(--muted);font-size:.92rem}
@@ -347,7 +360,12 @@ footer p{margin:0}
         </li>
 
         <li class="track-name" style="grid-row:2 / span 2" data-i18n="trTv">Televisión</li>
-        <li class="clip tv" style="grid-row:2;grid-column:2 / 20"><b>Venevisión</b><small data-i18n="cVene">Editor de postproducción, 1987–2004</small></li>
+        <li class="clip tv seg" style="grid-row:2;grid-column:2 / 5" title="Venevisión: auxiliar de iluminación, 1987–1990"><b data-i18n="vs1">Iluminación</b><small>1987–90</small></li>
+        <li class="clip tv seg" style="grid-row:2;grid-column:5 / 8" title="Venevisión: operador de audio, programación en vivo, compaginación y edición de audio analógica, 1990–1993"><b data-i18n="vs2">Operador de audio</b><small>1990–93</small></li>
+        <li class="clip tv seg" style="grid-row:2;grid-column:8 / 13" title="Venevisión: edición de audio no lineal, banda internacional, foley y mezcla, 1993–1998"><b data-i18n="vs3">Audio no lineal y mezcla</b><small>1993–98</small></li>
+        <li class="clip tv seg" style="grid-row:2;grid-column:13 / 17" title="Venevisión: editor de vídeo en Avid Media Composer y dirección de postproducción, 1998–2002"><b data-i18n="vs4">Edición Avid y dirección</b><small>1998–2002</small></li>
+        <li class="clip tv seg" style="grid-row:2;grid-column:17 / 20" title="Venevisión: editor de postproducción, 2002–2004"><b data-i18n="vs5">Editor</b><small>2002–04</small></li>
+        <li class="vene-tag" style="grid-row:3;grid-column:2 / 20">Venevisión</li>
         <li class="clip tv" style="grid-row:2;grid-column:20 / 32"><b>MINTUR</b><small data-i18n="cMintur">Editor y asesor audiovisual, 2005–2016</small></li>
         <li class="clip tv" style="grid-row:3;grid-column:31 / 37"><b>Canal TLT</b><small data-i18n="cTlt">Postproducción, 2016–21</small></li>
 
@@ -367,6 +385,17 @@ footer p{margin:0}
 
         <li class="track-name" style="grid-row:9" data-i18n="trEdu">Formación</li>
         <li class="clip edu" style="grid-row:9;grid-column:40 / 42"><span class="lbl-left"><b>ESI, FOCYL</b><small data-i18n="cEdu">Fotografía y publicación web, 2025–26</small></span></li>
+      </ol>
+    </div>
+
+    <div class="vene">
+      <h3 data-i18n="veneTitle">Venevisión, 1987–2004: de la iluminación a la dirección de postproducción</h3>
+      <ol>
+        <li><span class="yrs">1987–1990</span><span data-i18n="vd1">Auxiliar de iluminación</span></li>
+        <li><span class="yrs">1990–1993</span><span data-i18n="vd2">Operador de audio en programación en vivo, compaginación de audio y edición de audio analógica</span></li>
+        <li><span class="yrs">1993–1998</span><span data-i18n="vd3">Edición de audio no lineal, banda internacional, postproducción de audio, foley y mezcla</span></li>
+        <li><span class="yrs">1998–2002</span><span data-i18n="vd4">Editor de vídeo en Avid Media Composer y dirección de postproducción</span></li>
+        <li><span class="yrs">2002–2004</span><span data-i18n="vd5">Editor de postproducción</span></li>
       </ol>
     </div>
 
@@ -487,7 +516,11 @@ footer p{margin:0}
     playPromo: "Play AI social media promo", tPromo: "AI social media promo", dPromo: "A vertical piece cut from AI-generated images, with on-screen text timed to the voice-over.", mVertical: "Vertical 9:16",
     playThunder: "Play Thunderbird ad", dThunder: "A vertical ad for a collectible model car, presented by an AI avatar made with HeyGen.",
     careerTitle: "Career", careerLede: "From 1987 to today, laid out like an edit timeline. On a phone, swipe sideways to move through it.", tlLabel: "Career timeline, 1987 to 2026",
-    trTv: "Television", cVene: "Post-production editor, 1987–2004", cMintur: "Editor and audiovisual advisor, 2005–2016", cTlt: "Post-production, 2016–21", cEdu: "Photography and web publishing, 2025–26",
+    trTv: "Television",
+    vs1: "Lighting", vs2: "Audio operator", vs3: "Nonlinear audio and mixing", vs4: "Avid editing and direction", vs5: "Editor",
+    veneTitle: "Venevisión, 1987–2004: from lighting to head of post-production",
+    vd1: "Lighting assistant", vd2: "Audio operator for live programming, audio assembly and analog audio editing", vd3: "Nonlinear audio editing, international audio track (M&E), audio post-production, foley and mixing",
+    vd4: "Video editor on Avid Media Composer and post-production direction", vd5: "Post-production editor", cMintur: "Editor and audiovisual advisor, 2005–2016", cTlt: "Post-production, 2016–21", cEdu: "Photography and web publishing, 2025–26",
     trProj: "Production companies and networks", cHbo: "2006, AXN and Sony", trOwn: "Own company", cVideo: "Managing director, 2016–2024", trEdu: "Training",
     hlLabel: "Selected programs",
     hRobinson: "Venevisión. Senior editor, seasons 1 (Caribbean) and 2 (Patagonia)", hRace: "Discovery Channel and Space. Senior editor, seasons 2 and 3",

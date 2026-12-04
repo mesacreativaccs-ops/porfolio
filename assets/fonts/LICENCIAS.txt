@@ -8,3 +8,7 @@ Fuentes incluidas (subconjunto latino, formato WOFF):
 - Fira Sans (fira-regular.woff, fira-medium.woff)
   © The Mozilla Foundation, Telefonica S.A. SIL Open Font License 1.1.
   https://openfontlicense.org
+
+- Anton (anton.woff)
+  © Vernon Adams. SIL Open Font License 1.1.
+  https://openfontlicense.org
