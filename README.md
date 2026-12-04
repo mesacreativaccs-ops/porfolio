@@ -28,7 +28,7 @@ Web estática de una sola página (`index.html`), en español e inglés, publica
 3. Ejecuta `tools/encode.sh h264` y después `tools/encode.sh av1`.
 4. Saca una portada, por ejemplo: `ffmpeg -ss 12 -i originales/nombre.mp4 -frames:v 1 assets/img/nombre-1280.jpg`.
 5. Copia una de las fichas `<figure class="work">` de `index.html` y cambia el nombre, los textos y la duración.
-6. Si creaste el `.webm`, añade el nombre a la lista `AV1` del script de `index.html`.
+6. Si creaste el `.webm`, añade el nombre a la lista `AV1` del script de `index.html`. Sube el `.webm` solo si pesa al menos un 20 % menos que el `.mp4`; si no, no compensa duplicarlo.
 
 ## Publicar
 

@@ -412,7 +412,7 @@ footer p{margin:0}
 (() => {
   /* Vídeos: AV1 en WebM para navegadores que lo decodifican, H.264 en MP4 para el resto. */
   const BASE = "assets/video/";
-  const AV1 = new Set([]); // vídeos con versión .webm (AV1)
+  const AV1 = new Set(["demo-reel", "proyecto-fotografico", "promo-rrss-ia", "thunderbird", "guaco", "neson-arrieta"]); // vídeos con versión .webm (AV1)
   let current = null;
   const canPreview = matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
