@@ -155,6 +155,18 @@ h3:first-of-type{margin-top:0}
 .vene li{border-top:3px solid var(--clip-tv);padding-top:.6rem}
 .vene .yrs{display:block;color:var(--tc);font-variant-numeric:tabular-nums;font-size:.9rem}
 .vene li span:last-child{color:var(--muted);font-size:.95rem}
+.group-intro{color:var(--muted);margin:0 0 1.75rem;max-width:72ch}
+.site{display:block;text-decoration:none;color:var(--text)}
+.site-card{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--tc);padding:1.5rem}
+.site-name{font:400 clamp(1.9rem,3.4vw,2.8rem)/1.05 var(--display);letter-spacing:.01em}
+.site-url{color:var(--tc);font-size:.92rem;margin-top:.5rem;overflow-wrap:anywhere}
+.site:hover .site-card{background:#36383b;border-color:var(--tc)}
+.site:hover{color:var(--text)}
+.site-text{display:block;padding-top:.9rem}
+.site-title{display:block;font:400 1.4rem/1.2 var(--display);letter-spacing:.015em;margin-bottom:.35rem}
+.site-desc{display:block;color:var(--muted);font-size:.98rem;max-width:58ch}
+.site .meta{display:flex;justify-content:space-between;gap:1rem;margin-top:.6rem;font-size:.9rem}
+.site .go{color:var(--tc);text-decoration:underline;text-underline-offset:.2em}
 .highlights{columns:2 22rem;column-gap:3rem;margin:2.5rem 0 0;padding:0;list-style:none}
 .highlights li{break-inside:avoid;padding:.6rem 0;border-bottom:1px solid var(--line)}
 .highlights li span{display:block;color:var(--muted);font-size:.92rem}
@@ -350,6 +362,27 @@ footer p{margin:0}
         </figcaption>
       </figure>
     </div>
+
+    <h3 data-i18n="grpWeb">Webs y apps</h3>
+    <p class="group-intro" data-i18n="webIntro">En 2026 sumé el desarrollo web a la postproducción con el módulo Publicación de páginas web (MF0952_2, FOCYL). Hoy diseño y publico páginas y apps con inteligencia artificial: genero y mantengo el código con Claude Code, monto apps con base de datos y acceso de usuarios en Lovable, controlo cada versión en GitHub y las publico en GitHub Pages, cuidando con Lighthouse que carguen rápido y sean accesibles. Este porfolio está hecho así.</p>
+    <div class="works">
+      <a class="site" href="https://mesacreativaccs.com/" target="_blank" rel="noopener">
+        <span class="site-card"><span class="site-name">Mesa Creativa</span><span class="site-url">mesacreativaccs.com</span></span>
+        <span class="site-text">
+          <span class="site-title" data-i18n="tMesa">Mesa Creativa, webs para negocios</span>
+          <span class="site-desc" data-i18n="dMesa">Mi estudio de webs para pequeños negocios de Caracas: catálogos y menús con pedidos por WhatsApp, reservas online, panel para actualizar precios desde el móvil y un asistente con IA que responde a los clientes.</span>
+          <span class="meta"><span data-i18n="mMesa">Diseño y desarrollo web</span><span class="go" data-i18n="goSite">Visitar la web</span></span>
+        </span>
+      </a>
+      <a class="site" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/" target="_blank" rel="noopener">
+        <span class="site-card"><span class="site-name" data-i18n="nCurso">Curso de publicación web con IA</span><span class="site-url">mesacreativaccs-ops.github.io/curso-publicacion-web</span></span>
+        <span class="site-text">
+          <span class="site-title" data-i18n="tCurso">Curso online de publicación de páginas web con IA</span>
+          <span class="site-desc" data-i18n="dCurso">18 módulos guiados para llevar una web de la idea a internet: crearla con Claude Code, versionarla con Git y GitHub, medirla con Lighthouse, protegerla y publicarla en GitHub Pages.</span>
+          <span class="meta"><span data-i18n="mCurso">Formación, 2026</span><span class="go" data-i18n="goCourse">Ver el curso</span></span>
+        </span>
+      </a>
+    </div>
   </section>
 
   <section id="trayectoria" class="wrap" aria-labelledby="t-career">
@@ -421,6 +454,7 @@ footer p{margin:0}
       <div><h3 data-i18n="sEdit">Edición</h3><ul><li>Avid Media Composer</li><li>Avid Symphony</li><li>Adobe Premiere Pro</li><li>Final Cut Pro</li></ul></div>
       <div><h3 data-i18n="sColor">Color y acabado</h3><ul><li>DaVinci Resolve</li><li>After Effects</li><li data-i18n="sQc">Control técnico de calidad</li></ul></div>
       <div><h3 data-i18n="sAudio">Audio</h3><ul><li>Pro Tools</li><li data-i18n="sMix">Mezcla y doblaje</li><li data-i18n="sLive">Audio en directo para TV</li></ul></div>
+      <div><h3 data-i18n="sWeb">Web</h3><ul><li>HTML y CSS</li><li>Claude Code</li><li>Lovable</li><li data-i18n="sGit">Git, GitHub y GitHub Pages</li><li data-i18n="sLh">Rendimiento con Lighthouse</li></ul></div>
       <div><h3 data-i18n="sImage">Imagen</h3><ul><li data-i18n="sPhoto">Fotografía profesional</li><li data-i18n="sLight">Iluminación para televisión</li><li data-i18n="sAi">IA aplicada a postproducción</li></ul></div>
     </div>
   </section>
@@ -531,6 +565,11 @@ footer p{margin:0}
     hVargas: "Documentary. National Journalism Prize", hSiglo: "Documentary. Monseñor Pellín Prize", hRuta: "Sun Channel. Reality show editing and post-production",
     toolsTitle: "Tools", toolsLede: "From cutting on Avid to final delivery, using AI where it saves time without lowering quality.",
     sEdit: "Editing", sColor: "Color and finishing", sQc: "Technical quality control", sAudio: "Audio", sMix: "Mixing and dubbing", sLive: "Live audio for TV",
+        grpWeb: "Websites and apps",
+    webIntro: "In 2026 I added web development to post-production through the Web Page Publishing module (MF0952_2, FOCYL). Today I design and publish websites and apps with AI: I generate and maintain the code with Claude Code, build apps with databases and user sign-in in Lovable, track every version in GitHub and publish on GitHub Pages, using Lighthouse to keep them fast and accessible. This portfolio was built the same way.",
+    tMesa: "Mesa Creativa, websites for businesses", dMesa: "My web studio for small businesses in Caracas: catalogs and menus with WhatsApp ordering, online bookings, a phone-friendly admin panel for prices, and an AI assistant that answers customers.", mMesa: "Web design and development", goSite: "Visit the site",
+    nCurso: "AI web publishing course", tCurso: "Online course: publishing websites with AI", dCurso: "18 guided modules that take a website from idea to online: build it with Claude Code, version it with Git and GitHub, measure it with Lighthouse, secure it and publish it on GitHub Pages.", mCurso: "Training, 2026", goCourse: "View the course",
+    sWeb: "Web", sGit: "Git, GitHub and GitHub Pages", sLh: "Performance with Lighthouse",
     sImage: "Image", sPhoto: "Professional photography", sLight: "Television lighting", sAi: "AI in post-production",
     contactTitle: "Contact", cPlace: "Valladolid, Spain", cLangs: "Spanish native, English B2",
     footer: "© 2026 Robert Arocha. Television excerpts belong to their networks and are shown as work samples.",
