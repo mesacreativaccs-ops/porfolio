@@ -157,12 +157,10 @@ h3:first-of-type{margin-top:0}
 .vene li span:last-child{color:var(--muted);font-size:.95rem}
 .group-intro{color:var(--muted);margin:0 0 1.75rem;max-width:72ch}
 .site{display:block;text-decoration:none;color:var(--text)}
-.site-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.25rem;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--tc);padding:1.25rem 1.5rem 0;overflow:hidden}
-.site-label{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:1.25rem;min-width:0}
-.phone{display:block;height:100%;aspect-ratio:9/17;border:6px solid #1d1e20;border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;background:#1d1e20}
-.phone img{width:100%;height:auto;display:block}
-.site-name{font:400 clamp(1.6rem,2.8vw,2.5rem)/1.05 var(--display);letter-spacing:.01em}
-.site-url{color:var(--tc);font-size:.92rem;margin-top:.5rem;overflow-wrap:anywhere}
+.site-card{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#45484c 0%,var(--panel) 70%);border:1px solid var(--line);border-left:6px solid var(--tc)}
+.phone{position:absolute;left:50%;bottom:0;height:86%;aspect-ratio:9/17;transform:translateX(-50%);border:6px solid #1d1e20;border-bottom:0;border-radius:20px 20px 0 0;overflow:hidden;background:#1d1e20;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.site-url{display:block;color:var(--tc);font-size:.9rem;margin:-.1rem 0 .45rem;overflow-wrap:anywhere}
 .site:hover .site-card{background:#36383b;border-color:var(--tc)}
 .site:hover{color:var(--text)}
 .site-text{display:block;padding-top:.9rem}
@@ -370,17 +368,19 @@ footer p{margin:0}
     <p class="group-intro" data-i18n="webIntro">En 2026 sumé el desarrollo web a la postproducción con el módulo Publicación de páginas web, cursado en los institutos de formación FOCYL y Training Consulting. Hoy diseño y publico páginas y apps con inteligencia artificial: páginas web con asistente de IA incorporado que atiende a los clientes.</p>
     <div class="works">
       <a class="site" href="https://mesacreativaccs.com/" target="_blank" rel="noopener">
-        <span class="site-card"><span class="site-label"><span class="site-name">Mesa Creativa</span><span class="site-url">mesacreativaccs.com</span></span><picture class="phone"><source type="image/avif" srcset="assets/img/mesa-creativa-web.avif"><img src="assets/img/mesa-creativa-web.jpg" width="360" height="680" alt="Portada de mesacreativaccs.com en un móvil" loading="lazy" decoding="async"></picture></span>
+        <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/mesa-creativa-web.avif"><img src="assets/img/mesa-creativa-web.jpg" width="360" height="680" alt="Portada de mesacreativaccs.com en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tMesa">Mesa Creativa, webs para negocios</span>
+          <span class="site-url">mesacreativaccs.com</span>
           <span class="site-desc" data-i18n="dMesa">Mi estudio de webs para pequeños negocios de Caracas: catálogos y menús con pedidos por WhatsApp, reservas online, panel para actualizar precios desde el móvil y un asistente con IA que responde a los clientes.</span>
           <span class="meta"><span data-i18n="mMesa">Diseño y desarrollo web</span><span class="go" data-i18n="goSite">Visitar la web</span></span>
         </span>
       </a>
       <a class="site" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/" target="_blank" rel="noopener">
-        <span class="site-card"><span class="site-label"><span class="site-name" data-i18n="nCurso">Curso de publicación web con IA</span><span class="site-url">mesacreativaccs-ops.github.io/curso-publicacion-web</span></span><picture class="phone"><source type="image/avif" srcset="assets/img/curso-web.avif"><img src="assets/img/curso-web.jpg" width="360" height="680" alt="Portada del curso de publicación web en un móvil" loading="lazy" decoding="async"></picture></span>
+        <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/curso-web.avif"><img src="assets/img/curso-web.jpg" width="360" height="680" alt="Portada del curso de publicación web en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tCurso">Curso online de publicación de páginas web con IA</span>
+          <span class="site-url">mesacreativaccs-ops.github.io/curso-publicacion-web</span>
           <span class="site-desc" data-i18n="dCurso">18 módulos guiados para llevar una web de la idea a internet: crearla con Claude Code, versionarla con Git y GitHub, medirla con Lighthouse, protegerla y publicarla en GitHub Pages.</span>
           <span class="meta"><span data-i18n="mCurso">Formación, 2026</span><span class="go" data-i18n="goCourse">Ver el curso</span></span>
         </span>
@@ -571,7 +571,7 @@ footer p{margin:0}
         grpWeb: "Websites and apps",
     webIntro: "In 2026 I added web development to post-production through the Web Page Publishing module, taken at the training institutes FOCYL and Training Consulting. Today I design and publish websites and apps with AI: websites with a built-in AI assistant that answers customers.",
     tMesa: "Mesa Creativa, websites for businesses", dMesa: "My web studio for small businesses in Caracas: catalogs and menus with WhatsApp ordering, online bookings, a phone-friendly admin panel for prices, and an AI assistant that answers customers.", mMesa: "Web design and development", goSite: "Visit the site",
-    nCurso: "AI web publishing course", tCurso: "Online course: publishing websites with AI", dCurso: "18 guided modules that take a website from idea to online: build it with Claude Code, version it with Git and GitHub, measure it with Lighthouse, secure it and publish it on GitHub Pages.", mCurso: "Training, 2026", goCourse: "View the course",
+    tCurso: "Online course: publishing websites with AI", dCurso: "18 guided modules that take a website from idea to online: build it with Claude Code, version it with Git and GitHub, measure it with Lighthouse, secure it and publish it on GitHub Pages.", mCurso: "Training, 2026", goCourse: "View the course",
     sWeb: "Web", sGit: "Git, GitHub and GitHub Pages", sLh: "Performance with Lighthouse",
     sImage: "Image", sPhoto: "Professional photography", sLight: "Television lighting", sAi: "AI in post-production",
     contactTitle: "Contact", cPlace: "Valladolid, Spain", cLangs: "Spanish native, English B2",
