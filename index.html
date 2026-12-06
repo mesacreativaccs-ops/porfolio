@@ -102,6 +102,8 @@ a:hover{color:var(--tc)}
 .player video{object-fit:contain;background:#000}
 .player .play{position:absolute;left:50%;top:50%;width:4.5rem;height:4.5rem;translate:-50% -50%;border-radius:50%;background:rgba(20,21,23,.72);border:2px solid var(--text);transition:background-color .15s,border-color .15s}
 .player .play::after{content:"";position:absolute;left:54%;top:50%;translate:-50% -50%;border-style:solid;border-width:.8rem 0 .8rem 1.3rem;border-color:transparent transparent transparent var(--text)}
+.monitor .player .play{left:1.25rem;top:auto;bottom:1.25rem;translate:none}
+@media (max-width:640px){.monitor .player .play{width:3rem;height:3rem;left:.6rem;bottom:.6rem}.monitor .player .play::after{border-width:.55rem 0 .55rem .9rem}}
 .player button:hover .play{background:var(--tc);border-color:var(--tc)}
 .player button:hover .play::after{border-left-color:#1d1e20}
 .player button:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
