@@ -293,6 +293,24 @@ footer p{margin:0}
       </figure>
     </div>
 
+    <h3 data-i18n="grpCorp">Vídeo corporativo</h3>
+    <p class="group-intro" data-i18n="corpIntro">Producción completa de principio a fin: planifico el rodaje, grabo con cámara réflex digital (DSLR), edito y hago la postproducción de imagen y sonido hasta la entrega final.</p>
+    <div class="works">
+      <figure class="work">
+        <div class="player" data-video="prodalva-bpm" data-preview style="--ar:852/480">
+          <button type="button" aria-label="Reproducir el vídeo corporativo de Buenas Prácticas de Manufactura de Alimentos Prodalva" data-i18n-aria="playProdalva">
+            <picture><source type="image/avif" srcset="assets/img/prodalva-bpm-640.avif 640w, assets/img/prodalva-bpm-852.avif 852w" sizes="(min-width: 800px) 45vw, 100vw"><img src="assets/img/prodalva-bpm-852.jpg" srcset="assets/img/prodalva-bpm-640.jpg 640w, assets/img/prodalva-bpm-852.jpg 852w" sizes="(min-width: 800px) 45vw, 100vw" width="852" height="480" alt="" loading="lazy" decoding="async"></picture>
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <figcaption>
+          <h4 data-i18n="tProdalva">Buenas Prácticas de Manufactura · Alimentos Prodalva</h4>
+          <p data-i18n="dProdalva">Vídeo de formación para el personal de una planta procesadora de alimentos: el protocolo de higiene paso a paso, desde los vestuarios y el lavado de manos hasta el trabajo en la línea y la hora del almuerzo. Lo produje, lo grabé con cámara DSLR, lo edité y lo postproduje.</p>
+          <div class="meta"><span data-i18n="mProdalva">Producción, cámara DSLR, edición y postproducción, 2015</span><span class="tc">9:13</span></div>
+        </figcaption>
+      </figure>
+    </div>
+
     <h3 data-i18n="grpMulti">Edición multicámara</h3>
     <div class="works">
       <figure class="work">
@@ -482,7 +500,7 @@ footer p{margin:0}
 (() => {
   /* Vídeos: AV1 en WebM para navegadores que lo decodifican, H.264 en MP4 para el resto. */
   const BASE = "assets/video/";
-  const AV1 = new Set(["demo-reel", "proyecto-fotografico", "promo-rrss-ia", "thunderbird", "guaco", "neson-arrieta"]); // vídeos con versión .webm (AV1)
+  const AV1 = new Set(["demo-reel", "proyecto-fotografico", "promo-rrss-ia", "thunderbird", "guaco", "neson-arrieta", "prodalva-bpm"]); // vídeos con versión .webm (AV1)
   let current = null;
   const canPreview = matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
@@ -547,6 +565,8 @@ footer p{margin:0}
     playReel: "Play demo reel", reelCaption: "Demo reel", chLabel: "Demo reel chapters", chMillo: "Who Wants to Be a Millionaire? (Mexico)",
     cta: "Email me", avail: "Available for new projects, in Valladolid or remote", netLead: "I have edited for", reelDur: "Running time 3 minutes 37 seconds",
     workTitle: "Work", workLede: "A selection of television, multicamera editing and personal projects. Each video only starts loading when you play it.",
+    grpCorp: "Corporate video", corpIntro: "End-to-end production: I plan the shoot, film on a DSLR camera, edit, and handle picture and sound post-production through to final delivery.",
+    playProdalva: "Play the Alimentos Prodalva Good Manufacturing Practices corporate video", tProdalva: "Good Manufacturing Practices · Alimentos Prodalva", dProdalva: "Training video for staff at a food-processing plant: the hygiene protocol step by step, from the locker rooms and hand washing to work on the line and the lunch break. I produced it, shot it on a DSLR camera, edited it and handled post-production.", mProdalva: "Production, DSLR camera, editing and post-production, 2015",
     grpTv: "Television", grpMulti: "Multicamera editing", grpOwn: "Personal projects and AI",
     playGuaco: "Play Guaco at Conciertos en Estudio Mata de Coco", dGuaco: "A studio concert shot with several cameras for a television music program. I led post-production.", mGuaco: "Head of post-production",
     playNeson: "Play Neson Arrieta at Conciertos en Estudio Mata de Coco", dNeson: "Another episode of the same music series, with the band playing live in the studio.", mNeson: "Head of post-production",
