@@ -1,0 +1,22 @@
+WEBVTT
+Kind: subtitles
+Language: es
+
+NOTE
+Subtítulos del demo reel (3:37). Guarda este archivo como UTF-8.
+Cada bloque: un número opcional, la línea de tiempos y una o dos líneas de texto.
+Formato de tiempo: hh:mm:ss.mmm --> hh:mm:ss.mmm
+Máximo dos líneas por subtítulo y unos 42 caracteres por línea.
+Si un subtítulo tapa un rótulo de la parte baja, añade al final de la
+línea de tiempos:  line:10%   (lo sube a la parte alta de la imagen).
+Ejemplo (bórralo cuando empieces):
+  00:00:01.600 --> 00:00:04.200
+  Bienvenidos a The Amazing Race.
+
+NOTE ── 00:00 The Amazing Race Latinoamérica ──
+
+NOTE ── 01:01 Robinson, la Gran Aventura ──
+
+NOTE ── 02:27 Cambia la Ruta ──
+
+NOTE ── 02:57 ¿Quién quiere ser millonario? ──

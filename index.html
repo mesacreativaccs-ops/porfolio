@@ -85,6 +85,7 @@ a:hover{color:var(--tc)}
 .chapters button:hover{background:#3a3c40}
 .chapters button:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
 .chapters .tc{display:block;color:var(--tc);font-variant-numeric:tabular-nums;font-size:.8rem}
+video::cue{background:rgba(0,0,0,.8);color:#fff;line-height:1.35}
 .networks{padding-block:0 1rem}
 .net-lead{font:500 1rem/1.4 var(--body);color:var(--muted);margin:0 0 .6rem}
 .networks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 2.2rem;font:700 clamp(1.5rem,2.6vw,2.1rem)/1.25 var(--display);color:var(--text)}
@@ -526,6 +527,14 @@ footer p{margin:0}
     v.innerHTML =
       (AV1.has(name) ? `<source src="${BASE}${name}.webm" type='video/webm; codecs="av01.0.08M.10, opus"'>` : "") +
       `<source src="${BASE}${name}.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>`;
+    /* Subtítulos (WebVTT) solo en el reel. Se activan desde el botón CC del reproductor. */
+    if (name === "demo-reel") {
+      v.crossOrigin = "anonymous"; // permite cargar la pista también desde la copia local con <base>
+      const tr = document.createElement("track");
+      tr.kind = "subtitles"; tr.srclang = "es"; tr.label = "Español";
+      tr.src = BASE + "demo-reel.es.vtt";
+      v.append(tr);
+    }
     btn.replaceWith(v);
     v.addEventListener("play", () => { if (current && current !== v) current.pause(); current = v; });
     return v;
