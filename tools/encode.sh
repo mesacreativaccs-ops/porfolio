@@ -23,6 +23,7 @@ JOBS=(
 "thunderbird|scale=720:1280:flags=lanczos|23|2.5M|33"
 "guaco|transpose=2|23|1.2M|33"
 "neson-arrieta|transpose=2|23|1.2M|33"
+"prodalva-bpm|null|24|0.9M|35"
 )
 
 for j in "${JOBS[@]}"; do
