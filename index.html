@@ -9,7 +9,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://mesacreativaccs-ops.github.io/porfolio/">
+<link rel="alternate" hreflang="es" href="https://mesacreativaccs-ops.github.io/porfolio/">
+<link rel="alternate" hreflang="en" href="https://mesacreativaccs-ops.github.io/porfolio/en/">
+<link rel="alternate" hreflang="x-default" href="https://mesacreativaccs-ops.github.io/porfolio/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Robert Arocha · Director de postproducción y editor de vídeo senior">
 <meta property="og:description" content="Más de 25 años editando televisión para Venevisión, Discovery Channel, TV Azteca, HBO y Sony.">
 <meta property="og:image" content="https://mesacreativaccs-ops.github.io/porfolio/assets/img/og-sala-v2.jpg">
@@ -61,7 +66,7 @@ a:hover{color:var(--tc)}
 .top a{text-decoration:none;font-weight:500}
 .top a:hover{text-decoration:underline}
 .brand{font:700 1.5rem/1 var(--display);letter-spacing:.01em}
-.lang{font:500 .95rem var(--body);background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .8rem;cursor:pointer}
+.lang{font:500 .95rem var(--body);background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
 .lang:hover{border-color:var(--tc)}
 @media (max-width:640px){.top nav{display:none}.timeline{grid-template-columns:6.5rem repeat(40,minmax(var(--yr),1fr));min-width:calc(40 * var(--yr) + 6.5rem)}.track-name{font-size:.8rem}}
 
@@ -204,7 +209,7 @@ footer p{margin:0}
   </nav>
   <div class="top-actions">
     <a class="cta" href="mailto:robertpostpro@gmail.com?subject=Proyecto%20de%20postproducci%C3%B3n" data-i18n="cta">Escríbeme</a>
-    <button class="lang" type="button" id="lang" lang="en">English</button>
+    <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </div>
 </header>
 
@@ -575,72 +580,8 @@ footer p{margin:0}
     tl.scrollLeft = first.offsetLeft - name.offsetWidth - 16;
   }
 
-  /* Idioma: el español está en el HTML; el inglés se aplica desde aquí. */
-  const en = {
-    skip: "Skip to content", navLabel: "Sections", navWork: "Work", navCareer: "Career", navContact: "Contact",
-    role: "Post-production director and senior video editor",
-    intro: "More than 25 years editing television: reality shows, game shows, multicamera music programs and documentaries for Venevisión, Discovery Channel, TV Azteca, HBO and Sony. Based in Valladolid, Spain, working for Spain and Latin America.",
-    playReel: "Play demo reel", reelCaption: "Demo reel", chLabel: "Demo reel chapters", chMillo: "Who Wants to Be a Millionaire? (Mexico)",
-    cta: "Email me", avail: "Available for new projects, in Valladolid or remote", netLead: "I have edited for", reelDur: "Running time 3 minutes 37 seconds",
-    workTitle: "Work", workLede: "A selection of television, multicamera editing and personal projects. Each video only starts loading when you play it.",
-    grpCorp: "Corporate video", corpIntro: "End-to-end production: I plan the shoot, film on a DSLR camera, edit, and handle picture and sound post-production through to final delivery.",
-    playProdalva: "Play the Alimentos Prodalva Good Manufacturing Practices corporate video", tProdalva: "Good Manufacturing Practices · Alimentos Prodalva", dProdalva: "Training video for staff at a food-processing plant: the hygiene protocol step by step, from the locker rooms and hand washing to work on the line and the lunch break. I produced it, shot it on a DSLR camera, edited it and handled post-production.", mProdalva: "Production, DSLR camera, editing and post-production, 2015",
-    grpTv: "Television", grpMulti: "Multicamera editing", grpOwn: "Personal projects and AI",
-    playGuaco: "Play Guaco at Conciertos en Estudio Mata de Coco", dGuaco: "A studio concert shot with several cameras for a television music program. I led post-production.", mGuaco: "Head of post-production",
-    playNeson: "Play Neson Arrieta at Conciertos en Estudio Mata de Coco", dNeson: "Another episode of the same music series, with the band playing live in the studio.", mNeson: "Head of post-production",
-    playFitven: "Play the official FITVEN 2015 video", tFitven: "Venezuela International Tourism Fair 2015", dFitven: "Official video of the fair for the Ministry of Tourism: Venezuela's landscapes, culture and people, from the Andes to the Caribbean.", mFitven: "Editing and post-production, 2015",
-    playDavinci: "Play multicamera edit in DaVinci Resolve", tDavinci: "Multicamera in DaVinci Resolve", dDavinci: "A rock performance shot on six cameras, synced and cut in DaVinci Resolve's multicam viewer.",
-    playPremiere: "Play multicamera edit in Premiere and After Effects", tPremiere: "Multicamera in Premiere and After Effects", dPremiere: "An acoustic two-guitar session: multicamera edit in Adobe Premiere Pro, finished in After Effects.",
-    playFoto: "Play the photo project What We Let Out", tFoto: "What We Let Out (Lo que dejamos salir)", dFoto: "A black-and-white photo project about the masks we show and what appears when they fall. Photography, text and edit. I hold the Professional Certificate in Photographic Production from ESI Escuela Superior de Diseño (2026).", mFoto: "Photo project",
-    playPromo: "Play AI social media promo", tPromo: "AI social media promo", dPromo: "A vertical piece cut from AI-generated images, with on-screen text timed to the voice-over.", mVertical: "Vertical 9:16",
-    playThunder: "Play Thunderbird ad", dThunder: "A vertical ad for a collectible model car, presented by an AI avatar made with HeyGen.",
-    careerTitle: "Career", careerLede: "From 1987 to today, laid out like an edit timeline. On a phone, swipe sideways to move through it.", tlLabel: "Career timeline, 1987 to 2026",
-    trTv: "Television",
-    vs1: "Lighting", vs2: "Audio operator", vs3: "Nonlinear audio and mixing", vs4: "Avid editing and direction", vs5: "Editor",
-    veneTitle: "Venevisión, 1987–2004: from lighting to head of post-production",
-    vd1: "Lighting assistant", vd2: "Audio operator for live programming, audio assembly and analog audio editing", vd3: "Nonlinear audio editing, international audio track (M&E), audio post-production, foley and mixing",
-    vd4: "Video editor on Avid Media Composer and post-production direction", vd5: "Post-production editor", cMintur: "Editor and audiovisual advisor, 2005–2016", cTlt: "Founder and manager, 2016–21", cEdu: "Professional Certificate in Photographic Production, ESI Escuela Superior de Diseño (January to July 2026). Web publishing at FOCYL (Nov 2026) and Training Consulting (Dec 2026)",
-    trProj: "Production companies and networks", cHbo: "2006, AXN and Sony", trOwn: "Own company", cVideo: "Managing director, 2016–2024", trEdu: "Training",
-    hlLabel: "Selected programs",
-    hRobinson: "Venevisión. Senior editor, seasons 1 (Caribbean) and 2 (Patagonia)", hRace: "Discovery Channel and Space. Senior editor, seasons 2 and 3",
-    hMillo: "TV Azteca, Mexico. Senior editor", hLost: "AXN and Sony. Promos and specials on Avid Media Composer", hConoce: "Ministry of Tourism. Producer, director and editor",
-    hVargas: "Documentary. National Journalism Prize", hSiglo: "Documentary. Monseñor Pellín Prize", hRuta: "Sun Channel. Reality show editing and post-production",
-    toolsTitle: "Tools", toolsLede: "I see every project through from the start of production to the final master, with a high standard of technical quality at every stage.",
-    sEdit: "Editing, color and post-production", sQc: "Technical quality control", sAudio: "Audio", sMix: "Mixing and dubbing", sLive: "Live audio for TV",
-        grpWeb: "Websites and apps",
-    webIntro: "In 2026 I added web development to post-production through the Web Page Publishing module, taken at the training institutes FOCYL and Training Consulting. Today I design and publish websites and apps with AI: websites with a built-in AI assistant that answers customers.",
-    tMesa: "Mesa Creativa, websites for businesses", dMesa: "My web studio for small businesses in Caracas: catalogs and menus with WhatsApp ordering, online bookings, a phone-friendly admin panel for prices, and an AI assistant that answers customers.", mMesa: "Web design and development", tMesaEs: "Mesa Creativa Spain, websites and photography for restaurants", dMesaEs: "The Spanish version of my studio, focused on hospitality: a digital menu with allergens in Spanish and English, WhatsApp orders and bookings with a Google Calendar link, an AI assistant, an admin panel where owners update dishes and photos from their phone, plus food photography and video. With two sample sites, one with video and a chef portrait.", mMesaEs: "Web design, photography and video", goSite: "Visit the site",
-    tCurso: "Online course: publishing websites with AI", dCurso: "18 guided modules that take a website from idea to online: build it with Claude Code, version it with Git and GitHub, measure it with Lighthouse, secure it and publish it on GitHub Pages.", mCurso: "Training, 2026", goCourse: "View the course",
-    sWeb: "Web", sGit: "Git, GitHub and GitHub Pages", sLh: "Performance with Lighthouse",
-    sImage: "Image", sPhoto: "Professional photography", sLight: "Television lighting", sAi: "AI in post-production",
-    contactTitle: "Contact", cPlace: "Valladolid, Spain", cLangs: "Spanish native, English B2",
-    footer: "© 2026 Robert Arocha. Television excerpts belong to their networks and are shown as work samples.",
-    _title: "Robert Arocha · Post-production director and senior video editor",
-    _desc: "Portfolio of Robert Arocha, post-production director and senior video editor with more than 25 years in television: reality shows, game shows, multicamera music programs and documentaries."
-  };
-  const es = {};
-  const textEls = document.querySelectorAll("[data-i18n]");
-  const ariaEls = document.querySelectorAll("[data-i18n-aria]");
-  textEls.forEach((el) => { es[el.dataset.i18n] = el.textContent; });
-  ariaEls.forEach((el) => { es["aria:" + el.dataset.i18nAria] = el.getAttribute("aria-label"); });
-  const metaDesc = document.querySelector('meta[name="description"]');
-  es._title = document.title; es._desc = metaDesc.content;
-  const btn = document.getElementById("lang");
-
-  function apply(lang) {
-    const d = lang === "en" ? en : es;
-    textEls.forEach((el) => { const t = d[el.dataset.i18n]; if (t) el.textContent = t; });
-    ariaEls.forEach((el) => { const k = el.dataset.i18nAria; const t = lang === "en" ? en[k] : es["aria:" + k]; if (t) el.setAttribute("aria-label", t); });
-    document.documentElement.lang = lang;
-    document.title = d._title; metaDesc.content = d._desc;
-    btn.textContent = lang === "en" ? "Español" : "English";
-    btn.lang = lang === "en" ? "es" : "en";
-    try { localStorage.setItem("lang", lang); } catch (e) {}
-  }
-  let start = new URLSearchParams(location.search).get("lang");
-  if (!start) { try { start = localStorage.getItem("lang"); } catch (e) {} }
-  if (start === "en") apply("en");
-  btn.addEventListener("click", () => apply(document.documentElement.lang === "en" ? "es" : "en"));
+  /* Idioma: la portada inglesa está en en/ (la genera tools/build-en.py). Los enlaces antiguos con ?lang=en llevan allí. */
+  if (new URLSearchParams(location.search).get("lang") === "en") location.replace("en/" + location.hash);
 })();
 </script>
 </body>
