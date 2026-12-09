@@ -11,7 +11,7 @@ Web estática de una sola página (`index.html`), en español e inglés, publica
 | `index.html` | La página completa: HTML, CSS y el JavaScript del reproductor y del cambio de idioma |
 | `assets/video/` | Vídeos comprimidos: `.mp4` (H.264, para todos los navegadores) y `.webm` (AV1, más ligero) |
 | `assets/img/` | Portadas de cada vídeo en AVIF y JPG, en dos tamaños |
-| `assets/fonts/` | Fuentes Gillius ADF y Fira Sans, con sus licencias |
+| `assets/fonts/` | Fuentes Anton y Fira Sans, con sus licencias |
 | `tools/encode.sh` | Script de ffmpeg que comprime los vídeos con los ajustes de esta web |
 
 ## Por qué carga rápido
