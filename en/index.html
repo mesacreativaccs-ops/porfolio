@@ -126,6 +126,7 @@ h3:first-of-type{margin-top:0}
 .works.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .works.mixed{grid-template-columns:repeat(4,minmax(0,1fr))}
 .works.mixed .wide{grid-column:span 2}
+@media (min-width:801px){.works.mixed .col2{grid-column-start:2}}
 @media (max-width:800px){
   .works,.works.three{grid-template-columns:1fr}
   .works.mixed{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -351,6 +352,19 @@ footer p{margin:0}
     <h3 data-i18n="grpOwn">Personal projects and AI</h3>
     <div class="works mixed">
       <figure class="work wide">
+        <div class="player" data-video="el-tiempo" data-preview>
+          <button type="button" aria-label="Play the short film Time" data-i18n-aria="playTiempo">
+            <picture><source type="image/avif" srcset="../assets/img/el-tiempo-640.avif 640w, ../assets/img/el-tiempo-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/el-tiempo-1280.jpg" srcset="../assets/img/el-tiempo-640.jpg 640w, ../assets/img/el-tiempo-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <figcaption>
+          <h4 data-i18n="tTiempo">Time (El tiempo)</h4>
+          <p data-i18n="dTiempo">A short film about the one thing you never get back. A storm opens the story and a question, “what is truly valuable?”, travels through the city: crowds crossing, cameras and technology being replaced. A street clock counting down the minutes as night falls, and a sunset over the dome fading out until the final line, “Everything else… but never time!”. Idea, text, direction, camera work with my Nikon, time-lapses, editing, titles and color. Made for the Photographic Production course at ESI Escuela Superior de Diseño (2026).</p>
+          <div class="meta"><span data-i18n="mTiempo">Short film, ESI 2026</span><span class="tc">2:04</span></div>
+        </figcaption>
+      </figure>
+      <figure class="work wide">
         <div class="player" data-video="proyecto-fotografico" data-preview>
           <button type="button" aria-label="Play the photo project What We Let Out" data-i18n-aria="playFoto">
             <picture><source type="image/avif" srcset="../assets/img/proyecto-fotografico-640.avif 640w, ../assets/img/proyecto-fotografico-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/proyecto-fotografico-1280.jpg" srcset="../assets/img/proyecto-fotografico-640.jpg 640w, ../assets/img/proyecto-fotografico-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
@@ -363,7 +377,7 @@ footer p{margin:0}
           <div class="meta"><span data-i18n="mFoto">Photo project</span><span class="tc">1:19</span></div>
         </figcaption>
       </figure>
-      <figure class="work">
+      <figure class="work col2">
         <div class="player" data-video="promo-rrss-ia" data-preview style="--ar:9/16">
           <button type="button" aria-label="Play AI social media promo" data-i18n-aria="playPromo">
             <picture><source type="image/avif" srcset="../assets/img/promo-rrss-ia-360.avif 360w, ../assets/img/promo-rrss-ia-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/promo-rrss-ia-720.jpg" srcset="../assets/img/promo-rrss-ia-360.jpg 360w, ../assets/img/promo-rrss-ia-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
