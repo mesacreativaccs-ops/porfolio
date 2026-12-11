@@ -132,6 +132,11 @@ h3:first-of-type{margin-top:0}
   .works.mixed{grid-template-columns:repeat(2,minmax(0,1fr))}
   .works.mixed .wide{grid-column:1/-1}
 }
+/* Móvil: cada vídeo vertical 9:16 ocupa todo el ancho, sin pasar del alto de la pantalla */
+@media (max-width:640px){
+  .works.mixed{grid-template-columns:1fr}
+  .works.mixed .work:not(.wide) .player{width:min(100%,calc(88svh * 9 / 16));margin-inline:auto}
+}
 .work{margin:0}
 /* Fichas alineadas por filas: títulos, textos y pies a la misma altura en cada fila */
 .works>.work{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
