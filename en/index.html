@@ -135,10 +135,10 @@ h3:first-of-type{margin-top:0}
   .works.mixed{grid-template-columns:repeat(2,minmax(0,1fr))}
   .works.mixed .wide{grid-column:1/-1}
 }
-/* Móvil: cada vídeo vertical 9:16 ocupa todo el ancho, sin pasar del alto de la pantalla */
+/* Móvil: en las columnas estrechas el botón de pantalla completa muestra solo el icono */
 @media (max-width:640px){
-  .works.mixed{grid-template-columns:1fr}
-  .works.mixed .work:not(.wide) .player{width:min(100%,calc(88svh * 9 / 16));margin-inline:auto}
+  .player .fs{padding:.45rem .55rem;font-size:1.05rem}
+  .player .fs [data-i18n="fsBtn"]{display:none}
 }
 .work{margin:0}
 /* Fichas alineadas por filas: títulos, textos y pies a la misma altura en cada fila */
@@ -395,7 +395,7 @@ footer p{margin:0}
       <figure class="work col2">
         <div class="player" data-video="promo-rrss-ia" data-preview style="--ar:9/16">
           <button type="button" aria-label="Play AI social media promo" data-i18n-aria="playPromo">
-            <picture><source type="image/avif" srcset="../assets/img/promo-rrss-ia-360.avif 360w, ../assets/img/promo-rrss-ia-720.avif 720w" sizes="(min-width: 800px) 22vw, 100vw"><img src="../assets/img/promo-rrss-ia-720.jpg" srcset="../assets/img/promo-rrss-ia-360.jpg 360w, ../assets/img/promo-rrss-ia-720.jpg 720w" sizes="(min-width: 800px) 22vw, 100vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/promo-rrss-ia-360.avif 360w, ../assets/img/promo-rrss-ia-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/promo-rrss-ia-720.jpg" srcset="../assets/img/promo-rrss-ia-360.jpg 360w, ../assets/img/promo-rrss-ia-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
           <button type="button" class="fs" aria-label="Watch full screen" data-i18n-aria="fsAria"><span aria-hidden="true">⛶</span> <span data-i18n="fsBtn">Full screen</span></button>
@@ -409,7 +409,7 @@ footer p{margin:0}
       <figure class="work">
         <div class="player" data-video="thunderbird" data-preview style="--ar:9/16">
           <button type="button" aria-label="Play Thunderbird ad" data-i18n-aria="playThunder">
-            <picture><source type="image/avif" srcset="../assets/img/thunderbird-360.avif 360w, ../assets/img/thunderbird-720.avif 720w" sizes="(min-width: 800px) 22vw, 100vw"><img src="../assets/img/thunderbird-720.jpg" srcset="../assets/img/thunderbird-360.jpg 360w, ../assets/img/thunderbird-720.jpg 720w" sizes="(min-width: 800px) 22vw, 100vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/thunderbird-360.avif 360w, ../assets/img/thunderbird-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/thunderbird-720.jpg" srcset="../assets/img/thunderbird-360.jpg 360w, ../assets/img/thunderbird-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
           <button type="button" class="fs" aria-label="Watch full screen" data-i18n-aria="fsAria"><span aria-hidden="true">⛶</span> <span data-i18n="fsBtn">Full screen</span></button>
