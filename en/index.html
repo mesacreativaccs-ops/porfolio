@@ -114,6 +114,9 @@ video::cue{background:rgba(0,0,0,.8);color:#fff;line-height:1.35}
 .player button:hover .play{background:var(--tc);border-color:var(--tc)}
 .player button:hover .play::after{border-left-color:#1d1e20}
 .player button:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
+.player .fs{inset:auto;top:.6rem;right:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .75rem;border-radius:99px;background:rgba(20,21,23,.78);border:1px solid rgba(255,255,255,.55);color:var(--text);font-size:.85rem;line-height:1}
+.player .fs:hover{background:var(--tc);border-color:var(--tc);color:#1d1e20}
+.player .fs:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
 
 /* Secciones */
 section{padding-block:3.5rem}
@@ -392,9 +395,10 @@ footer p{margin:0}
       <figure class="work col2">
         <div class="player" data-video="promo-rrss-ia" data-preview style="--ar:9/16">
           <button type="button" aria-label="Play AI social media promo" data-i18n-aria="playPromo">
-            <picture><source type="image/avif" srcset="../assets/img/promo-rrss-ia-360.avif 360w, ../assets/img/promo-rrss-ia-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/promo-rrss-ia-720.jpg" srcset="../assets/img/promo-rrss-ia-360.jpg 360w, ../assets/img/promo-rrss-ia-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/promo-rrss-ia-360.avif 360w, ../assets/img/promo-rrss-ia-720.avif 720w" sizes="(min-width: 800px) 22vw, 100vw"><img src="../assets/img/promo-rrss-ia-720.jpg" srcset="../assets/img/promo-rrss-ia-360.jpg 360w, ../assets/img/promo-rrss-ia-720.jpg 720w" sizes="(min-width: 800px) 22vw, 100vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
+          <button type="button" class="fs" aria-label="Watch full screen" data-i18n-aria="fsAria"><span aria-hidden="true">⛶</span> <span data-i18n="fsBtn">Full screen</span></button>
         </div>
         <figcaption>
           <h4 data-i18n="tPromo">AI social media promo</h4>
@@ -405,9 +409,10 @@ footer p{margin:0}
       <figure class="work">
         <div class="player" data-video="thunderbird" data-preview style="--ar:9/16">
           <button type="button" aria-label="Play Thunderbird ad" data-i18n-aria="playThunder">
-            <picture><source type="image/avif" srcset="../assets/img/thunderbird-360.avif 360w, ../assets/img/thunderbird-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/thunderbird-720.jpg" srcset="../assets/img/thunderbird-360.jpg 360w, ../assets/img/thunderbird-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/thunderbird-360.avif 360w, ../assets/img/thunderbird-720.avif 720w" sizes="(min-width: 800px) 22vw, 100vw"><img src="../assets/img/thunderbird-720.jpg" srcset="../assets/img/thunderbird-360.jpg 360w, ../assets/img/thunderbird-720.jpg 720w" sizes="(min-width: 800px) 22vw, 100vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
+          <button type="button" class="fs" aria-label="Watch full screen" data-i18n-aria="fsAria"><span aria-hidden="true">⛶</span> <span data-i18n="fsBtn">Full screen</span></button>
         </div>
         <figcaption>
           <h4>Thunderbird</h4>
@@ -548,7 +553,7 @@ footer p{margin:0}
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
     !(navigator.connection && navigator.connection.saveData);
   function mount(p) {
-    const btn = p.querySelector("button");
+    const btn = p.querySelector("button:not(.fs)");
     if (!btn) return p.querySelector("video");
     const name = p.dataset.video;
     const img = p.querySelector("img");
@@ -571,8 +576,19 @@ footer p{margin:0}
     v.addEventListener("play", () => { if (current && current !== v) current.pause(); current = v; });
     return v;
   }
+  /* Vídeos verticales: botón «Pantalla completa» que arranca el vídeo ya a pantalla completa. */
+  document.querySelectorAll(".player .fs").forEach((b) => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const v = mount(b.closest(".player"));
+      v.play().catch(() => {});
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+    });
+  });
   document.querySelectorAll(".player").forEach((p) => {
-    const btn = p.querySelector("button");
+    const btn = p.querySelector("button:not(.fs)");
     btn.addEventListener("click", () => { const v = mount(p); v.play().catch(() => {}); v.focus(); });
     /* Vista previa muda de 4 s al pasar el ratón: solo se descarga si el visitante la pide. */
     if (canPreview && p.dataset.preview !== undefined) {
