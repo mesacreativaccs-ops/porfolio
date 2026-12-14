@@ -1,0 +1,9 @@
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+originales
+tools
+encode.log
+README.md
+node_modules

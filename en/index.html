@@ -82,6 +82,13 @@ a:hover{color:var(--tc)}
 @media (min-width:960px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-areas:"name mon" "text mon";grid-template-rows:auto 1fr;row-gap:0}.hero .monitor{align-self:start}}
 .hero h1{font:400 clamp(4.75rem,26vw,9rem)/.9 var(--display);margin:0;letter-spacing:.01em;text-transform:uppercase}
 .hero h1 span{display:block}
+.h-title{display:flex;align-items:flex-end;gap:1.25rem}
+.h-title h1{min-width:0}
+@media (min-width:960px){.h-title h1{font-size:min(7.2vw,6.9rem)}}
+.qr{margin:0 0 .4rem;flex:none;text-align:center}
+.qr img{display:block;width:clamp(6rem,8vw,7.5rem);height:auto;border-radius:6px}
+.qr figcaption{margin-top:.4rem;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+@media (max-width:640px){.qr{display:none}}
 .role{font:400 clamp(1.35rem,2.4vw,1.75rem)/1.25 var(--display);letter-spacing:.02em;margin:1.25rem 0 1.25rem;color:var(--text);max-width:28ch}
 .intro{color:var(--muted);margin:0;max-width:44ch}
 .avail{display:flex;align-items:center;gap:.6rem;margin:1.25rem 0 0;font-weight:500}
@@ -233,7 +240,10 @@ footer p{margin:0}
 <main id="main">
   <div class="wrap hero">
     <div class="h-name">
-      <h1><span>Robert</span><span>Arocha</span></h1>
+      <div class="h-title">
+        <h1><span>Robert</span><span>Arocha</span></h1>
+        <figure class="qr"><img src="../assets/img/qr-porfolio.svg" width="132" height="132" alt="QR code with the address of this portfolio"><figcaption data-i18n="qrCap">Scan me</figcaption></figure>
+      </div>
       <p class="role" data-i18n="role">Post-production director and senior video editor</p>
     </div>
     <div class="h-text">
@@ -443,11 +453,11 @@ footer p{margin:0}
           <span class="meta"><span data-i18n="mMesaEs">Web design, photography and video</span><span class="go" data-i18n="goSite">Visit the site</span></span>
         </span>
       </a>
-      <a class="site" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/" target="_blank" rel="noopener">
+      <a class="site" href="https://curso-publicacion-web.mesacreativaccs.workers.dev/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="../assets/img/curso-web.avif"><img src="../assets/img/curso-web.jpg" width="360" height="680" alt="Home page of the web publishing course on a phone" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tCurso">Online course: publishing websites with AI</span>
-          <span class="site-url">mesacreativaccs-ops.github.io/curso-publicacion-web</span>
+          <span class="site-url">curso-publicacion-web.mesacreativaccs.workers.dev</span>
           <span class="site-desc" data-i18n="dCurso">18 guided modules that take a website from idea to online: build it with Claude Code, version it with Git and GitHub, measure it with Lighthouse, secure it and publish it on GitHub Pages.</span>
           <span class="meta"><span data-i18n="mCurso">Training, 2026</span><span class="go" data-i18n="goCourse">View the course</span></span>
         </span>
