@@ -82,6 +82,7 @@ if missing:
 
 # Textos alternativos (alt) y descripciones emergentes (title) sin data-i18n
 ATTRS = {
+    'alt="Código QR con la dirección de este porfolio"': 'alt="QR code with the address of this portfolio"',
     'alt="Portada de mesacreativaccs.com en un móvil"': 'alt="Home page of mesacreativaccs.com on a phone"',
     'alt="Portada de mesacreativaccs.com/es en un móvil"': 'alt="Home page of mesacreativaccs.com/es on a phone"',
     'alt="Portada del curso de publicación web en un móvil"': 'alt="Home page of the web publishing course on a phone"',

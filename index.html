@@ -81,6 +81,13 @@ a:hover{color:var(--tc)}
 @media (min-width:960px){.hero{grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-areas:"name mon" "text mon";grid-template-rows:auto 1fr;row-gap:0}.hero .monitor{align-self:start}}
 .hero h1{font:400 clamp(4.75rem,26vw,9rem)/.9 var(--display);margin:0;letter-spacing:.01em;text-transform:uppercase}
 .hero h1 span{display:block}
+.h-title{display:flex;align-items:flex-end;gap:1.25rem}
+.h-title h1{min-width:0}
+@media (min-width:960px){.h-title h1{font-size:min(7.2vw,6.9rem)}}
+.qr{margin:0 0 .4rem;flex:none;text-align:center}
+.qr img{display:block;width:clamp(6rem,8vw,7.5rem);height:auto;border-radius:6px}
+.qr figcaption{margin-top:.4rem;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
+@media (max-width:640px){.qr{display:none}}
 .role{font:400 clamp(1.35rem,2.4vw,1.75rem)/1.25 var(--display);letter-spacing:.02em;margin:1.25rem 0 1.25rem;color:var(--text);max-width:28ch}
 .intro{color:var(--muted);margin:0;max-width:44ch}
 .avail{display:flex;align-items:center;gap:.6rem;margin:1.25rem 0 0;font-weight:500}
@@ -232,7 +239,10 @@ footer p{margin:0}
 <main id="main">
   <div class="wrap hero">
     <div class="h-name">
-      <h1><span>Robert</span><span>Arocha</span></h1>
+      <div class="h-title">
+        <h1><span>Robert</span><span>Arocha</span></h1>
+        <figure class="qr"><img src="assets/img/qr-porfolio.svg" width="132" height="132" alt="Código QR con la dirección de este porfolio"><figcaption data-i18n="qrCap">Escanéame</figcaption></figure>
+      </div>
       <p class="role" data-i18n="role">Director de postproducción y editor de vídeo senior</p>
     </div>
     <div class="h-text">
@@ -442,11 +452,11 @@ footer p{margin:0}
           <span class="meta"><span data-i18n="mMesaEs">Diseño web, fotografía y vídeo</span><span class="go" data-i18n="goSite">Visitar la web</span></span>
         </span>
       </a>
-      <a class="site" href="https://mesacreativaccs-ops.github.io/curso-publicacion-web/" target="_blank" rel="noopener">
+      <a class="site" href="https://curso-publicacion-web.mesacreativaccs.workers.dev/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/curso-web.avif"><img src="assets/img/curso-web.jpg" width="360" height="680" alt="Portada del curso de publicación web en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tCurso">Curso online de publicación de páginas web con IA</span>
-          <span class="site-url">mesacreativaccs-ops.github.io/curso-publicacion-web</span>
+          <span class="site-url">curso-publicacion-web.mesacreativaccs.workers.dev</span>
           <span class="site-desc" data-i18n="dCurso">18 módulos guiados para llevar una web de la idea a internet: crearla con Claude Code, versionarla con Git y GitHub, medirla con Lighthouse, protegerla y publicarla en GitHub Pages.</span>
           <span class="meta"><span data-i18n="mCurso">Formación, 2026</span><span class="go" data-i18n="goCourse">Ver el curso</span></span>
         </span>
@@ -546,7 +556,7 @@ footer p{margin:0}
 (() => {
   /* Vídeos: AV1 en WebM para navegadores que lo decodifican, H.264 en MP4 para el resto. */
   const BASE = "assets/video/";
-  const AV1 = new Set(["demo-reel", "proyecto-fotografico", "promo-rrss-ia", "thunderbird", "guaco", "neson-arrieta", "prodalva-bpm"]); // vídeos con versión .webm (AV1)
+  const AV1 = new Set(["proyecto-fotografico", "promo-rrss-ia", "thunderbird", "guaco", "neson-arrieta"]); // vídeos con versión .webm (AV1)
   let current = null;
   const canPreview = matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
