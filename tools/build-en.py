@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://mesacreativaccs-ops.github.io/porfolio/"
+SITE = "https://porfolio.mesacreativaccs.workers.dev/"
 src = (ROOT / "index.html").read_text(encoding="utf-8")
 
 # 1. Textos ingleses
