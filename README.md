@@ -40,8 +40,8 @@ Web estática publicada con GitHub Pages, con una portada en español (`/`) y ot
 
 Hay dos direcciones, como en los CV:
 
-- Español: https://mesacreativaccs-ops.github.io/porfolio/
-- Inglés: https://mesacreativaccs-ops.github.io/porfolio/en/
+- Español: https://porfolio.mesacreativaccs.workers.dev/
+- Inglés: https://porfolio.mesacreativaccs.workers.dev/en/
 
 Cada una tiene su propia etiqueta canónica y las etiquetas `hreflang` (`es`, `en` y `x-default`, que apunta a la española). El botón de idioma es un enlace normal entre las dos. Los enlaces antiguos con `?lang=en` llevan a `/en/`.
 
@@ -84,5 +84,6 @@ Los subtítulos están en `assets/video/demo-reel.es.vtt`, un archivo de texto W
 
 ## Publicar
 
-Settings → Pages → Build and deployment → Source: «Deploy from a branch» → Branch: `main`, carpeta `/ (root)`.
-La web queda en https://mesacreativaccs-ops.github.io/porfolio/
+Cloudflare Workers publica la rama `main` en https://porfolio.mesacreativaccs.workers.dev/ cada vez que cambia (proyecto `porfolio`, conectado al repositorio). `wrangler.jsonc` indica qué se sirve y `.assetsignore`, lo que no se publica (originales, herramientas, README).
+
+Límite de Cloudflare: ningún archivo puede pasar de 25 MB. Los vídeos se comprimen por debajo de esa cifra antes de subirlos.
