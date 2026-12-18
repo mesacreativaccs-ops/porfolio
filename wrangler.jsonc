@@ -1,8 +1,12 @@
 {
   "name": "porfolio",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Solo los vídeos pasan por el Worker (para servirlos por trozos); el resto va directo.
+    "run_worker_first": ["/assets/video/*"]
   }
 }
