@@ -194,6 +194,13 @@ h3:first-of-type{margin-top:0}
 .site-url{display:block;color:var(--tc);font-size:.9rem;margin:-.1rem 0 .45rem;overflow-wrap:anywhere}
 .site:hover .site-card{background:#36383b;border-color:var(--tc)}
 .site:hover{color:var(--text)}
+.site-private:hover .site-card{background:radial-gradient(ellipse at 50% 120%,#45484c 0%,var(--panel) 70%);border-color:var(--line);border-left-color:var(--tc)}
+.site .lock{color:var(--muted)}
+.flow-title{font:700 1.15rem var(--display,inherit);margin:1.6rem 0 .6rem}
+.flow{max-width:72ch;margin:0 0 2rem;padding-left:1.4rem;color:var(--muted);line-height:1.6}
+.flow li{margin:.35rem 0}
+.flow strong{color:var(--text)}
+.flow strong::after{content:"."}
 .site-text{display:block;padding-top:.9rem}
 .site-title{display:block;font:400 1.4rem/1.2 var(--display);letter-spacing:.015em;margin-bottom:.35rem}
 .site-desc{display:block;color:var(--muted);font-size:.98rem;max-width:58ch}
@@ -433,6 +440,8 @@ footer p{margin:0}
 
     <h3 data-i18n="grpWeb">Webs y apps</h3>
     <p class="group-intro" data-i18n="webIntro">En 2026 sumé el desarrollo web a la postproducción con el módulo Publicación de páginas web (MF0952_2), cursado en los institutos de formación FOCYL y Training Consulting. Hoy diseño, construyo y publico páginas y aplicaciones web dirigiendo agentes de IA: webs con pedidos y reservas por WhatsApp, panel de gestión para el dueño y un asistente con IA que atiende a los clientes.</p>
+    <h4 class="flow-title" data-i18n="flowTitle">Cómo trabajo</h4>
+    <ol class="flow"><li><strong data-i18n="flowT1">Plan por fases</strong> <span data-i18n="flowD1">Reviso el proyecto, defino el alcance y lo divido en fases (prototipo, versión mínima, ampliaciones). No paso a la siguiente sin la aprobación del cliente.</span></li><li><strong data-i18n="flowT2">Desarrollo dirigido con IA</strong> <span data-i18n="flowD2">Construyo con agentes de IA (Claude Code y Lovable) sobre HTML, CSS, JavaScript y TypeScript, con Supabase como base de datos y Cloudflare para publicar. Reviso cada cambio antes de aceptarlo.</span></li><li><strong data-i18n="flowT3">Control de versiones</strong> <span data-i18n="flowD3">Cada mejora va en su propia rama de GitHub con un pull request, comprobaciones automáticas de seguridad y una Release con número de versión al publicar.</span></li><li><strong data-i18n="flowT4">Pruebas antes de publicar</strong> <span data-i18n="flowD4">Pruebo en navegador real en ordenador, portátil y móvil: que todo funcione, que las fichas queden alineadas, accesibilidad con teclado y rendimiento con Lighthouse y PageSpeed.</span></li><li><strong data-i18n="flowT5">Publicación y mantenimiento</strong> <span data-i18n="flowD5">Publico en Cloudflare con despliegue automático, optimizo imágenes y vídeo, documento cada proyecto y mantengo separados los mercados de España y Venezuela, con costes de infraestructura mínimos.</span></li></ol>
     <div class="works">
       <a class="site" href="https://mesacreativaccs.com/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/mesa-creativa-web.avif"><img src="assets/img/mesa-creativa-web.jpg" width="360" height="680" alt="Portada de mesacreativaccs.com en un móvil" loading="lazy" decoding="async"></picture></span>
@@ -461,6 +470,15 @@ footer p{margin:0}
           <span class="meta"><span data-i18n="mCotiza">Aplicación web, 2026</span><span class="go" data-i18n="goDemo">Ver la demo</span></span>
         </span>
       </a>
+      <div class="site site-private">
+        <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/prospector-web.avif"><img src="assets/img/prospector-web.jpg" width="360" height="680" alt="Panel de Prospector en un móvil" loading="lazy" decoding="async"></picture></span>
+        <span class="site-text">
+          <span class="site-title" data-i18n="tProsp">Prospector, inteligencia comercial local</span>
+          <span class="site-url" data-i18n="uProsp">Aplicaciones privadas con acceso por usuario</span>
+          <span class="site-desc" data-i18n="dProsp">Aplicaciones web que encuentran y ordenan clientes potenciales entre los negocios de una ciudad. Se busca por ciudad, zona, sector y categoría, y cada negocio recibe una puntuación de oportunidad de 0 a 100 según su necesidad, su presencia digital, su actividad comercial, el encaje con lo que se ofrece, el momento y lo fácil que es contactarlo. Separa los datos comprobados de las estimaciones, propone la siguiente acción comercial y sigue cada oportunidad hasta el cierre. Versiones para Caracas, Valladolid y una marca de cosmética profesional en España.</span>
+          <span class="meta"><span data-i18n="mProsp">Aplicación web, 2026</span><span class="lock" data-i18n="lProsp">Acceso privado</span></span>
+        </span>
+      </div>
       <a class="site" href="https://curso-publicacion-web.mesacreativaccs.workers.dev/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/curso-web.avif"><img src="assets/img/curso-web.jpg" width="360" height="680" alt="Portada del curso de publicación web en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">

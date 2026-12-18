@@ -128,5 +128,21 @@
  "tCotiza": "Cotiza y Cierra, quotes over WhatsApp",
  "dCotiza": "A web app that turns a messy WhatsApp message into a clear quote using the business's own catalog prices. A person reviews and confirms it before it is sent. Two separate demos: home repairs in Spain (euros and VAT) and a print shop in Venezuela (dollars and bolívares at the BCV rate).",
  "mCotiza": "Web app, 2026",
- "goDemo": "See the demo"
+ "goDemo": "See the demo",
+ "tProsp": "Prospector, local sales intelligence",
+ "uProsp": "Private apps with user sign-in",
+ "dProsp": "Web apps that find and rank potential customers among the businesses of a city. You search by city, area, sector and category, and each business gets an opportunity score from 0 to 100 based on its need, its digital presence, its commercial activity, its fit with what is on offer, timing and how easy it is to reach. It separates verified data from estimates, suggests the next sales action and tracks each opportunity through to closing. Versions for Caracas, Valladolid and a professional cosmetics brand in Spain.",
+ "mProsp": "Web app, 2026",
+ "lProsp": "Private access",
+ "flowTitle": "How I work",
+ "flowT1": "Phased plan",
+ "flowD1": "I review the project, define the scope and split it into phases (prototype, minimum version, extensions). I do not move on without the client's approval.",
+ "flowT2": "AI-directed development",
+ "flowD2": "I build with AI agents (Claude Code and Lovable) on HTML, CSS, JavaScript and TypeScript, with Supabase as the database and Cloudflare for hosting. I review every change before accepting it.",
+ "flowT3": "Version control",
+ "flowD3": "Every improvement lives on its own GitHub branch with a pull request, automated security checks and a numbered Release when it ships.",
+ "flowT4": "Testing before release",
+ "flowD4": "I test in a real browser on desktop, laptop and phone: that everything works, that cards line up, keyboard accessibility and performance with Lighthouse and PageSpeed.",
+ "flowT5": "Publishing and upkeep",
+ "flowD5": "I publish on Cloudflare with automatic deployment, optimize images and video, document every project and keep the Spain and Venezuela markets separate, with minimal infrastructure costs."
 }

@@ -195,6 +195,13 @@ h3:first-of-type{margin-top:0}
 .site-url{display:block;color:var(--tc);font-size:.9rem;margin:-.1rem 0 .45rem;overflow-wrap:anywhere}
 .site:hover .site-card{background:#36383b;border-color:var(--tc)}
 .site:hover{color:var(--text)}
+.site-private:hover .site-card{background:radial-gradient(ellipse at 50% 120%,#45484c 0%,var(--panel) 70%);border-color:var(--line);border-left-color:var(--tc)}
+.site .lock{color:var(--muted)}
+.flow-title{font:700 1.15rem var(--display,inherit);margin:1.6rem 0 .6rem}
+.flow{max-width:72ch;margin:0 0 2rem;padding-left:1.4rem;color:var(--muted);line-height:1.6}
+.flow li{margin:.35rem 0}
+.flow strong{color:var(--text)}
+.flow strong::after{content:"."}
 .site-text{display:block;padding-top:.9rem}
 .site-title{display:block;font:400 1.4rem/1.2 var(--display);letter-spacing:.015em;margin-bottom:.35rem}
 .site-desc{display:block;color:var(--muted);font-size:.98rem;max-width:58ch}
@@ -434,6 +441,8 @@ footer p{margin:0}
 
     <h3 data-i18n="grpWeb">Websites and apps</h3>
     <p class="group-intro" data-i18n="webIntro">In 2026 I added web development to post-production through the Web Page Publishing module (MF0952_2), taken at the FOCYL and Training Consulting training centers. Today I design, build and publish websites and web apps by directing AI agents: sites with WhatsApp orders and bookings, an owner dashboard and an AI assistant that answers customers.</p>
+    <h4 class="flow-title" data-i18n="flowTitle">How I work</h4>
+    <ol class="flow"><li><strong data-i18n="flowT1">Phased plan</strong> <span data-i18n="flowD1">I review the project, define the scope and split it into phases (prototype, minimum version, extensions). I do not move on without the client&#x27;s approval.</span></li><li><strong data-i18n="flowT2">AI-directed development</strong> <span data-i18n="flowD2">I build with AI agents (Claude Code and Lovable) on HTML, CSS, JavaScript and TypeScript, with Supabase as the database and Cloudflare for hosting. I review every change before accepting it.</span></li><li><strong data-i18n="flowT3">Version control</strong> <span data-i18n="flowD3">Every improvement lives on its own GitHub branch with a pull request, automated security checks and a numbered Release when it ships.</span></li><li><strong data-i18n="flowT4">Testing before release</strong> <span data-i18n="flowD4">I test in a real browser on desktop, laptop and phone: that everything works, that cards line up, keyboard accessibility and performance with Lighthouse and PageSpeed.</span></li><li><strong data-i18n="flowT5">Publishing and upkeep</strong> <span data-i18n="flowD5">I publish on Cloudflare with automatic deployment, optimize images and video, document every project and keep the Spain and Venezuela markets separate, with minimal infrastructure costs.</span></li></ol>
     <div class="works">
       <a class="site" href="https://mesacreativaccs.com/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="../assets/img/mesa-creativa-web.avif"><img src="../assets/img/mesa-creativa-web.jpg" width="360" height="680" alt="Home page of mesacreativaccs.com on a phone" loading="lazy" decoding="async"></picture></span>
@@ -462,6 +471,15 @@ footer p{margin:0}
           <span class="meta"><span data-i18n="mCotiza">Web app, 2026</span><span class="go" data-i18n="goDemo">See the demo</span></span>
         </span>
       </a>
+      <div class="site site-private">
+        <span class="site-card"><picture class="phone"><source type="image/avif" srcset="../assets/img/prospector-web.avif"><img src="../assets/img/prospector-web.jpg" width="360" height="680" alt="Prospector dashboard on a phone" loading="lazy" decoding="async"></picture></span>
+        <span class="site-text">
+          <span class="site-title" data-i18n="tProsp">Prospector, local sales intelligence</span>
+          <span class="site-url" data-i18n="uProsp">Private apps with user sign-in</span>
+          <span class="site-desc" data-i18n="dProsp">Web apps that find and rank potential customers among the businesses of a city. You search by city, area, sector and category, and each business gets an opportunity score from 0 to 100 based on its need, its digital presence, its commercial activity, its fit with what is on offer, timing and how easy it is to reach. It separates verified data from estimates, suggests the next sales action and tracks each opportunity through to closing. Versions for Caracas, Valladolid and a professional cosmetics brand in Spain.</span>
+          <span class="meta"><span data-i18n="mProsp">Web app, 2026</span><span class="lock" data-i18n="lProsp">Private access</span></span>
+        </span>
+      </div>
       <a class="site" href="https://curso-publicacion-web.mesacreativaccs.workers.dev/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="../assets/img/curso-web.avif"><img src="../assets/img/curso-web.jpg" width="360" height="680" alt="Home page of the web publishing course on a phone" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
