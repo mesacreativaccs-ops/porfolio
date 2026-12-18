@@ -7,3 +7,4 @@ tools
 encode.log
 README.md
 node_modules
+worker
