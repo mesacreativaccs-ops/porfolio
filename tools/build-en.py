@@ -82,6 +82,7 @@ if missing:
 
 # Textos alternativos (alt) y descripciones emergentes (title) sin data-i18n
 ATTRS = {
+    'alt="Demo de Cotiza y Cierra en un móvil"': 'alt="Cotiza y Cierra demo on a phone"',
     'alt="Código QR con la dirección de este porfolio"': 'alt="QR code with the address of this portfolio"',
     'alt="Portada de mesacreativaccs.com en un móvil"': 'alt="Home page of mesacreativaccs.com on a phone"',
     'alt="Portada de mesacreativaccs.com/es en un móvil"': 'alt="Home page of mesacreativaccs.com/es on a phone"',
