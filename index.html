@@ -194,8 +194,8 @@ h3:first-of-type{margin-top:0}
 .site-url{display:block;color:var(--tc);font-size:.9rem;margin:-.1rem 0 .45rem;overflow-wrap:anywhere}
 .site:hover .site-card{background:#36383b;border-color:var(--tc)}
 .site:hover{color:var(--text)}
-.site-private:hover .site-card{background:radial-gradient(ellipse at 50% 120%,#45484c 0%,var(--panel) 70%);border-color:var(--line);border-left-color:var(--tc)}
-.site .lock{color:var(--muted)}
+.site-multi:hover .site-card{background:radial-gradient(ellipse at 50% 120%,#45484c 0%,var(--panel) 70%);border-color:var(--line);border-left-color:var(--tc)}
+.site-multi .links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
 .flow-title{font:700 1.15rem var(--display,inherit);margin:1.6rem 0 .6rem}
 .flow{max-width:72ch;margin:0 0 2rem;padding-left:1.4rem;color:var(--muted);line-height:1.6}
 .flow li{margin:.35rem 0}
@@ -461,24 +461,24 @@ footer p{margin:0}
           <span class="meta"><span data-i18n="mMesaEs">Diseño web, fotografía y vídeo</span><span class="go" data-i18n="goSite">Visitar la web</span></span>
         </span>
       </a>
-      <a class="site" href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener">
+      <div class="site site-multi">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/cotiza-web.avif"><img src="assets/img/cotiza-web.jpg" width="360" height="680" alt="Demo de Cotiza y Cierra en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tCotiza">Cotiza y Cierra, presupuestos por WhatsApp</span>
-          <span class="site-url">cotiza-espana.pages.dev</span>
+          <span class="site-url">cotiza-espana.pages.dev · cotiza-venezuela.pages.dev</span>
           <span class="site-desc" data-i18n="dCotiza">Aplicación web que convierte un mensaje desordenado de WhatsApp en un presupuesto claro con los precios del catálogo del propio negocio. Una persona lo revisa y confirma antes de enviarlo. Dos demos independientes: reparaciones del hogar en España (euros e IVA) e imprenta en Venezuela (dólares y bolívares con la tasa del BCV).</span>
-          <span class="meta"><span data-i18n="mCotiza">Aplicación web, 2026</span><span class="go" data-i18n="goDemo">Ver la demo</span></span>
+          <span class="meta"><span data-i18n="mCotiza">Aplicación web, 2026</span><span class="links"><a class="go" href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener" data-i18n="goDemoEs">Demo España</a> <a class="go" href="https://cotiza-venezuela.pages.dev/" target="_blank" rel="noopener" data-i18n="goDemoVe">Demo Venezuela</a></span></span>
         </span>
-      </a>
-      <div class="site site-private">
+      </div>
+      <a class="site" href="https://caracas-prospector.robertpostpro.workers.dev/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/prospector-web.avif"><img src="assets/img/prospector-web.jpg" width="360" height="680" alt="Panel de Prospector en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tProsp">Prospector, inteligencia comercial local</span>
-          <span class="site-url" data-i18n="uProsp">Aplicaciones privadas con acceso por usuario</span>
+          <span class="site-url">caracas-prospector.robertpostpro.workers.dev</span>
           <span class="site-desc" data-i18n="dProsp">Aplicaciones web que encuentran y ordenan clientes potenciales entre los negocios de una ciudad. Se busca por ciudad, zona, sector y categoría, y cada negocio recibe una puntuación de oportunidad de 0 a 100 según su necesidad, su presencia digital, su actividad comercial, el encaje con lo que se ofrece, el momento y lo fácil que es contactarlo. Separa los datos comprobados de las estimaciones, propone la siguiente acción comercial y sigue cada oportunidad hasta el cierre. Versiones para Caracas, Valladolid y una marca de cosmética profesional en España.</span>
-          <span class="meta"><span data-i18n="mProsp">Aplicación web, 2026</span><span class="lock" data-i18n="lProsp">Acceso privado</span></span>
+          <span class="meta"><span data-i18n="mProsp">Aplicación web, 2026</span><span class="go" data-i18n="lProsp">Acceso con usuario</span></span>
         </span>
-      </div>
+      </a>
       <a class="site" href="https://curso-publicacion-web.mesacreativaccs.workers.dev/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/curso-web.avif"><img src="assets/img/curso-web.jpg" width="360" height="680" alt="Portada del curso de publicación web en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
