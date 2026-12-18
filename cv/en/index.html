@@ -101,6 +101,11 @@ h4{margin:2.5mm 0 .8mm}
 .tech{font-size:8.8pt;margin-top:.3mm}
 .flowline{margin-top:2mm}
 }
+
+.urls{font-weight:400;font-size:.88rem;margin-left:.4rem}
+.proj h3 .urls a{color:var(--muted);text-decoration:none}
+.proj h3 .urls a:hover{color:var(--tc);text-decoration:underline}
+@media print{.urls{font-size:8.8pt;margin-left:2mm}}
 </style>
 </head>
 <body>
@@ -155,10 +160,10 @@ h4{margin:2.5mm 0 .8mm}
 
 <section aria-labelledby="web">
   <h2 id="web">Web development and AI · 2026</h2>
-  <article class="proj"><div class="when">Own studio</div><div><h3><a href="https://mesacreativaccs.com/">Mesa Creativa</a></h3><p class="muted">Websites for businesses in Venezuela and Spain (<a href='https://mesacreativaccs.com/es'>/es</a>): WhatsApp orders and bookings, an AI assistant and a private owner panel (orders, daily cash with the BCV rate, suppliers).</p><p class="tech">Supabase · Cloudflare Workers y Workers AI · JavaScript</p></div></article>
-  <article class="proj"><div class="when">Private app</div><div><h3><a href="https://caracas-prospector.robertpostpro.workers.dev/">Prospector</a></h3><p class="muted">Sales intelligence with user sign-in: finds businesses by city, area and sector, scores them from 0 to 100 and suggests the next sales action.</p><p class="tech">TypeScript · React · Supabase · Google Places · Cloudflare</p></div></article>
-  <article class="proj"><div class="when">Web app</div><div><h3><a href="https://cotiza-espana.pages.dev/">Cotiza y Cierra</a></h3><p class="muted">Turns a WhatsApp message into a quote with the business's own prices. Demos: <a href='https://cotiza-espana.pages.dev/'>Spain</a> and <a href='https://cotiza-venezuela.pages.dev/'>Venezuela</a>.</p><p class="tech">JavaScript · Cloudflare Pages</p></div></article>
-  <article class="proj"><div class="when">Training</div><div><h3><a href="https://curso-publicacion-web.mesacreativaccs.workers.dev/">Web publishing course with AI</a></h3><p class="muted">18 modules with interactive labs, from idea to published website.</p><p class="tech">Git y GitHub · GitHub Actions · Cloudflare Workers</p></div></article>
+  <article class="proj"><div class="when">Own studio</div><div><h3><a href="https://mesacreativaccs.com/">Mesa Creativa</a> <span class="urls"><a href="https://mesacreativaccs.com">mesacreativaccs.com</a> · <a href="https://mesacreativaccs.com/es">mesacreativaccs.com/es</a></span></h3><p class="muted">Websites for businesses in Venezuela and Spain: WhatsApp orders and bookings, an AI assistant and a private owner panel (orders, daily cash with the BCV rate, suppliers).</p><p class="tech">Supabase · Cloudflare Workers and Workers AI · JavaScript</p></div></article>
+  <article class="proj"><div class="when">Private app</div><div><h3><a href="https://caracas-prospector.robertpostpro.workers.dev/">Prospector</a> <span class="urls"><a href="https://caracas-prospector.robertpostpro.workers.dev">caracas-prospector.robertpostpro.workers.dev</a></span></h3><p class="muted">Sales intelligence with user sign-in: finds businesses by city, area and sector, scores them from 0 to 100 and suggests the next sales action.</p><p class="tech">TypeScript · React · Supabase · Google Places · Cloudflare</p></div></article>
+  <article class="proj"><div class="when">Web app</div><div><h3><a href="https://cotiza-espana.pages.dev/">Cotiza y Cierra</a> <span class="urls"><a href="https://cotiza-espana.pages.dev">cotiza-espana.pages.dev</a> · <a href="https://cotiza-venezuela.pages.dev">cotiza-venezuela.pages.dev</a></span></h3><p class="muted">Turns a WhatsApp message into a quote with the business's own prices, with demos for Spain and Venezuela.</p><p class="tech">JavaScript · Cloudflare Pages</p></div></article>
+  <article class="proj"><div class="when">Training</div><div><h3><a href="https://curso-publicacion-web.mesacreativaccs.workers.dev/">Web publishing course with AI</a> <span class="urls"><a href="https://curso-publicacion-web.mesacreativaccs.workers.dev">curso-publicacion-web.mesacreativaccs.workers.dev</a></span></h3><p class="muted">18 modules with interactive labs, from idea to published website.</p><p class="tech">Git y GitHub · GitHub Actions · Cloudflare Workers</p></div></article>
   <article class="proj"><div class="when">Personal site</div><div><h3><a href="https://porfolio.mesacreativaccs.workers.dev/en/">Audiovisual portfolio</a></h3><p class="muted">Bilingual, with optimised video and keyboard access.</p><p class="tech">HTML · CSS · JavaScript · Cloudflare Workers</p></div></article>
   <p class="flowline"><strong>Workflow:</strong> <span class="muted">client-approved phases, development with AI agents with every change reviewed, one GitHub branch per improvement, testing on desktop and mobile, and automatic publishing to Cloudflare.</span></p>
 </section>
