@@ -78,189 +78,112 @@ li{margin:.4mm 0}
 .cols{column-gap:8mm}
 h4{margin:2.5mm 0 .8mm}
 }
+
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem}
+.sub{font:500 1.05rem/1.3 var(--body);color:var(--muted);margin:-.4rem 0 1rem}
+.qrs{display:flex;gap:1rem;flex:none}
+.qrs figure{margin:0;text-align:center;font-size:.75rem;color:var(--muted)}
+.qrs img{display:block;width:5.5rem;height:5.5rem;border-radius:4px;margin-bottom:.25rem}
+.hl{margin:0;padding-left:1.1rem}
+.hl li{margin:.3rem 0}
+.proj{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:.2rem 1.5rem;padding:.65rem 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3 a{text-decoration:underline;text-decoration-color:var(--tc)}
+.tech{color:var(--tc);font-size:.88rem;margin:.15rem 0 0}
+.flowline{margin-top:.8rem}
+@media (max-width:640px){.top{flex-direction:column}.proj{grid-template-columns:1fr}}
+@media print{
+.sub{font-size:10.5pt;margin:-1mm 0 2.5mm}
+.qrs{gap:4mm}.qrs figure{font-size:7.5pt}
+.qrs img{width:21mm;height:21mm;margin-bottom:.6mm}
+.hl li{margin:.5mm 0}
+.proj{grid-template-columns:34mm minmax(0,1fr);gap:.4mm 5mm;padding:1.6mm 0;break-inside:avoid}
+.tech{font-size:8.8pt;margin-top:.3mm}
+.flowline{margin-top:2mm}
+}
+
+.urls{font-weight:400;font-size:.88rem;margin-left:.4rem}
+.proj h3 .urls a{color:var(--muted);text-decoration:none}
+.proj h3 .urls a:hover{color:var(--tc);text-decoration:underline}
+@media print{.urls{font-size:8.8pt;margin-left:2mm}}
 </style>
 </head>
 <body>
 <main class="page">
 <header>
-  <h1>Robert Mauricio<br>Arocha Morales</h1>
-  <p class="role">Post-production Director and Senior Video Editor</p>
-  <ul class="contact">
-    <li><a href="mailto:robertpostpro@gmail.com">robertpostpro@gmail.com</a></li>
-    <li><a href="https://www.linkedin.com/in/robertmauricioarocha" rel="me noopener">linkedin.com/in/robertmauricioarocha</a></li>
-    <li><a href="https://porfolio.mesacreativaccs.workers.dev/en/">Portfolio</a></li>
-    <li>Valladolid, Spain</li>
-  </ul>
+  <div class="top">
+    <div>
+      <h1>Robert Mauricio<br>Arocha Morales</h1>
+      <p class="role">Post-production Director and Senior Video Editor</p>
+      <p class="sub">Websites and web apps built with AI</p>
+      <ul class="contact">
+        <li><a href="mailto:robertpostpro@gmail.com">robertpostpro@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/robertmauricioarocha" rel="me noopener">linkedin.com/in/robertmauricioarocha</a></li>
+        <li><a href="https://porfolio.mesacreativaccs.workers.dev/en/">porfolio.mesacreativaccs.workers.dev/en</a></li>
+        <li>Valladolid, Spain</li>
+        <li>Spanish native · English B2</li>
+      </ul>
+    </div>
+    <div class="qrs">
+      <figure><img src="../../assets/img/qr-porfolio-en.svg" width="88" height="88" alt="QR code for the portfolio"><figcaption>Portfolio</figcaption></figure>
+      <figure><img src="../../assets/img/qr-linkedin.svg" width="88" height="88" alt="QR code for the LinkedIn profile"><figcaption>LinkedIn</figcaption></figure>
+    </div>
+  </div>
 </header>
 
-<section aria-labelledby="perfil">
-  <h2 id="perfil">Professional profile</h2>
-  <p>Post-production director and senior video editor with more than 25 years of experience in television, editing and audiovisual direction. I have worked on large-scale projects, including reality shows and international game shows, for Venevisión, Discovery Channel, Space, TV Azteca, Sony, AXN, HBO and E! Entertainment.</p>
-  <p>Senior Editor on two international franchises: Robinson, la Gran Aventura (Caribbean and Patagonia), the Latin American adaptation of the Expedition Robinson / Survivor format distributed by Fremantle, and The Amazing Race Latin America (Discovery Channel / Space), seasons 2 and 3.</p>
-  <p>Advanced command of Avid Media Composer, the platform used on the reality shows I worked on, as well as Adobe Premiere and Final Cut Pro, with working knowledge of DaVinci Resolve for editing and color grading. I complement this with professional photography, DSLR camera operation, television lighting and audio mixing, and I use AI tools in post-production to streamline workflows and keep every deliverable at the highest quality.</p>
+<section aria-labelledby="profile">
+  <h2 id="profile">Professional profile</h2>
+  <p>Post-production director and senior video editor with more than 25 years in television: reality shows, game shows, multi-camera music programmes, documentaries and advertising for Venevisión, Discovery Channel, Space, TV Azteca, HBO, Sony, AXN and E! Entertainment. I lead editing, audio and colour teams. Since 2026 I also build and publish websites and web apps by directing AI agents.</p>
 </section>
 
-<section aria-labelledby="software">
-  <h2 id="software">Software</h2>
+<section aria-labelledby="achievements">
+  <h2 id="achievements">Key achievements</h2>
+  <ul class="hl">
+    <li>Senior editor on two international franchises: <strong>Robinson, la Gran Aventura</strong> (Venevisión, seasons I and II, Fremantle's Survivor format) and <strong>The Amazing Race Latin America</strong> (Discovery Channel and Space, seasons 2 and 3).</li>
+    <li>Founded and ran the <strong>post-production department of TLT</strong> for five years, leading audio engineers, colourists, editors and finishers.</li>
+    <li>Edited award-winning documentaries: <strong>Vargas, el dolor de un pueblo</strong> (National Journalism Award) and <strong>Noticias del Siglo XX</strong> (Monseñor Pellín Award).</li>
+    <li>In 2026, <strong>five web projects published</strong> with AI; the Mesa Creativa sites score 95 and 98 for mobile performance in PageSpeed and 100 for accessibility, best practices and SEO.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="experience">
+  <h2 id="experience">Work experience</h2>
+  <article class="job"><div class="when">2002 – 2005<br>2016 – 2024</div><div><h3>Managing director (self-employed)</h3><div class="org">Videoevents</div><p class="muted">Audiovisual events and content production.</p></div></article>
+  <article class="job"><div class="when">July 2016 – May 2021</div><div><h3>Founder and head of the post-production department</h3><div class="org">TLT TV channel</div><ul><li>Built the department and led a team of audio engineers, DaVinci Resolve colourists, editors and finishers.</li><li>Supervised in-house production (editing, audio, grading and quality control) and adapted foreign series: dubbing and re-cutting into episodes with ad breaks.</li></ul></div></article>
+  <article class="job"><div class="when">December 2005 – 2016</div><div><h3>Editor and audiovisual adviser</h3><div class="org">MINTUR, Ministry of Tourism (Venezuela)</div><ul><li>Produced, directed and edited the programme Conoce Venezuela and the official tourism promotion videos; advised on equipment purchases.</li></ul></div></article>
+  <article class="job"><div class="when">1987 – December 2004</div><div><h3>Post-production editor</h3><div class="org">Venevisión TV</div><ul><li>17-year internal career: lighting (1987–1990), live audio and audio editing (1990–1993), non-linear audio, dubbing, foley and mixing (1993–1998), and Avid Media Composer and Symphony editor with post-production direction (1998–2004).</li><li>Robinson, la Gran Aventura, Noticiero Venevisión, Miss Venezuela, series, documentaries and commercials.</li></ul></div></article>
+  <article class="job"><div class="when">2005 – 2015</div><div><h3>Project-based work</h3><ul>
+<li>Senior editor on Who Wants to Be a Millionaire? (TV Azteca) and The Amazing Race Latin America (Cine Materiales, 2010–2011); Lost promos and specials for AXN and Sony (HBO Latin America, 2006); HBO and E! Entertainment (2009).</li>
+<li>Also: Miss V for DirecTV, Mujeres con Historia, the reality show Cambia la Ruta (Sun Channel), the series Lili and Locos por el Cine (RCTV).</li>
+</ul></div></article>
+</section>
+
+<section aria-labelledby="web">
+  <h2 id="web">Web development and AI · 2026</h2>
+  <article class="proj"><div class="when">Own studio</div><div><h3><a href="https://mesacreativaccs.com/">Mesa Creativa</a> <span class="urls"><a href="https://mesacreativaccs.com">mesacreativaccs.com</a> · <a href="https://mesacreativaccs.com/es">mesacreativaccs.com/es</a></span></h3><p class="muted">Websites for businesses in Venezuela and Spain: WhatsApp orders and bookings, an AI assistant and a private owner panel (orders, daily cash with the BCV rate, suppliers).</p><p class="tech">Supabase · Cloudflare Workers and Workers AI · JavaScript</p></div></article>
+  <article class="proj"><div class="when">Private app</div><div><h3><a href="https://caracas-prospector.robertpostpro.workers.dev/">Prospector</a> <span class="urls"><a href="https://caracas-prospector.robertpostpro.workers.dev">caracas-prospector.robertpostpro.workers.dev</a></span></h3><p class="muted">Sales intelligence with user sign-in: finds businesses by city, area and sector, scores them from 0 to 100 and suggests the next sales action.</p><p class="tech">TypeScript · React · Supabase · Google Places · Cloudflare</p></div></article>
+  <article class="proj"><div class="when">Web app</div><div><h3><a href="https://cotiza-espana.pages.dev/">Cotiza y Cierra</a> <span class="urls"><a href="https://cotiza-espana.pages.dev">cotiza-espana.pages.dev</a> · <a href="https://cotiza-venezuela.pages.dev">cotiza-venezuela.pages.dev</a></span></h3><p class="muted">Turns a WhatsApp message into a quote with the business's own prices, with demos for Spain and Venezuela.</p><p class="tech">JavaScript · Cloudflare Pages</p></div></article>
+  <article class="proj"><div class="when">Training</div><div><h3><a href="https://curso-publicacion-web.mesacreativaccs.workers.dev/">Web publishing course with AI</a> <span class="urls"><a href="https://curso-publicacion-web.mesacreativaccs.workers.dev">curso-publicacion-web.mesacreativaccs.workers.dev</a></span></h3><p class="muted">18 modules with interactive labs, from idea to published website.</p><p class="tech">Git y GitHub · GitHub Actions · Cloudflare Workers</p></div></article>
+  <article class="proj"><div class="when">Personal site</div><div><h3><a href="https://porfolio.mesacreativaccs.workers.dev/en/">Audiovisual portfolio</a></h3><p class="muted">Bilingual, with optimised video and keyboard access.</p><p class="tech">HTML · CSS · JavaScript · Cloudflare Workers</p></div></article>
+  <p class="flowline"><strong>Workflow:</strong> <span class="muted">client-approved phases, development with AI agents with every change reviewed, one GitHub branch per improvement, testing on desktop and mobile, and automatic publishing to Cloudflare.</span></p>
+</section>
+
+<section aria-labelledby="skills">
+  <h2 id="skills">Skills</h2>
   <dl>
-    <dt>Editing, color and post-production</dt><dd>Avid Media Composer, Avid Symphony, Adobe Premiere Pro, Final Cut Pro, DaVinci Resolve, After Effects, Adobe Media Encoder</dd>
-    <dt>Audio</dt><dd>Adobe Audition, WaveFrame</dd>
-    <dt>Image</dt><dd>Adobe Photoshop, Adobe Bridge, Adobe Camera Raw</dd>
-    <dt>Web</dt><dd>Claude Code, Git and GitHub, GitHub Pages, Visual Studio Code, WordPress</dd>
+    <dt>Post-production</dt><dd>Avid Media Composer, Premiere Pro, Final Cut Pro, DaVinci Resolve, After Effects; audio in Audition (mixing, dubbing, foley); photography, DSLR and Photoshop.</dd>
+    <dt>Web</dt><dd>HTML, CSS, JavaScript, Supabase, Cloudflare (Workers, Pages, Workers AI), Git and GitHub, WordPress.</dd>
+    <dt>Artificial intelligence</dt><dd>Claude Code with MCP connectors and Lovable for development; HeyGen, ElevenLabs and generated images for video.</dd>
   </dl>
 </section>
 
-<section aria-labelledby="recientes">
-  <h2 id="recientes">Recent skills: web publishing and AI</h2>
-  <article class="job"><div class="when">December 2026</div><div><h3>Web Page Publishing</h3><div class="org">Training Consulting, Spain</div><p class="muted">Continued training in web publishing.</p></div></article>
-  <article class="job"><div class="when">November 2026</div><div><h3>Web Page Publishing (MF0952_2)</h3><div class="org">FOCYL, Spain</div><p class="muted">Module of the Spanish professional certificate IFCD0110, Level 2.</p></div></article>
-  <article class="job"><div class="when">January – July 2026</div><div><h3>Photographic Production (IMST0109)</h3><div class="org">ESI, Escuela Superior de Diseño, Valladolid</div><p class="muted">Spanish professional certificate (certificado de profesionalidad), Level 3.</p></div></article>
-  <dl style="margin-top:1rem">
-    <dt>Web publishing</dt><dd>building and publishing static websites with GitHub Pages and Cloudflare Workers; WordPress on free hosting; local servers with WampServer; file transfer with FileZilla (FTP, FTPS and SFTP).</dd>
-    <dt>Version control</dt><dd>Git and GitHub, including releases and .gitignore.</dd>
-    <dt>AI-assisted development</dt><dd>writing prompts for a site's structure, colors and copy; Claude Code, including skills and connectors (MCP); websites with a built-in AI assistant.</dd>
-    <dt>Command line and editor</dt><dd>PowerShell, CMD and Bash; Visual Studio Code; Linux file permissions.</dd>
-    <dt>Quality and security</dt><dd>Lighthouse performance and SEO audits; web security basics such as HTTPS, security headers and protecting secrets.</dd>
-    <dt>Design</dt><dd>color palettes (40-40-20 rule) and building web pages from templates in Canva.</dd>
-    <dt>Published projects</dt><dd>mesacreativaccs.com and the online course on publishing websites with AI.</dd>
-  </dl>
-</section>
-
-<section aria-labelledby="experiencia">
-  <h2 id="experiencia">Work experience</h2>
-  <article class="job">
-    <div class="when">2016 – 2024</div>
-    <div>
-      <h3>Managing Director (self-employed) <span class="org">· Videoevents</span></h3>
-      <ul><li>Audiovisual content production.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">July 2016 – May 2021</div>
-    <div>
-      <h3>Founder and Manager of the Post-production Department <span class="org">· TLT TV Channel</span></h3>
-      <ul><li>Founded and ran the post-production department, leading a multidisciplinary team of audio engineers, DaVinci Resolve colorists, video editors and post-production artists.</li><li>Supervised the editing of all the channel's in-house productions: editing in Final Cut Pro X, audio editing, color grading in DaVinci Resolve and technical quality control (TQC).</li><li>Adapted foreign series from non-Spanish-speaking countries: integrated the Spanish dub and restructured each 90-minute chapter into two episodes of five segments each, with commercial breaks.</li><li>Edited multicamera music shows.</li><li>Followed each project through to final delivery.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">December 2005 – 2016</div>
-    <div>
-      <h3>Editor and Audiovisual Advisor <span class="org">· MINTUR, Ministry of Tourism (Venezuela)</span></h3>
-      <ul><li>Advised on the purchase of audiovisual equipment and the hiring of audiovisual services.</li><li>Produced, directed, edited and post-produced the tourism program Conoce Venezuela (“Discover Venezuela”).</li><li>Edited and post-produced tourism videos.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">2002 – 2005</div>
-    <div>
-      <h3>Managing Director (self-employed) <span class="org">· Videoevents</span></h3>
-      <ul><li>Audiovisual events.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">1987 – December 2004</div>
-    <div>
-      <h3>Post-production Editor <span class="org">· Venevisión TV</span></h3>
-      <ul><li>Post-production and editing on Avid Symphony and Media Composer.</li><li>News: Noticiero Venevisión and opinion programs.</li><li>Reality show: Robinson, la Gran Aventura, season 1 (Caribbean) and season 2 (Patagonia).</li><li>Music videos for Miss Venezuela and Cuánto Vale el Show.</li><li>Drama and children's series: Jugando a ganar and Entre Tú y Yo.</li><li>Magazine show: Estrenos y Estrellas.</li><li>Documentaries: Noticias del Siglo XX (Monseñor Pellín Prize) and Vargas, el Dolor de un Pueblo (National Journalism Prize).</li><li>Commercials.</li></ul>
-      <div class="stages">
-        <h3>Roles at Venevisión</h3>
-        <dl>
-          <dt class="when">1987 – 1990</dt><dd>Lighting assistant.</dd>
-          <dt class="when">1990 – 1993</dt><dd>Audio operator: live programming, audio assembly and analog audio editing.</dd>
-          <dt class="when">1993 – 1998</dt><dd>Non-linear audio editing, international audio tracks, audio post-production, foley and mixing.</dd>
-          <dt class="when">1998 – 2002</dt><dd>Video editor on Avid Media Composer and head of post-production.</dd>
-          <dt class="when">2002 – 2004</dt><dd>Post-production editor.</dd>
-        </dl>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section aria-labelledby="proyectos">
-  <h2 id="proyectos">Project-based roles</h2>
-  <article class="job">
-    <div class="when">September 2015</div>
-    <div>
-      <h3>Editor <span class="org">· Productora CIC</span></h3>
-      <ul><li>Edited and post-produced Miss V for DirecTV on Avid Media Composer.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">2012</div>
-    <div>
-      <h3>Program Editor <span class="org">· Laura Visconti Producciones</span></h3>
-      <ul><li>Edited Mujeres con Historia y Hombres también (“Women with a Story, and Men Too”) on Avid for the Venevisión TV channel.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">2010 – 2011</div>
-    <div>
-      <h3>Senior Editor <span class="org">· Cine Materiales</span></h3>
-      <ul><li>Senior Editor on the game show Quién quiere ser millonario (“Who Wants to Be a Millionaire?”) for TV Azteca Mexico.</li><li>Senior Editor on the reality show The Amazing Race Latin America, seasons 2 and 3, for Discovery Channel and Space.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">August – September 2009</div>
-    <div>
-      <h3>Senior Editor <span class="org">· HBO Group, E! Entertainment Television</span></h3>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">June – October 2008</div>
-    <div>
-      <h3>Editor <span class="org">· Makinando</span></h3>
-      <ul><li>Editing and post-production for the reality show Cambia la Ruta, for Sun Channel.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">January – July 2006</div>
-    <div>
-      <h3>Senior Editor <span class="org">· HBO Latin America Group</span></h3>
-      <ul><li>Senior Editor on Avid Media Composer for AXN and Sony: promos and special programs for the series Lost.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">December 2005 – January 2006</div>
-    <div>
-      <h3>Senior Editor <span class="org">· Cinesa</span></h3>
-      <ul><li>Edited in Final Cut Pro.</li></ul>
-    </div>
-  </article>
-  <article class="job">
-    <div class="when">January – March 2005</div>
-    <div>
-      <h3>Senior Editor <span class="org">· Turiamo Producciones</span></h3>
-      <ul><li>Edited in Final Cut Pro.</li><li>Edited and post-produced the series Lili for Playboy Channel.</li><li>Edited and post-produced Locos por el Cine for RCTV.</li></ul>
-    </div>
-  </article>
-</section>
-
-<section aria-labelledby="tecnicas">
-  <h2 id="tecnicas">Broadcast technical skills</h2>
+<section aria-labelledby="training">
+  <h2 id="training">Training</h2>
   <dl>
-    <dt>Dubbing</dt><dd>audio editing and post-production of international tracks for dramas aimed at non-Spanish-speaking countries, including ambience, foley and sound effects, on WaveFrame.</dd>
-    <dt>Audio assembly and mixing</dt><dd>recording, mixing and editing for music programs, on DAT and reel-to-reel.</dd>
-    <dt>Live audio</dt><dd>operator for news, music and magazine shows.</dd>
-    <dt>Studio camera</dt><dd>operator on Ikegami cameras.</dd>
-    <dt>Boom operator</dt><dd></dd>
-    <dt>Lighting</dt><dd>lighting technician, chroma key and Lee Colortran lighting consoles.</dd>
+    <dt>2026</dt><dd><strong>Web page publishing</strong> (MF0952_2, IFCD0110 certificate, Spain) · FOCYL and Training Consulting.</dd>
+    <dt>2026</dt><dd><strong>Photographic production</strong> (IMST0109 certificate, Spain) · ESI Valladolid.</dd>
+    <dt>Additional</dt><dd>Modern Video Editing Techniques (University of Colorado Boulder, 2025); Google Practical AI for Marketing (2025); Avid Media Composer 101 (CCAT); TV audio and video (CEPAC).</dd>
   </dl>
-</section>
-
-<section aria-labelledby="formacion">
-  <h2 id="formacion">Education and languages</h2>
-  <dl>
-    <dt>Education</dt><dd>professional technical training.</dd>
-    <dt>Spanish</dt><dd>native.</dd>
-    <dt>English</dt><dd>B2 (upper intermediate).</dd>
-  </dl>
-</section>
-
-<section aria-labelledby="cursos">
-  <h2 id="cursos">Courses and training</h2>
-  <h4>Recent (November 2025)</h4>
-  <ul class="cols"><li>Business English, Parts 1 and 2 · Santander Open Academy</li><li>Google course: Practical AI for Marketing · Santander Open Academy</li><li>Advanced Creative Techniques in Digital Photography · FOCYL, Spain</li><li>Modern Video Editing Techniques · University of Colorado Boulder</li></ul>
-  <h4>Earlier training</h4>
-  <ul class="cols"><li>Workshop: Presenting Projects to the Social Responsibility Fund (December 2006)</li><li>Avid Media Composer 101 · CCAT</li><li>Panasonic AG-HVX200A P2 HD camera course</li><li>Intensive American English course · English Lab</li><li>Operation of D2 VTRs (DVR-20) and video signal quality · CEPAC</li><li>Harrison Pro-790 audio consoles · CEPAC</li><li>Soundcraft SAC-200 and Studer 970-3 audio consoles · CEPAC</li><li>Audio connections in TV installations · CEPAC</li><li>Basic Audio Techniques for TV, Levels I, II and III · CEPAC</li><li>TV Audio Operator, Levels I and II · Fundación Academia Nacional de Ciencias y Arte del Cine y la Televisión</li><li>Radiocommunication Station Operator · M.T.C.</li><li>Music Appreciation · Stephen Koulouthros</li></ul>
 </section>
 </main>
 </body>
