@@ -12,13 +12,29 @@ export default {
 
     const headers = new Headers(res.headers);
     headers.set("Accept-Ranges", "bytes");
-    const size = Number(res.headers.get("Content-Length"));
-    const range = parseRange(request.headers.get("Range"), size);
+    const rangeHeader = request.headers.get("Range");
+    // Diagnóstico visible en la respuesta (no contiene datos privados).
+    headers.set("X-Porfolio-Range", rangeHeader ? "recibido" : "no-recibido");
 
-    if (!range) return new Response(request.method === "HEAD" ? null : res.body, { status: 200, headers });
+    let size = Number(res.headers.get("Content-Length"));
+    let buffer = null;
+    if (rangeHeader && !(size > 0)) {
+      // Cloudflare no siempre indica el tamaño: se lee el archivo (máx. 25 MB) para conocerlo.
+      buffer = await res.arrayBuffer();
+      size = buffer.byteLength;
+      headers.set("X-Porfolio-Size", "leido");
+    } else {
+      headers.set("X-Porfolio-Size", size > 0 ? "cabecera" : "desconocido");
+    }
+
+    const range = parseRange(rangeHeader, size);
+    if (!range) {
+      if (buffer) return new Response(request.method === "HEAD" ? null : buffer, { status: 200, headers });
+      return new Response(request.method === "HEAD" ? null : res.body, { status: 200, headers });
+    }
 
     if (range === "invalid") {
-      if (res.body) res.body.cancel();
+      if (!buffer && res.body) res.body.cancel();
       headers.delete("Content-Length");
       headers.set("Content-Range", `bytes */${size}`);
       return new Response(null, { status: 416, headers });
@@ -28,10 +44,12 @@ export default {
     const length = end - start + 1;
     headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
     headers.set("Content-Length", String(length));
-    if (request.method === "HEAD" || !res.body) {
-      if (res.body) res.body.cancel();
+    if (request.method === "HEAD") {
+      if (!buffer && res.body) res.body.cancel();
       return new Response(null, { status: 206, headers });
     }
+    if (buffer) return new Response(buffer.slice(start, end + 1), { status: 206, headers });
+
     let body = slice(res.body, start, end + 1);
     if (typeof FixedLengthStream === "function") {
       const fixed = new FixedLengthStream(length);
