@@ -84,9 +84,10 @@ a:hover{color:var(--tc)}
 .hero h1 span{display:block}
 .h-title{display:flex;align-items:flex-end;gap:1.25rem}
 .h-title h1{min-width:0}
-@media (min-width:960px){.h-title h1{font-size:min(7.2vw,6.9rem)}}
+.h-name{container-type:inline-size;--qrw:clamp(6rem,8vw,7.5rem)}
+@media (min-width:960px){.h-title h1{font-size:min(7.2vw,6.9rem,calc((100cqi - var(--qrw) - 1.5rem)/3.05))}}
 .qr{margin:0 0 .4rem;flex:none;text-align:center}
-.qr img{display:block;width:clamp(6rem,8vw,7.5rem);height:auto;border-radius:6px}
+.qr img{display:block;width:var(--qrw,clamp(6rem,8vw,7.5rem));height:auto;border-radius:6px}
 .qr figcaption{margin-top:.4rem;font-size:.8rem;color:var(--muted);letter-spacing:.02em}
 @media (max-width:640px){.qr{display:none}}
 .role{font:400 clamp(1.35rem,2.4vw,1.75rem)/1.25 var(--display);letter-spacing:.02em;margin:1.25rem 0 1.25rem;color:var(--text);max-width:28ch}
