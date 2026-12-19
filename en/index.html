@@ -321,8 +321,8 @@ footer p{margin:0}
         </div>
         <figcaption>
           <h4 data-i18n="tProdalva">Good Manufacturing Practices · Alimentos Prodalva</h4>
-          <p data-i18n="dProdalva">Training video for staff at a food-processing plant: the hygiene protocol step by step, from the locker rooms and hand washing to work on the line and the lunch break. I produced it, shot it on a DSLR camera, edited it and handled post-production.</p>
-          <div class="meta"><span data-i18n="mProdalva">Production, DSLR camera, editing and post-production, 2015</span><span class="tc">9:13</span></div>
+          <p data-i18n="dProdalva">Training video for staff at a food-processing plant: the hygiene protocol step by step, from the locker rooms and hand washing to work on the line and cleaning at the end of the shift. I produced it, shot it on a DSLR camera, edited it and handled post-production. A shortened version of the original 9-minute piece.</p>
+          <div class="meta"><span data-i18n="mProdalva">Production, DSLR camera, editing and post-production, 2015</span><span class="tc">2:03</span></div>
         </figcaption>
       </figure>
     </div>
@@ -536,6 +536,7 @@ footer p{margin:0}
   /* iPhone (iOS sin requestFullscreen en el vídeo): pantalla completa nativa de iOS. */
   const IOS_ONLY = !HTMLVideoElement.prototype.requestFullscreen && !HTMLVideoElement.prototype.webkitRequestFullscreen && "webkitEnterFullscreen" in HTMLVideoElement.prototype;
   const AV1 = new Set(["proyecto-fotografico", "promo-rrss-ia", "thunderbird", "guaco", "neson-arrieta"]); // vídeos con versión .webm (AV1)
+  const MOVIL = new Set(["prodalva-bpm"]); // vídeos con versión ligera para móvil (-movil.mp4)
   let current = null;
   const canPreview = matchMedia("(hover: hover) and (pointer: fine)").matches &&
     !matchMedia("(prefers-reduced-motion: reduce)").matches &&
@@ -553,6 +554,7 @@ footer p{margin:0}
     v.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/^\S+\s/, ""));
     v.innerHTML =
       (AV1.has(name) ? `<source src="${BASE}${name}.webm" type='video/webm; codecs="av01.0.08M.10, opus"'>` : "") +
+      (MOVIL.has(name) ? `<source src="${BASE}${name}-movil.mp4" media="(max-width: 900px)" type='video/mp4; codecs="avc1.4d401f, mp4a.40.2"'>` : "") +
       `<source src="${BASE}${name}.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>`;
     /* Subtítulos (WebVTT) solo en el reel. Se activan desde el botón CC del reproductor. */
     if (name === "demo-reel") {

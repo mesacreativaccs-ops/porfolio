@@ -349,118 +349,22 @@ function display(n){
  $('prev').disabled=!index;$('next').disabled=index===max;$('pos').textContent=(index+1)+' / '+(max+1)
  draw()
 }
-// Grieg, Op.46/1, Peters 10038 (1907), pp.81–82,85. Two-part reduction.
-// Time unit: sixteenth. One measure per career stop.
-const barSec=229/72,unit=barSec/12
-const motif=[
- [[83,80,78,76,78,80],[52,52]],
- [[83,80,78,76,78,80,78,80],[52,52]],
- [[83,80,83,85,80,85],[52,49]],
- [[83,80,78,76],[52,47,45,44]],
- [[71,68,66,64,66,68],[40,40]],
- [[71,68,66,64,66,68,66,68],[40,40]],
- [[68,66,68,69,66,69],[40,45]],
- [[71,68,66,64],[43,54,52,51]]]
-const passage=[
- [[90,87,85,83,85,87,85,87],[47,47]],
- [[78,75,73,71,73,75,73,75],[47,47]],
- [[90,87,83,78,75,71],[47,47]],
- [[90,87,83,78,75,71],[47,47]]]
-const theme=[...motif,...motif.map(pair=>pair.map(v=>v.map(n=>n+4))),...passage,...motif.slice(0,4)]
-const ending=[[[71,68,71,73,68,73],[52,47]],[[76,78],[52,47]],[[76],[40]]]
-const form=[...theme,...theme,...theme.slice(0,21),...ending]
-const lengths={1:[12],2:[6,6],4:[2,2,2,6],6:[2,2,2,2,2,2],8:[2,2,2,2,1,1,1,1]}
-let music=form.map(([mel,bass],i)=>[mel,bass].flatMap((notes,hand)=>{
- let t=0
- return notes.map((note,j)=>{
- const len=hand&&notes.length===4?[6,2,2,2][j]:lengths[notes.length][j]
- const midi=hand?(note>55?note-12:note):(mel[0]>83?note-12:note)
- const event={hand,midi,t,len,at:i*barSec+t*unit,seconds:len*unit}
- t+=len;return event})
-}))
-// Short-time spectra of the selected public-domain performance, computed locally.
-function analyseWorker(){
- onmessage=({data:{pcm,sr,count}})=>{
- const N=2048,H=Math.round(sr*.025),len=Math.ceil(pcm.length/H),pi=Math.PI
- const w=new Float32Array(N),re=new Float32Array(N),im=new Float32Array(N),rev=new Uint16Array(N),cs=new Float32Array(N),sn=new Float32Array(N)
- for(let i=0;i<N;i++){w[i]=.5-.5*Math.cos(i*2*pi/N);rev[i]=(rev[i>>1]>>1)|((i&1)<<10);cs[i]=Math.cos(2*pi*i/N);sn[i]=-Math.sin(2*pi*i/N)}
- const bins=Array.from({length:94},(_,m)=>440*2**((m-69)/12)*N/sr)
- const spec=new Float32Array(N/2),flux=new Float32Array(len),energy=new Float32Array(len),notes=new Float32Array(len*94)
- for(let f=0;f<len;f++){
- let k=f*H-N/2
- for(let i=0;i<N;i++){re[rev[i]]=(pcm[k+i]||0)*w[i];im[i]=0}
- for(let half=1;half<N;half*=2){
- const step=N/(half*2)
- for(let j=0;j<N;j+=half*2)for(let q=0;q<half;q++){
- const a=j+q,b=a+half,c=cs[q*step],s=sn[q*step],u=re[b]*c-im[b]*s,v=im[b]*c+re[b]*s
- re[b]=re[a]-u;im[b]=im[a]-v;re[a]+=u;im[a]+=v
- }}
- for(let j=6;j<700;j++){
- const z=Math.log1p(3*Math.sqrt(re[j]*re[j]+im[j]*im[j]))
- flux[f]+=Math.max(0,z-spec[j]);energy[f]+=z;spec[j]=z
- }
- function peak(x){let b=Math.round(x);return Math.max(spec[b],spec[b-1]*.92,spec[b+1]*.92)}
- for(let m=35;m<=92;m++){
- let x=bins[m],z=peak(x),prom=Math.max(0,z-.5*(peak(x*.90)+peak(x*1.10)))
- notes[94*f+m]=z+.65*prom+.24*peak(x*2)+.09*peak(x*3)
- }}
- const duration=pcm.length/sr,fps=sr/H
- const threshold=energy.reduce((a,b)=>Math.max(a,b),0)*.023
- let first=energy.findIndex(e=>e>threshold);if(first<0)first=0
- const start=Math.min(2,first/fps),step=(duration-start)/(count*6)
- // Pick local positive spectral changes near each visual pulse. Constrain spacing to prevent jumps.
- const times=[start]
- for(let j=1;j<count*6;j++){
- const target=start+j*step,mid=Math.round(target*fps),r=Math.max(1,Math.floor(step*fps*.40))
- let avg=0,best=0,frame=mid
- for(let i=mid-r;i<=mid+r;i++)avg+=flux[i]||0
- avg/=2*r+1
- for(let i=mid-r;i<=mid+r;i++){let score=(flux[i]||0)-avg*(.9*((i-mid)/r)**2)
- if(score>best){best=score;frame=i}}
- times.push(best>avg*1.08?frame/fps:target)
- }
- times.push(duration)
- function strongest(a,b,lo,hi){
- const from=Math.floor((a+.035)*fps),to=Math.min(len-1,Math.ceil(b*fps))
- let winner=lo,high=-1
- for(let m=lo;m<=hi;m++){let sum=0;for(let i=from;i<to;i++)sum+=notes[94*i+m]
- if(sum>high){winner=m;high=sum}}
- return winner
- }
- const bars=[]
- for(let i=0;i<count;i++){
- const bar=[]
- for(let hand=0;hand<=1;hand++){
- const stride=hand?3:1
- for(let k=0;k<6;k+=stride){
- let j=i*6+k
- let midi=hand?strongest(times[j],times[j+stride],35,58):strongest(times[j],times[j+stride],60,92)
- while(midi>(hand?55:83))midi-=12
- while(midi<(hand?40:62))midi+=12
- bar.push({hand,midi,t:k*2,len:stride*2})
- }}
- bars.push(bar)
- }
- postMessage({times,bars})
- }
-}
-async function analyse(bytes,version){
- if(!window.OfflineAudioContext||!window.Worker)return
- const decoded=await new OfflineAudioContext(1,1,11025).decodeAudioData(bytes)
- if(version!==revision)return
- const pcm=decoded.getChannelData(0).slice()
- if(decoded.numberOfChannels>1){let right=decoded.getChannelData(1);for(let n=0;n<pcm.length;n++)pcm[n]=(pcm[n]+right[n])*.5}
- const url=URL.createObjectURL(new Blob(['('+analyseWorker.toString()+')()'],{type:'text/javascript'}))
- const worker=new Worker(url);URL.revokeObjectURL(url)
- worker.onmessage=e=>{
- worker.terminate()
- if(version!==revision)return
- timings=e.data.times;music=e.data.bars;system=''
- if(!playing&&track.readyState){if(Math.abs(position-index*barSec)<.001)track.currentTime=toTime(position);else position=toPosition(track.currentTime)}
- draw();statusText()
- }
- worker.onerror=()=>worker.terminate()
- worker.postMessage({pcm,sr:decoded.sampleRate,count:stops.length},[pcm.buffer])
+// Grieg, «La mañana», op. 46 n.º 1: reducción para piano del propio Grieg (C. F. Peters),
+// codificada por Craig Stuart Sapp (KernScores). Dominio público.
+// Cada nota: [mano (0 melodía, 1 bajo), paso diatónico, alteración, inicio y duración en semicorcheas, octava de lectura]
+// BARS: segundo de la grabación (Orquesta Sinfónica Nacional Checa, Musopen) en que empieza cada compás,
+// medido alineando la armonía de la partitura con la del audio.
+const barSec=229/72
+const SCORE=[[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,2],[0,32,1,10,2],[1,23,0,0,12]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,1],[0,32,1,9,1],[0,31,1,10,1],[0,32,1,11,1],[1,23,0,0,12]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,34,0,4,2],[0,35,1,6,2],[0,32,1,8,2],[0,35,1,10,2],[1,23,0,0,6],[1,21,1,6,6]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,4],[1,23,0,0,6],[1,27,0,6,2],[1,25,1,8,2],[1,24,1,10,2]],[[0,34,0,0,2],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,2],[0,32,1,10,2],[1,23,0,0,12,-1]],[[0,34,0,0,2],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,1],[0,32,1,9,1],[0,31,1,10,1],[0,32,1,11,1],[1,23,0,0,12,-1]],[[0,34,0,0,2],[0,32,1,2,2],[0,34,0,4,2],[0,35,1,6,2],[0,32,1,8,2],[0,35,1,10,2],[1,16,0,0,6],[1,21,1,6,6]],[[0,36,1,0,2],[0,34,1,2,2],[0,33,1,4,2],[0,32,1,6,4],[1,18,1,0,6],[1,29,1,6,2],[1,27,1,8,2],[1,26,1,10,2]],[[0,36,1,0,2,1],[0,34,1,2,2],[0,33,1,4,2],[0,32,1,6,2],[0,33,1,8,2],[0,34,1,10,2],[1,25,1,0,12]],[[0,36,1,0,2,1],[0,34,1,2,2],[0,33,1,4,2],[0,32,1,6,2],[0,33,1,8,1],[0,34,1,9,1],[0,33,1,10,1],[0,34,1,11,1],[1,25,1,0,12]],[[0,36,1,0,2,1],[0,34,1,2,2],[0,36,1,4,2],[0,37,0,6,2],[0,34,1,8,2],[0,37,0,10,2],[1,25,1,0,6],[1,23,0,6,6]],[[0,36,1,0,2,1],[0,34,1,2,2],[0,33,1,4,2],[0,32,1,6,4],[1,25,1,0,6],[1,29,1,6,2],[1,27,1,8,2],[1,26,1,10,2]],[[0,36,1,0,2],[0,34,1,2,2],[0,33,1,4,2],[0,32,1,6,2],[0,33,1,8,2],[0,34,1,10,2],[1,18,1,0,12]],[[0,36,1,0,2],[0,34,1,2,2],[0,33,1,4,2],[0,32,1,6,2],[0,33,1,8,1],[0,34,1,9,1],[0,33,1,10,1],[0,34,1,11,1],[1,18,1,0,12]],[[0,36,1,0,2],[0,34,1,2,2],[0,36,1,4,2],[0,37,0,6,2],[0,35,1,8,2],[0,37,0,10,2],[1,18,1,0,6],[1,21,1,6,6]],[[0,38,1,0,2],[0,36,1,2,2],[0,35,1,4,2],[0,34,0,6,4],[1,20,0,0,6],[1,31,1,6,2],[1,29,1,8,2],[1,28,1,10,2]],[[0,38,1,0,2,1],[0,36,1,2,2],[0,35,1,4,2],[0,34,0,6,2],[0,35,1,8,1],[0,36,1,9,1],[0,35,1,10,1],[0,36,1,11,1],[1,27,0,0,12]],[[0,38,1,0,2],[0,36,1,2,2],[0,35,1,4,2],[0,34,0,6,2],[0,35,1,8,1],[0,36,1,9,1],[0,35,1,10,1],[0,36,1,11,1],[1,20,0,0,12]],[[0,38,1,0,2,1],[0,36,1,2,2],[0,34,0,4,2],[0,31,1,6,2],[0,29,1,8,2],[0,27,0,10,2],[1,27,0,0,6],[1,20,0,6,6]],[[0,39,1,0,2,1],[0,36,1,2,2],[0,34,0,4,2],[0,31,1,6,2],[0,29,1,8,2],[0,27,0,10,2],[1,27,0,0,6],[1,20,0,6,6]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,2],[0,32,1,10,2],[1,23,0,0,12,-1]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,1],[0,32,1,9,1],[0,31,1,10,1],[0,32,1,11,1],[1,23,0,0,12,-1]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,34,0,4,2],[0,35,1,6,2],[0,32,1,8,2],[0,35,1,10,2],[1,23,0,0,6,-1],[1,23,0,6,6]],[[0,35,1,0,2,1],[0,33,0,2,2],[0,32,1,4,2],[0,31,1,6,4],[1,17,1,0,6],[1,21,1,6,2],[1,19,0,8,2],[1,18,1,10,2]],[[0,35,1,0,2,1],[0,33,0,2,2],[0,32,1,4,2],[0,31,1,6,2],[0,32,1,8,2],[0,33,0,10,2],[1,24,1,0,12,-1]],[[0,35,1,0,2,1],[0,33,0,2,2],[0,32,1,4,2],[0,31,1,6,2],[0,32,1,8,1],[0,33,0,9,1],[0,32,1,10,1],[0,33,0,11,1],[1,24,1,0,12,-1]],[[0,35,1,0,2,1],[0,33,0,2,2],[0,35,1,4,2],[0,36,1,6,2],[0,33,0,8,2],[0,36,1,10,2],[1,24,1,0,6,-1],[1,24,1,6,6]],[[0,36,1,0,2,1],[0,34,0,2,2],[0,36,1,4,2],[0,37,0,6,2],[0,34,0,8,2],[0,37,0,10,2],[1,18,1,0,6],[1,18,1,6,6]],[[0,37,0,0,2,1],[0,35,1,2,2],[0,37,0,4,2],[0,38,1,6,2],[0,35,1,8,2],[0,38,1,10,2],[1,19,0,0,6],[1,19,0,6,6]],[[0,39,1,0,1,1],[0,36,1,1,1],[0,34,1,2,1],[0,32,1,3,1],[0,34,1,4,1],[0,36,1,5,1],[0,36,1,6,1],[0,34,1,7,1],[0,32,1,8,1],[0,29,1,9,1],[0,32,1,10,1],[0,34,1,11,1],[1,18,1,0,6]],[[0,41,1,0,1],[0,39,1,1,1],[0,36,1,2,1],[0,34,1,3,1],[0,36,1,4,1],[0,39,1,5,1],[0,39,1,6,1],[0,36,1,7,1],[0,34,1,8,1],[0,32,1,9,1],[0,34,1,10,1],[0,36,1,11,1]],[[0,32,1,0,2],[0,42,1,2,2],[0,35,1,4,2],[0,31,1,6,2],[0,42,1,8,2],[0,35,1,10,2],[1,26,0,0,12]],[[0,30,0,0,2],[0,42,1,2,2],[0,35,1,4,2],[0,31,1,6,2],[0,42,1,8,2],[0,35,1,10,2]],[[0,39,1,0,1,1],[0,36,1,1,1],[0,34,1,2,1],[0,32,1,3,1],[0,34,1,4,1],[0,36,1,5,1],[0,23,0,6,2],[0,35,1,8,2],[0,28,1,10,2],[1,18,1,0,6],[1,26,0,6,6]],[[0,39,1,0,1,1],[0,36,1,1,1],[0,34,1,2,1],[0,32,1,3,1],[0,34,1,4,1],[0,36,1,5,1],[0,23,0,6,2],[0,35,1,8,2],[0,28,1,10,2],[1,18,1,0,6],[1,26,0,6,6]],[[0,34,1,0,1],[0,32,1,1,1],[0,29,1,2,1],[0,32,1,3,1],[0,34,1,4,1],[0,36,1,5,1],[0,36,1,6,1],[0,34,1,7,1],[0,32,1,8,1],[0,34,1,9,1],[0,36,1,10,1],[0,39,1,11,1],[1,18,1,0,12]],[[0,32,1,0,1,1],[0,29,1,1,1],[0,27,1,2,1],[0,29,1,3,1],[0,32,1,4,1],[0,34,1,5,1],[0,35,0,6,1],[0,32,0,7,1],[0,30,0,8,1],[0,32,0,9,1],[0,35,0,10,1],[0,37,0,11,1],[1,18,0,6,6]],[[0,38,0,0,1,1],[0,35,0,1,1],[0,33,0,2,1],[0,31,0,3,1],[0,33,0,4,1],[0,35,0,5,1],[0,35,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,28,0,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,24,0,0,6,-1]],[[0,40,0,0,1],[0,38,0,1,1],[0,35,0,2,1],[0,33,0,3,1],[0,35,0,4,1],[0,38,0,5,1],[0,38,0,6,1],[0,35,0,7,1],[0,33,0,8,1],[0,31,0,9,1],[0,33,0,10,1],[0,35,0,11,1]],[[0,31,0,0,2],[0,41,-1,2,2],[0,34,-1,4,2],[0,30,-1,6,2],[0,41,-1,8,2],[0,34,-1,10,2],[1,25,-1,0,12]],[[0,29,-1,0,2],[0,41,-1,2,2],[0,34,-1,4,2],[0,30,-1,6,2],[0,41,-1,8,2],[0,34,-1,10,2],[1,25,-1,0,12]],[[0,38,0,0,1,1],[0,35,0,1,1],[0,33,0,2,1],[0,31,0,3,1],[0,33,0,4,1],[0,35,0,5,1],[0,22,-1,6,2],[0,34,-1,8,2],[0,27,-1,10,2],[1,17,0,0,6],[1,25,-1,6,6]],[[0,38,0,0,1,1],[0,35,0,1,1],[0,33,0,2,1],[0,31,0,3,1],[0,33,0,4,1],[0,35,0,5,1],[0,22,-1,6,2],[0,34,-1,8,2],[0,27,-1,10,2],[1,17,0,0,6],[1,25,-1,6,6]],[[0,33,0,0,1],[0,31,0,1,1],[0,28,0,2,1],[0,31,0,3,1],[0,33,0,4,1],[0,35,0,5,1],[0,35,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,33,0,9,1],[0,35,0,10,1],[0,38,0,11,1],[1,24,0,0,12,-1]],[[0,38,0,0,1],[0,35,0,1,1],[0,33,0,2,1],[0,35,0,3,1],[0,38,0,4,1],[0,40,0,5,1],[0,40,0,6,1],[0,37,0,7,1],[0,35,1,8,1],[0,37,0,9,1],[0,40,0,10,1],[0,42,1,11,1],[1,23,0,6,6,-1]],[[0,36,0,0,1,1],[0,33,0,1,1],[0,31,1,2,1],[0,29,0,3,1],[0,31,1,4,1],[0,33,0,5,1],[0,36,0,6,1],[0,33,0,7,1],[0,31,1,8,1],[0,29,0,9,1],[0,31,1,10,1],[0,33,0,11,1],[1,22,0,0,6,-1]],[[0,36,0,0,1,1],[0,33,0,1,1],[0,31,1,2,1],[0,29,0,3,1],[0,31,1,4,1],[0,33,0,5,1],[0,36,0,6,1],[0,33,0,7,1],[0,31,1,8,1],[0,29,0,9,1],[0,31,1,10,1],[0,33,0,11,1]],[[0,36,0,0,1,1],[0,33,0,1,1],[0,31,1,2,1],[0,29,0,3,1],[0,31,1,4,1],[0,33,0,5,1],[0,36,0,6,1],[0,33,0,7,1],[0,31,1,8,1],[0,29,0,9,1],[0,31,1,10,1],[0,33,0,11,1],[1,29,0,0,12]],[[0,36,-1,0,1,1],[0,33,0,1,1],[0,31,0,2,1],[0,29,-1,3,1],[0,31,0,4,1],[0,33,0,5,1],[0,36,-1,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,29,-1,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,29,-1,0,12]],[[0,35,0,0,1,1],[0,33,0,1,1],[0,31,0,2,1],[0,28,0,3,1],[0,31,0,4,1],[0,33,0,5,1],[0,35,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,28,0,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,21,0,0,2],[1,26,0,2,2],[1,25,0,4,2],[1,24,0,6,2],[1,25,0,8,2],[1,26,0,10,2]],[[0,35,0,0,1,1],[0,33,0,1,1],[0,31,0,2,1],[0,28,0,3,1],[0,31,0,4,1],[0,33,0,5,1],[0,35,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,28,0,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,28,0,0,2],[1,26,0,2,2],[1,25,0,4,2],[1,24,0,6,2],[1,25,0,8,1],[1,26,0,9,1],[1,25,0,10,1],[1,26,0,11,1]],[[0,35,0,0,1,1],[0,33,0,1,1],[0,31,0,2,1],[0,28,0,3,1],[0,31,0,4,1],[0,33,0,5,1],[0,36,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,29,0,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,21,0,0,2],[1,26,0,2,2],[1,28,0,4,2],[1,19,0,6,2],[1,26,0,8,2],[1,29,0,10,2]],[[0,35,0,0,1,1],[0,33,0,1,1],[0,31,0,2,1],[0,28,0,3,1],[0,31,0,4,1],[0,33,0,5,1],[0,35,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,28,0,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,21,0,0,6],[1,26,0,6,2]],[[0,35,0,0,1,1],[0,33,0,1,1],[0,31,0,2,1],[0,28,0,3,1],[0,31,0,4,1],[0,33,0,5,1],[0,35,0,6,1],[0,33,0,7,1],[0,31,0,8,1],[0,28,0,9,1],[0,31,0,10,1],[0,33,0,11,1],[1,28,0,0,12]],[[0,35,0,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,28,0,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,35,0,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,28,0,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,30,0,0,12]],[[0,34,0,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,27,0,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,34,0,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,27,0,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,20,0,0,2],[1,25,1,2,2],[1,24,1,4,2],[1,23,0,6,2],[1,24,1,8,2],[1,25,1,10,2]],[[0,34,0,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,27,0,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,34,0,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,27,0,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,27,0,0,2],[1,25,1,2,2],[1,24,1,4,2],[1,23,0,6,2],[1,24,1,8,1],[1,25,1,9,1],[1,24,1,10,1],[1,25,1,11,1]],[[0,34,0,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,27,0,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,35,1,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,28,1,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,20,0,0,2],[1,25,1,2,2],[1,27,0,4,2],[1,18,1,6,2],[1,25,1,8,2],[1,28,1,10,2]],[[0,34,0,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,27,0,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,34,0,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,27,0,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,20,0,0,8]],[[0,35,1,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,28,1,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,34,0,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,27,0,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,18,1,0,2],[1,25,1,2,2],[1,28,1,4,2],[1,20,0,6,4]],[[0,35,1,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,28,1,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,34,0,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,27,0,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,18,1,0,2],[1,25,1,2,2],[1,28,1,4,2],[1,20,0,6,4]],[[0,35,1,0,1,1],[0,32,1,1,1],[0,30,0,2,1],[0,28,1,3,1],[0,30,0,4,1],[0,32,1,5,1],[0,35,1,6,1],[0,32,1,7,1],[0,30,0,8,1],[0,28,1,9,1],[0,30,0,10,1],[0,32,1,11,1],[1,18,1,0,10]],[[1,25,1,0,6],[1,28,1,6,6]],[[0,34,0,0,2],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,2],[0,32,1,10,2],[1,20,0,0,6],[1,21,1,6,6]],[[0,34,0,0,2],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,1],[0,32,1,9,1],[0,31,1,10,1],[0,32,1,11,1],[1,20,0,0,6],[1,19,0,6,6]],[[0,34,0,0,2],[0,32,1,2,2],[0,34,0,4,2],[0,35,1,6,2],[0,33,1,8,2],[0,35,1,10,2],[1,18,1,0,6],[1,18,0,6,6]],[[0,36,1,0,12],[1,24,1,0,12,-1]],[[0,34,0,0,4,1],[0,34,0,6,4],[1,16,0,0,2],[1,27,0,2,2],[1,30,0,4,2],[1,30,0,6,2],[1,27,0,8,2],[1,30,0,10,2]],[[0,34,0,0,4,1],[0,34,0,6,4],[1,30,0,0,2],[1,27,0,2,2],[1,30,0,4,2],[1,30,0,6,2],[1,27,0,8,2],[1,30,0,10,2]],[[0,34,0,0,2],[0,32,1,2,2],[0,34,0,4,2],[0,35,1,6,2],[0,33,1,8,2],[0,35,1,10,2],[1,18,1,0,6],[1,18,0,6,6]],[[0,36,1,0,12],[1,24,1,0,12,-1]],[[0,34,0,0,4,1],[0,34,0,6,4],[1,16,0,0,2],[1,27,0,2,2],[1,30,0,4,2],[1,30,0,6,2],[1,27,0,8,2],[1,30,0,10,2]],[[0,36,1,0,12]],[[0,34,0,0,4,1],[0,29,1,6,6],[1,16,0,0,2],[1,27,0,2,2],[1,30,0,4,2],[1,17,1,6,4]],[[0,34,0,0,4,1],[0,29,1,6,6],[1,16,0,0,2],[1,27,0,2,2],[1,30,0,4,2],[1,17,1,6,4]],[],[[1,20,0,0,2,-1]],[[1,20,0,0,2,-1],[1,20,0,6,2]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,2],[0,32,1,10,2],[1,16,0,0,6],[1,21,1,6,6]],[[0,34,0,0,2,1],[0,32,1,2,2],[0,31,1,4,2],[0,30,0,6,2],[0,31,1,8,1],[0,32,1,9,1],[0,31,1,10,1],[0,32,1,11,1],[1,20,0,0,6],[1,21,1,6,6]],[[0,34,0,0,6],[0,35,1,6,6],[1,25,1,2,2],[1,24,1,4,2],[1,23,0,6,2],[1,24,1,8,2],[1,25,1,10,2]],[[0,34,0,0,6],[0,35,1,6,6],[1,25,1,2,2],[1,24,1,4,2],[1,23,0,6,2],[1,24,1,8,1],[1,25,1,9,1],[1,24,1,10,1],[1,25,1,11,1]],[[0,34,0,0,12,1],[1,20,0,0,12]],[[0,35,1,0,12,1],[1,18,1,0,12]],[[0,37,0,0,12,1],[1,23,0,0,6,-1],[1,16,0,6,3],[1,23,0,9,3]],[[1,16,0,0,6,-1],[1,23,0,6,6]],[[1,16,0,0,4,-1]]]
+const BARS=[0.186,2.415,4.737,7.338,9.938,12.446,14.721,17.183,19.737,22.245,24.66,27.214,29.814,32.229,34.598,37.198,39.753,42.26,44.815,47.276,50.016,52.709,55.078,57.725,60.418,62.88,65.295,67.663,69.892,72.771,75.604,77.74,80.48,82.802,85.542,88.143,90.604,93.251,95.666,98.545,100.775,103.375,106.069,108.716,111.224,113.685,115.914,118.097,121.208,123.577,126.038,128.406,130.775,133.329,135.558,137.88,140.481,142.896,145.218,147.632,150.28,152.787,155.434,158.407,161.146,163.979,166.998,170.388,173.082,175.45,178.561,181.487,184.181,185.992,189.614,192.447,194.676,197.137,200.388,202.896,205.45,208.283,211.255,214.46,218.268,220.682,224.444,226.627]
+const music=SCORE.map(bar=>bar.map(([hand,s,a,t,len,oct])=>({hand,s,a,t,len,oct})))
+function barAt(sec){
+ const n=BARS.length-1
+ if(sec<=BARS[0])return [0,0]
+ if(sec>=BARS[n])return [n-1,.9999]
+ let lo=0,hi=n
+ while(hi>lo+1){const m=(lo+hi)>>1;if(BARS[m]<=sec)lo=m;else hi=m}
+ return [lo,(sec-BARS[lo])/(BARS[lo+1]-BARS[lo])]
 }
 
 
@@ -468,7 +372,8 @@ function line(x,y,X,Y,w=1.5){return '<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="
 function draw(){
  const width=$('track').clientWidth
  span=Math.max(1,Math.min(4,Math.floor(width/235)))
- origin=Math.floor(index/span)*span;span=Math.min(span,max+1-origin)
+ const [cb]=barAt(toTime(position))
+ origin=Math.floor(cb/span)*span;span=Math.min(span,music.length-origin)
  const id=origin+'_'+width
  if(system!==id){
  system=id
@@ -481,10 +386,11 @@ function draw(){
  const notes=music[i].filter(e=>e.hand===hand)
  const groups=[[],[]],acc=new Map()
  for(const e of notes){
- const pc=e.midi%12,step=7*Math.floor(e.midi/12)+[0,0,1,1,2,3,3,4,4,5,5,6][pc]
+ const step=e.s+7,keyAcc=[0,1,3,4].includes(e.s%7)?1:0
  const y=(hand?164:72)-6*(step-(hand?25:37)),x=x0+bw*e.t/12
  const low=hand?164:72,high=low-48
- const sharp=[1,3,6,8,10].includes(pc),sign=(acc.get(step)??[0,1,3,4].includes(step%7))===sharp?'':sharp?'♯':'♮';acc.set(step,sharp)
+ const was=acc.has(step)?acc.get(step):keyAcc,sign=e.a===was?'':{'-2':'𝄫','-1':'♭','0':'♮','1':'♯','2':'𝄪'}[e.a];acc.set(step,e.a)
+ if(e.oct)out+='<text x="'+(x0+2)+'" y="'+(hand?182:10)+'" font-size="10" font-style="italic" stroke="#f8eed9" stroke-width="3" paint-order="stroke">'+(e.oct>0?'8va':'8vb')+'</text>'
  const up=y>(hand?140:48)
  const hollow=e.len>=8
  out+='<g data-bar="'+i+'" data-t="'+e.t+'" data-h="'+hand+'" data-l="'+e.len+'">'
@@ -495,7 +401,7 @@ function draw(){
  if(e.len>=4){
  const stem=x+(up?6:-6);out+=line(stem,y,stem,y+(up?-28:28))
  if(e.len===6||e.len===12)out+='<circle cx="'+(x+11)+'" cy="'+(y%12===0?y-5:y)+'" r="2" fill="currentColor"/>'
- }else groups[Math.floor(e.t/6)].push({x,y,len:e.len})
+ }else{groups[Math.floor(e.t/6)].push({x,y,len:e.len});if(e.len===3)out+='<circle cx="'+(x+10)+'" cy="'+(y%12===0?y-5:y)+'" r="2" fill="currentColor"/>'}
  out+='</g>'
  }
  for(const group of groups){
@@ -514,11 +420,11 @@ function draw(){
  illuminate()
 }
 function illuminate(){
- const sub=Math.max(0,Math.min(11.999,(position/barSec-index)*12))
- const x=100*(index-origin+sub/12)/span
+ const [cb,fr]=barAt(toTime(position)),sub=Math.max(0,Math.min(11.999,fr*12))
+ const x=100*(cb-origin+sub/12)/span
  $('needle').style.left=x+'%'
  $('year').style.transform='translateX('+(x>93?'-93%':'-50%')+')'
- for(const g of held){let d=g.dataset,active=+d.bar===index&&+d.t<=sub&&sub<+d.t+ +d.l
+ for(const g of held){let d=g.dataset,active=+d.bar===cb&&+d.t<=sub&&sub<+d.t+ +d.l
  if(g.classList.contains('lit')!==active)g.classList.toggle('lit',active)}
 }
 const track=$('orchestra'),sourceURL=track.getAttribute('src')
@@ -540,13 +446,13 @@ function toPosition(time){
 }
 function clock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 function statusText(message){
- $('audioStatus').textContent=message||(silent?'Recorrido sin audio':timings?'Orquesta · Notas aproximadas':'Orquesta · Tiempo de reproducción')
+ $('audioStatus').textContent=message||(silent?'Recorrido sin audio':'Orquesta · Partitura de Grieg')
 }
 function prepare(){
  if(requested)return
  requested=true
  const rev=revision
- fetch(sourceURL,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>{if(rev===revision){cached=new Blob([b],{type:'audio/mpeg'});return analyse(b,rev)}}).catch(()=>{})
+ fetch(sourceURL,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>{if(rev===revision)cached=new Blob([b],{type:'audio/mpeg'})}).catch(()=>{})
 }
 function pause(){
  playing=false;cancelAnimationFrame(raf);track.pause()
@@ -566,7 +472,7 @@ function pulse(){
  position=toPosition(sec)
  const n=Math.min(max,Math.floor(position/barSec))
  if(n!==index)display(n)
- illuminate()
+ draw()
  const shown=clock(sec)+' / '+clock(duration())
  if($('elapsed').textContent!==shown)$('elapsed').textContent=shown
  if((silent&&sec>=duration())||track.ended)return fold()
@@ -606,7 +512,6 @@ $('chooseAudio').onchange=async e=>{
  pause();silent=false;requested=true;revision++;timings=null
  if(localURL)URL.revokeObjectURL(localURL)
  localURL=URL.createObjectURL(file);track.src=localURL
- analyse(await file.arrayBuffer(),revision).catch(()=>{})
  $('play').click()
 }
 $('withoutAudio').onclick=()=>{pause();silent=true;$('audioHelp').hidden=true;$('play').click()}
@@ -627,7 +532,7 @@ function show(html){clearTimeout(openingTimer);pause();$('list').innerHTML=html;
 function detail(d){show('<div class="tag">'+when(d)+'</div><h2>'+d[1]+'</h2><p>'+d[2]+'</p>'+'<button onclick="archive()">Ver todo el archivo</button>');if(!frames[d[3]])courseImages(d,$('list'));thumbnail(d,$('list'),true);if(d[3]===20)$('list').insertAdjacentHTML('beforeend','<h3>Premios del documental</h3><p>Según la carta, «Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas como mejor programa televisivo del año en las ediciones de 2001.</p>');if(d[3]===23)$('list').insertAdjacentHTML('beforeend',link('https://www.worldradiohistory.com/Archive-All-Music/Archive-RandR/1990s/1991/RR-1991-05-17.pdf#page=22','Anuncio original de la PRO-790 · pág. 22'))}
 $('modal').addEventListener('close',()=>{track.pause()})
 function archive(){
- show('<h3>La mañana · Edvard Grieg</h3><p>Orquesta Sinfónica Nacional Checa para Musopen · Peer Gynt, op. 46, n.º 1. Grabación íntegra, a velocidad natural.</p><p>La línea azul sigue el tiempo del audio. Cuando el navegador puede analizar la grabación, las notas representan los sonidos predominantes de la melodía y los graves. Es una visualización aproximada a dos voces.</p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg">Musopen · Grabación de dominio público ↗</a><a target="_blank" rel="noopener" href="https://s9.imslp.org/files/imglnks/usimg/4/43/IMSLP88819-PMLP02533-Grieg_Klavierwerke_Band_3_Peters_Op_46_filter.pdf">Partitura de referencia · Peters, 1907 ↗</a><h3>Imágenes</h3><p>Las fotografías marcadas como «Referencia» ilustran los programas, equipos y lugares en los que trabajé; pertenecen a sus autores y cadenas, y se muestran con fines informativos. Las fotos de mi trabajo y de mis proyectos son propias.</p><h3>Proyectos sin fecha precisa</h3><p>Robinson, la gran aventura · Editor sénior en las temporadas Caribe y Patagonia</p><p>¿Quién quiere ser millonario? · Editor sénior para TV Azteca, México</p><p>Noticias del siglo XX · Documental</p><h3>Especiales musicales</h3><p>Venevisión</p><p>Luis Miguel · Ricardo Montaner</p><h3>Producciones y etapas</h3>'+stops.map((s,i)=>i&&s.p===stops[i-1].p?'':'<button onclick="choose('+i+')">'+s.date+' · '+s.title+'</button>').join('')+'<h3>Formación, constancias y reconocimientos</h3>'+docs.map((d,i)=>'<button onclick="detail(docs['+i+'])">'+when(d)+' · '+d[1]+'</button>').join('')+link('https://www.imdb.com/es/name/nm8418281/','Robert Arocha en IMDb'))
+ show('<h3>La mañana · Edvard Grieg</h3><p>Orquesta Sinfónica Nacional Checa para Musopen · Peer Gynt, op. 46, n.º 1. Grabación íntegra, a velocidad natural.</p><p>Las notas son las de la partitura de Grieg: la melodía y el bajo de su reducción para piano (C. F. Peters), sincronizados compás a compás con esta grabación. La línea azul sigue la música en tiempo real.</p><p>Codificación de la partitura: Craig Stuart Sapp, KernScores.</p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg">Musopen · Grabación de dominio público ↗</a><a target="_blank" rel="noopener" href="https://s9.imslp.org/files/imglnks/usimg/4/43/IMSLP88819-PMLP02533-Grieg_Klavierwerke_Band_3_Peters_Op_46_filter.pdf">Partitura de referencia · Peters, 1907 ↗</a><h3>Imágenes</h3><p>Las fotografías marcadas como «Referencia» ilustran los programas, equipos y lugares en los que trabajé; pertenecen a sus autores y cadenas, y se muestran con fines informativos. Las fotos de mi trabajo y de mis proyectos son propias.</p><h3>Proyectos sin fecha precisa</h3><p>Robinson, la gran aventura · Editor sénior en las temporadas Caribe y Patagonia</p><p>¿Quién quiere ser millonario? · Editor sénior para TV Azteca, México</p><p>Noticias del siglo XX · Documental</p><h3>Especiales musicales</h3><p>Venevisión</p><p>Luis Miguel · Ricardo Montaner</p><h3>Producciones y etapas</h3>'+stops.map((s,i)=>i&&s.p===stops[i-1].p?'':'<button onclick="choose('+i+')">'+s.date+' · '+s.title+'</button>').join('')+'<h3>Formación, constancias y reconocimientos</h3>'+docs.map((d,i)=>'<button onclick="detail(docs['+i+'])">'+when(d)+' · '+d[1]+'</button>').join('')+link('https://www.imdb.com/es/name/nm8418281/','Robert Arocha en IMDb'))
 }
 function choose(i){$('modal').close();go(i)}
 $('archive').onclick=archive;$('closeBtn').onclick=()=>$('modal').close()
@@ -692,7 +597,7 @@ const D={
 'Cargando la orquesta…':'Loading the orchestra…','Audio no disponible. Reintenta o abre el archivo de Musopen.':'Audio unavailable. Try again or open the Musopen file.',
 'Orquesta Sinfónica Nacional Checa':'Czech National Symphony Orchestra','Orquesta Sinfónica Nacional Checa para Musopen':'Czech National Symphony Orchestra for Musopen',
 'Peer Gynt, op. 46, n.º 1. Grabación íntegra, a velocidad natural.':'Peer Gynt, Op. 46, No. 1. Complete recording at natural speed.',
-'La línea azul sigue el tiempo del audio. Cuando el navegador puede analizar la grabación, las notas representan los sonidos predominantes de la melodía y los graves. Es una visualización aproximada a dos voces.':'The blue line follows the audio. When the browser can analyse the recording, the notes show the dominant sounds of the melody and the bass. It is an approximate two-voice visualisation.',
+'Las notas son las de la partitura de Grieg: la melodía y el bajo de su reducción para piano (C. F. Peters), sincronizados compás a compás con esta grabación. La línea azul sigue la música en tiempo real.':'The notes are those of Grieg’s score: the melody and bass of his own piano reduction (C. F. Peters), synchronised bar by bar with this recording. The blue line follows the music in real time.','Codificación de la partitura: Craig Stuart Sapp, KernScores.':'Score encoding: Craig Stuart Sapp, KernScores.','Partitura de Grieg':'Grieg’s score',
 'Grabación de dominio público ↗':'Public-domain recording ↗','Partitura de referencia':'Reference score',
 'Imágenes':'Images','Las fotografías marcadas como «Referencia» ilustran los programas, equipos y lugares en los que trabajé; pertenecen a sus autores y cadenas, y se muestran con fines informativos. Las fotos de mi trabajo y de mis proyectos son propias.':'Photos marked “Reference” illustrate the shows, equipment and places I worked with; they belong to their authors and networks and are shown for information only. Photos of my own work and projects are mine.',
 'Proyectos sin fecha precisa':'Projects without an exact date','Editor sénior en las temporadas Caribe y Patagonia':'Senior editor on the Caribbean and Patagonia seasons',
