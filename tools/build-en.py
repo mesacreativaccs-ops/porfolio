@@ -88,16 +88,7 @@ ATTRS = {
     'alt="Portada de mesacreativaccs.com en un móvil"': 'alt="Home page of mesacreativaccs.com on a phone"',
     'alt="Portada de mesacreativaccs.com/es en un móvil"': 'alt="Home page of mesacreativaccs.com/es on a phone"',
     'alt="Portada del curso de publicación web en un móvil"': 'alt="Home page of the web publishing course on a phone"',
-    'title="Venevisión: auxiliar de iluminación, 1987–1990"': 'title="Venevisión: lighting assistant, 1987–1990"',
-    'title="Venevisión: operador de audio, programación en vivo, compaginación y edición de audio analógica, 1990–1993"':
-        'title="Venevisión: audio operator for live programming, audio assembly and analog audio editing, 1990–1993"',
-    'title="Venevisión: edición de audio no lineal, banda internacional, foley y mezcla, 1993–1998"':
-        'title="Venevisión: nonlinear audio editing, international audio track (M&amp;E), foley and mixing, 1993–1998"',
-    'title="Venevisión: editor de vídeo en Avid Media Composer y dirección de postproducción, 1998–2002"':
-        'title="Venevisión: video editor on Avid Media Composer and post-production direction, 1998–2002"',
-    'title="Venevisión: editor de postproducción, 2002–2004"': 'title="Venevisión: post-production editor, 2002–2004"',
-    'title="Canal TLT: fundador y gerente del departamento de postproducción, 2016–2021"':
-        'title="Canal TLT: founder and manager of the post-production department, 2016–2021"',
+    'title="Trayectoria de Robert Arocha"': 'title="Career of Robert Arocha"',
 }
 for es_attr, en_attr in ATTRS.items():
     if es_attr not in body:
@@ -117,6 +108,8 @@ out = re.sub(r'(srcset|imagesrcset)="([^"]*)"',
 out = out.replace("url(assets/", "url(../assets/")
 out = sub1(r'const BASE = "assets/video/";', 'const BASE = "../assets/video/";', out)
 out = sub1(r'"assets/preview/"', '"../assets/preview/"', out)
+# La partitura de la trayectoria es la misma página, en inglés con ?lang=en
+out = sub1(r'src="trayectoria.html"', 'src="../trayectoria.html?lang=en"', out)
 
 # 5. En /en/ no hace falta el cambio de idioma por JavaScript
 out = sub1(r"\n  /\* Idioma:[^\n]*\n[^\n]*\n", "\n", out)

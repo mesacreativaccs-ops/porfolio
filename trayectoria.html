@@ -1,0 +1,807 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trayectoria · Robert Arocha</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 30%,#353b43,#16191e 85%);color:#fffaf0;font:15px Arial,sans-serif;min-height:100vh;display:grid;align-items:center}main{width:min(1200px,94vw);margin:26px auto}header,footer,.row{display:flex;align-items:center;gap:14px}header{margin:0 2% 28px}h1{font:normal clamp(38px,5vw,68px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:-.03em;margin:5px 0}small,.tag{font:bold 11px/1.5 Arial;letter-spacing:.18em;text-transform:uppercase}small{color:#aac9fc}button,select,a{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid #ffffff47;background:#ffffff06;padding:11px 16px;border-radius:30px}option{color:#222}button:hover,select:hover{background:#ffffff20}button:disabled{opacity:.35}a{text-underline-offset:4px}header button{margin-left:auto}#paper{position:relative;filter:drop-shadow(0 15px 16px #0006);--edge:clamp(14px,2.7vw,34px)}
+.sheet{position:relative;margin:0 calc(var(--edge)*.6);padding:16px calc(var(--edge) + 2%);background:linear-gradient(90deg,#ac8253,#eedebf 5%,transparent 14% 86%,#eddcbc 95%,#a87d45),radial-gradient(ellipse,#fff9e9,#f2e6ce);color:#28231f;clip-path:inset(0 0);animation:open 1.65s cubic-bezier(.68,.02,.2,1) both}
+.sheet:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23t)' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+.rod{position:absolute;inset:-5px auto -5px 0;width:var(--edge);background:linear-gradient(90deg,#6e4629,#c8a576 15%,#fff0c8 43%,#e0c190 68%,#895a31 98%);box-shadow:4px 2px 9px #24120477;border-radius:4px;animation:roll 1.65s cubic-bezier(.68,.02,.2,1) both}
+.rod:last-child{transform:scaleX(-1);left:calc(100% - var(--edge));animation-name:right}
+.rod:before,.rod:after{content:'';position:absolute;left:8%;width:84%;height:18px;border-radius:5px;background:linear-gradient(90deg,#402613,#d49e56,#ffdc90,#86572b,#412812);top:-15px;border-bottom:3px double #533619}.rod:after{top:auto;bottom:-15px;transform:rotate(180deg)}
+@keyframes open{from{clip-path:inset(0 50%)}}@keyframes roll{from{left:calc(50% - var(--edge))}}@keyframes right{from{left:50%}}
+.row{justify-content:space-between;font:italic 16px Georgia;color:#624a31;border-bottom:3px double #99794c83;padding:0 0 9px}.row:last-child{border:0;border-top:3px double #99794c83;padding:9px 0 0;font:12px Arial}
+article{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:22px;min-height:148px;padding:12px 0}.tag{color:#815b2d}h2,h3{font:normal clamp(26px,3vw,42px)/1.07 Georgia;margin:6px auto;letter-spacing:-.035em}h3{font-size:clamp(20px,2vw,29px)}p{margin:4px auto;line-height:1.35;color:#584832;max-width:680px}article a,article button{color:#1156a5;font:bold 13px Arial;padding:4px 0;border:none;text-decoration:underline;text-underline-offset:3px}
+#staff{position:relative;height:184px;margin:6px 0 0;touch-action:pan-y;cursor:ew-resize;--start:clamp(55px,9vw,100px)}
+.lines{position:absolute;left:12px;right:0;height:49px;top:24px;background:repeating-linear-gradient(#544936 0 1px,transparent 1px 12px);border-right:5px double}.low{top:116px}.lines svg{position:absolute;width:52px;height:104px;left:6px;top:-29px;fill:#24221c}.low svg{top:-25px}
+#track{position:absolute;inset:0 29px 0 var(--start)}.mark{position:absolute;top:0;height:100%;width:1px;pointer-events:none}.mark:before,.mark:after{content:'';position:absolute;left:-7px;top:43px;width:15px;height:10px;border-radius:50%;transform:rotate(-22deg);background:#453927}.mark:after{top:135px}.empty:after{background:none;border:1px solid #997951;height:8px;width:12px}.mark b{position:absolute;top:83px;transform:translateX(-50%);font:13px/18px Georgia;color:#695239}
+#needle{position:absolute;top:4px;bottom:2px;left:0;width:3px;background:#0467ea;box-shadow:0 0 8px #007bff80;transform:translateX(-50%);pointer-events:none}#needle:before{content:'';position:absolute;left:-6px;border:8px solid transparent;border-top:12px solid #0467ea}#needle b{position:absolute;top:73px;left:1px;transform:translateX(-50%);padding:5px 11px;background:#075ccc;color:white;border-radius:4px;font: bold 18px Arial}
+footer{justify-content:center;margin:32px 2% 0}#play{background:#aaceff;color:#112037;font-weight:bold;min-width:132px}input{flex:1;min-width:40px;accent-color:#83baff}#pos{font:14px monospace}dialog{border:0;background:#f8eed9;color:#292319;width:min(620px,94vw);max-height:85vh;padding:0}dialog::backdrop{background:#05090dcc}dialog header{background:#262a31;color:white;position:sticky;top:0;padding:14px;margin:0}#list{padding:18px}#list button,#list a{display:block;border-radius:0;text-align:left;width:100%;border-bottom:1px solid #c7b89e;padding:12px 4px}#list button:hover{background:#eadcbf}#list a{color:#1156a5}.frame{max-width:24%;height:112px;background:#272729;border-block:7px dotted #514c43;object-fit:contain;box-shadow:0 3px 6px #0003}.seal{color:#916631;font:italic 30px Georgia;border:4px double;border-radius:50%;width:64px;line-height:56px;flex-shrink:0}
+@media(max-width:680px){main{width:97vw}header{gap:7px}small,.tag{font-size:9px}button,select{font-size:13px;padding:10px}header>a,.seal,#pos{display:none}.row{font-size:13px}.row:last-child{font-size:10px}article{gap:7px;min-height:170px}#topCard{min-height:216px}p{font-size:13px}.frame{height:88px}footer{gap:6px;flex-wrap:wrap}#play{min-width:108px}input{flex-basis:100%;order:5}.lines svg{left:0;width:35px}.sheet{padding-inline:19px}#staff{--start:64px}h2{font-size:24px}h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.frame{width:clamp(110px,22vw,230px);max-width:31%;height:130px;cursor:zoom-in;border-block:5px dotted #4f4841}
+.zoom{display:block;width:100%;max-height:62vh;object-fit:contain;margin:14px auto}
+.thumb{max-width:30%;max-height:126px;object-fit:contain;cursor:zoom-in;border:4px solid #fff;box-shadow:0 3px 9px #24120447;transform:rotate(-2deg)}
+@media(max-width:680px){footer{gap:4px}footer button,footer select{font-size:12px;padding:9px 7px}#play{min-width:94px}.frame{height:92px}#music{order:6}.thumb{max-height:95px}}
+
+.shot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;cursor:zoom-in;text-decoration:none;border:0;border-radius:0;color:#624a31;flex:0 0 auto;max-width:31%}
+.shot img{display:block;width:clamp(170px,19vw,232px);height:117px;max-width:100%;object-fit:contain;background:#211f1d;box-shadow:0 3px 7px #3c260f35}
+.shot span{font:12px/1.2 Arial;max-width:230px}.shot:hover img,.shot:focus-visible img{outline:2px solid #1665be}
+.photos{display:flex;gap:10px;justify-content:center;max-width:37%;flex-shrink:0}.photos .shot{max-width:100%;min-width:0;flex-shrink:1}.photos .shot:has(+button) img,.photos .shot+button img{width:156px}
+#list .photos{max-width:100%}#list .shot{display:flex;text-align:center;width:auto}#list .shot img{width:100%;height:185px}
+article{min-height:180px}article>div:not(.photos){max-width:65%}article h2{font-size:clamp(23px,3vw,39px)}
+@media(max-width:680px){article,#topCard{flex-direction:column;gap:6px;min-height:238px;padding:6px 0}.photos,.shot,article>div:not(.photos){max-width:100%}.shot img{height:96px;width:175px}.photos .shot img{width:150px}.shot span{font-size:10px}.photos{width:100%}article h3{font-size:18px}article p{font-size:12px}.row{font-size:12px}main{margin:12px auto}footer{margin-top:24px}#staff{margin:0;transform:scaleY(.9)}}
+#staff{--start:159px}#track{right:12px}#marks svg{overflow:visible;display:block}#marks{color:#30271e}#marks .lit{color:#005de2}#marks text{fill:currentColor}#needle{width:2px;box-shadow:0 0 7px #007bff88}#needle b{font-size:14px;top:76px;padding:4px 8px}#needle:before{top:-20px}#needle{top:-1px}#needle b{top:81px}#staff{margin-top:20px}.key svg{overflow:visible}
+.key{position:absolute;left:71px;top:24px;display:flex;align-items:center;font:bold 24px/1 Georgia;color:#251f18}.key.fa{top:116px}.key span{position:relative;font-size:23px;margin-right:8px;letter-spacing:-2px}.key sup{font-size:inherit;vertical-align:-8px}.key b{font-size:24px}
+@media(max-width:680px){#staff{--start:108px}#track{right:6px}.key{left:44px}.key span{font-size:17px;margin-right:5px}.key b{font-size:18px}.key{top:29px}.key.fa{top:121px}#needle b{font-size:12px}.sheet{padding-inline:15px}}
+.key svg{height:48px;width:45px;margin-right:6px;overflow:visible}.key svg text{font-weight:400}@media(max-width:680px){.key svg{width:33px;margin-right:2px}} body{background:transparent;display:block;min-height:0}body.single{background:#24272c;color:white;min-height:100vh;display:grid;align-items:center}body.single main{margin:18px auto;width:min(94vw,1160px)}
+main{margin:0 auto;width:99%;max-width:1220px}main>header{display:none}.single main>header{display:flex}
+#rollWrap{position:relative;overflow:hidden;height:148px;transition:height 1.05s cubic-bezier(.58,.03,.24,1)}
+#inside{padding:27px 2px 6px;position:absolute;top:0;width:100%;transition:opacity .25s}
+#cover{position:absolute;inset:0;width:100%;height:148px;display:flex;align-items:center;justify-content:center;gap:26px;padding:0;border:none;border-radius:0;color:#fffbef;background:transparent;opacity:0;pointer-events:none;transition:opacity .22s}
+#cover .label{text-align:left}#cover strong{display:block;font:normal clamp(22px,3vw,34px) Georgia;letter-spacing:-.03em}#cover small{display:block;margin-top:8px;font-size:10px;letter-spacing:.12em}
+#cover .mini{position:relative;width:52px;height:110px;filter:drop-shadow(3px 4px 5px #0006);--edge:25px}#cover .mini .rod{animation:none}
+#cover .mini:after{content:'';position:absolute;inset:40% -2px;background:linear-gradient(90deg,#174686,#619dd9,#1c4882,#5083b5,#12376c);box-shadow:0 2px 3px #39230c88}
+#cover .start{display:grid;place-items:center;border-radius:50%;background:#aaceff;width:50px;height:50px;color:#192941;font-size:19px;transition:transform .28s}#cover:hover .start{transform:scale(1.09)}
+.closed #cover{opacity:1;pointer-events:auto;transition-delay:1s}.closed #inside{opacity:0;transition-delay:.85s;pointer-events:none}
+#paper .sheet,#paper .rod{animation:none!important;transition:clip-path 1s cubic-bezier(.58,.03,.24,1),left 1s cubic-bezier(.58,.03,.24,1)}
+.closed .sheet{clip-path:inset(0 50%)}.closed #paper .rod{left:calc(50% - var(--edge))}.closed #paper .rod:last-child{left:50%}
+footer{gap:9px;margin:27px 1% 0;transition:opacity .2s .7s}.closed footer{opacity:0;transition-delay:0s}footer button,footer select{padding:9px 13px}#play{min-width:119px}
+.shot img{background:transparent;box-shadow:none;object-fit:contain;display:block;border-radius:3px}.shot span{max-width:225px}
+.shot.web img{height:150px;width:144px}.shot.web{max-width:32%}.shot.web span{max-width:150px}
+#topCard,#bottomCard{height:194px;min-height:194px}
+@media(min-width:850px){#topCard,#bottomCard{height:182px;min-height:182px}}
+@media(max-width:850px){footer{flex-wrap:wrap}#seek{order:10;min-width:90%}#pos{display:none}footer button,footer select{font-size:12px;padding:8px}#play{min-width:95px}}
+@media(max-width:680px){#topCard,#bottomCard{height:268px;min-height:268px}#cover{gap:13px}#cover .mini{width:36px;height:92px;--edge:18px}#cover .start{width:34px;height:34px;font-size:13px}#cover small{font-size:8px}#cover strong{font-size:20px}#topCard h2{font-size:21px}.shot.web img{height:125px}.shot.web{max-width:90%}#staff{margin:0}footer{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:680px){#topCard h2{font-size:20px;line-height:1.04;margin:2px 0}article p{margin:1px auto}#topCard .shot img{height:88px}#topCard .shot.web img{height:115px}#topCard a{font-size:11px}article .tag{letter-spacing:.1em}#topCard .shot span{max-width:235px}#topCard{gap:4px}#bottomCard .photos .shot img{max-width:100%}}
+#rollWrap:not(.closed) #cover{visibility:hidden}.closed #inside{visibility:hidden;transition:opacity .2s .82s,visibility 0s 1s}
+.shot.personal img{width:158px;height:150px;object-fit:contain}.shot.personal span{font-size:11px}@media(max-width:680px){#topCard .shot.personal img{height:113px;width:135px}#topCard .shot.personal{max-width:100%}}  .recording{display:flex;justify-content:center;gap:6px 18px;font:13px/1.3 Arial;color:#e3e7ed;flex-wrap:wrap;text-align:center;margin:14px auto 4px}#elapsed{font-variant-numeric:tabular-nums}#audioHelp{text-align:center;padding:8px;font-size:13px}#audioHelp input{max-width:170px}.closed .recording,.closed #audioHelp{visibility:hidden}@media(max-width:700px){.recording{font-size:11px}}
+#topCard .phoneSite{margin:0;display:grid;justify-items:center;gap:3px;flex-shrink:0}#topCard .phoneSite .shot{max-width:100%}#topCard .phoneSite img{height:135px}#topCard .phoneSite a{font:600 13px/1.5 Arial;color:#174874;text-decoration:underline;text-underline-offset:3px;padding:3px 0}#topCard .phoneSite a:hover{color:#7c361f}@media(max-width:680px){#topCard .phoneSite .shot.web img{height:105px}}</style>
+<main><header><div><small>Robert Arocha</small><h1>Trayectoria</h1></div><button id="archive">Archivo</button><a href="https://www.imdb.com/es/name/nm8418281/" target="_blank" rel="noopener">IMDb ↗</a></header>
+<div id="rollWrap" class="closed"><button id="cover"><span class="mini"><i class="rod"></i><i class="rod"></i></span><span class="label"><strong>Abrir el pergamino</strong><small>1987 — 2026 · 3 min 49 s</small></span><span class="start">▶</span></button><div id="inside"><section id="paper"><div class="sheet"><div class="row"><span>Sol · Cargos y producciones</span><span>1987 — 2026</span></div>
+<article id="topCard"></article>
+<div id="staff" title="La mañana · Grieg · 6/8" aria-label="Desliza para recorrer la partitura">
+<svg style="position:absolute;top:24px;left:0" width="14" height="141" viewBox="0 0 14 141"><path d="M13 0C-8 26 22 51 0 70Q16 62 8 34Q4 14 13 0M13 141C-8 115 22 89 0 70Q16 78 8 106Q4 127 13 141M12 0H14V141H12"/></svg>
+<div class="lines"><svg viewBox="0 0 52 104"><path d="M24 74C-12 53 53 32 30 1C9 18 27 46 32 83C35 102 14 104 14 92A6 6 0 1 1 20 98Q34 101 30 82C23 47 15 23 30 12C40 30 -9 43 12 70C23 84 48 76 43 57C38 38 11 50 21 65L26 69C14 52 39 49 40 62Q41 77 24 74"/></svg></div>
+<div class="lines low"><svg viewBox="0 0 52 104"><path d="M6 80C46 59 34 14 13 28Q5 33 6 42A7 7 0 1 0 9 36C21 14 48 49 6 80"/><circle cx="42" cy="31" r="3.3"/><circle cx="42" cy="43" r="3.3"/></svg></div>
+<div class="key" aria-hidden="true"><svg width="48" height="65" style="overflow:visible" viewBox="0 8 48 48"><text x="0" y="16" font-size="24">♯</text><text x="11" y="34" font-size="24">♯</text><text x="22" y="10" font-size="24">♯</text><text x="33" y="28" font-size="24">♯</text></svg><b>6<br>8</b></div><div class="key fa" aria-hidden="true"><svg width="48" height="65" style="overflow:visible" viewBox="0 8 48 48"><text x="0" y="28" font-size="24">♯</text><text x="11" y="46" font-size="24">♯</text><text x="22" y="22" font-size="24">♯</text><text x="33" y="40" font-size="24">♯</text></svg><b>6<br>8</b></div><div id="track"><div id="marks"></div><div id="needle"><b id="year"></b></div></div></div>
+<article id="bottomCard"></article><div class="row"><span>Fa · Formación y técnica</span><span>25 fichas</span></div></div><i class="rod"></i><i class="rod"></i></section>
+<audio id="orchestra" preload="none" src="assets/trayectoria/grieg-la-manana.mp3"></audio><footer><button id="prev" aria-label="Anterior">◀</button><button id="play">▶ Reproducir</button><button id="next" aria-label="Siguiente">▶</button><button id="music" aria-pressed="true" title="La mañana · Edvard Grieg">♫ Música</button><input id="seek" type="range" min="0" value="0" aria-label="Recorrer hitos"><span id="pos"></span><select id="jump" aria-label="Ir al año"></select><button id="reset" title="Volver a abrir el pergamino" aria-label="Reiniciar">↺</button><button id="archive2">Archivo</button><button id="fold">Cerrar</button></footer><div class="recording"><span>Grieg · La mañana</span><span id="audioStatus">Orquesta Sinfónica Nacional Checa</span><span id="elapsed">0:00 / 3:49</span></div><div id="audioHelp" hidden><label>Abrir grabación local <input type="file" id="chooseAudio" accept="audio/ogg,audio/mpeg,.ogg,.mp3"></label> <button id="withoutAudio">Continuar sin sonido</button></div></div></div></main>
+<dialog id="modal"><header>Archivo · Robert Arocha<button id="closeBtn">Cerrar ×</button></header><div id="list"></div></dialog>
+<script>const titles=['Miss Venezuela','Niña bonita','Alba Marina','Fabiola','Maribel','Paraíso','Pasionaria','Sueño contigo','Inés Duarte, secretaria','Adorable Mónica','Muñeca','Bellísima','Mundo de fieras','La mujer prohibida','Macarena','Cara Sucia','Peligrosa','Ka Ina','Sol de tentación','Quirpa de tres mujeres','El Perdón de los Pecados','Entre tú y yo','Jugando a ganar','El país de las mujeres','Cosita rica','Bienvenidos','Cheverísimo','El Show de Joselo','Noticiero Venevisión','¡Así son las cosas!']
+const docs=[
+['1988-03-09','Operador de audio en TV · I','Academia Nacional de Ciencias y Artes del Cine y la Televisión · 20 h',15],
+['1988-04-15','Operador de audio en TV · II','Academia Nacional de Ciencias y Artes del Cine y la Televisión · 20 h',16],
+['1989-07-28','Operador de estaciones de radiocomunicaciones','Ministerio de Transporte y Comunicaciones',9],
+['1991-08-23','Técnicas básicas de audio para TV · I','Venevisión · 22 h',12],
+['1991-11-04','Técnicas básicas de audio para TV · II','Venevisión',13],
+['1993-05-26','Técnicas básicas de audio para TV · III','CEPAC · 34 h',14],
+['1993-08-14','Consolas Soundcraft SAC-200 y Studer 970-3','CEPAC · 8 h',11],
+['1993-08-21','Consolas de audio Harrison Pro-790','CEPAC · 8 h',23],
+['1993-09-11','VTR-D2, DVR-20 y calidad de la señal de vídeo','CEPAC · 8 h',17],
+['1993-11-20','Conexiones en instalaciones de audio en TV','Seminario · CEPAC · 8 h',21],
+['1995-11-07','Inglés americano intensivo','English Lab · Caracas',8],
+['1997-03-25','Avid Media Composer 101','Centro de Capacitación del Arte y la Tecnología',7],
+['2001-12-04','Carta de agradecimiento · Noticiero Venevisión','Por mi colaboración en la realización de «Vargas, el dolor de un pueblo».',20],
+['2004-02-11','Sony Entertainment Television · Editor sénior de Avid','Constancia laboral · Enero a febrero de 2004',24],
+['2006-07-21','AXN Producciones · Editor sénior de Avid','Constancia laboral · Enero a julio de 2006',25],
+['2011-02-08','Operación de la cámara AG-HVX200P','Hercasa Tecnología · 8 h',19],
+['2025-10-18','Business English · Part 1','8 horas · 2 módulos',0],
+['2025-10-31','Técnicas creativas avanzadas en fotografía digital','FOCYL · Valladolid · 40 h',22],
+['2025-11-02','IA práctica para marketing','Google · 2 h',6],
+['2025-11-05','Business English · Part 2','8 horas · 2 módulos',1],
+['2025-11-05','Modern Video Editing Techniques','University of Colorado Boulder · Coursera',18],
+['2025-12-12','Fotografía digital y empresa','IMST07 · 20 h',5],
+['2026-08-31','Competencia en IA · Marco y fundamentos','Academia Claude',10],
+['2026-11','Publicación de páginas web (MF0952_2)','FOCYL · Valladolid · Certificado de profesionalidad IFCD0110',2],
+['2026-12','Publicación de páginas web (MF0952_2)','Training Consulting · Valladolid · Certificado de profesionalidad IFCD0110',2],
+['Sin fecha','Claude 101','Academia Claude',3]]
+const years=[
+[1987,['Asistente de iluminación',0]],
+[1988,[1,2,7,27,25]],[1989,[3,4,5,27,25]],[1990,[6,8,9,10,27,25]],[1991,[11,12,13]],[1992,[14,15,26]],[1993,['Asistente de audio']],[1994,[16,28,29]],[1995,[17]],[1996,[18,19,20]],[1997,[21]],[1998,[22]],[1999,[23]],[2001,['Reconocimiento de Noticiero Venevisión']],[2002,['Venevisión','Videoevents · 2002–2005']],[2003,['Vargas, el dolor de un pueblo',24]],[2004,['Sony Entertainment Television']],[2005,['MINTUR · 2005–2016','Turiamo','Cinesa · 2005–2006']],[2006,['AXN Producciones','HBO Latin America · AXN y Sony']],[2008,['Makinando']],[2009,['The Amazing Race Latinoamérica','HBO · E!']],[2010,['Cine Materiales · 2010–2011']],[2011,['The Amazing Race Latinoamérica','MINTUR · Cine Materiales']],[2012,['Laura Visconti']],[2015,['Feria Internacional de Turismo de Venezuela','Alimentos Prodalva']],[2016,['Canal TLT · 2016–2021','Videoevents · 2016–2024']],[2021,['Canal TLT · Videoevents']],[2024,['Videoevents']],[2025,['Fotografía, edición e idiomas']],[2026,['El tiempo','Lo que dejamos salir','Desarrollo web con IA']]]
+const extra={3:'1989–1990',8:'1990–1991',23:'1999–2000',24:'2003–2004',26:'Desde 1992',27:null}
+const stops=[]
+for(const [year,projects] of years){
+ const list=docs.filter(d=>d[0].startsWith(year))
+ for(let i=0;i<Math.max(projects.length,list.length);i++){
+ const p=projects[i%projects.length], doc=list.length?list[Math.floor(i*list.length/Math.max(list.length,projects.length))]:null
+ const date=year===2003?'2003–2004':year===1987?(i?'Diciembre de 1987':'Septiembre de 1987'):extra[p]||String(year)
+ const type=year===1993?'Venevisión':year===2004||year===2006?'Televisión':year===1987?(i?'Programa especial':'Dramáticos y programas especiales'):year===2001?'Reconocimiento':year===2003&&i===0?'Documental':year>2004||year===2002?'Trayectoria':p>=28?'Prensa y opinión':p>=25?'Humor':'Dramáticos'
+ stops.push({year,date,type,p,title:titles[p]||p,doc})
+ }}
+
+
+
+
+const roles={
+'Venevisión':'Editor de postproducción · 2002–2004',
+'Sony Entertainment Television':'Editor sénior de Avid · Enero a febrero de 2004',
+'AXN Producciones':'Editor sénior de Avid · Enero a julio de 2006',
+'Feria Internacional de Turismo de Venezuela':'Edición y postproducción',
+'Alimentos Prodalva':'Buenas prácticas de manufactura · Producción, cámara DSLR, edición y postproducción',
+'El tiempo':'Cortometraje · Dirección, cámara, montaje y color · ESI',
+'Lo que dejamos salir':'Fotografía en blanco y negro · Textos y montaje · ESI',
+'Desarrollo web con IA':'Diseño y publicación de webs y aplicaciones · FOCYL y Training Consulting',
+'Canal TLT · 2016–2021':'Fundador y gerente del departamento de postproducción',
+'Videoevents · 2016–2024':'Director general',
+'Videoevents':'Dirección general · 2016–2024',
+'Canal TLT · Videoevents':'Gerencia de postproducción en TLT y dirección general de Videoevents',
+'MINTUR · 2005–2016':'Editor y asesor audiovisual · Conoce Venezuela · Producción, dirección y edición',
+'Videoevents · 2002–2005':'Empresa propia · En paralelo con Venevisión hasta 2004',
+'HBO Latin America · AXN y Sony':'Lost · Promociones y especiales para AXN y Sony en Avid Media Composer'
+}
+function career(y,t){
+ if(y===1992&&t===titles[15])return 'Venevisión · Comencé a preparar la banda internacional de audio de Cara Sucia para su doblaje en otros idiomas.'
+ if(y===1993)return 'Venevisión · Asistencia de audio en diversos proyectos de televisión.'
+ if(y<1991&&(t===titles[25]||t===titles[27]))return 'Venevisión · Asistente de iluminación · 1988–1990'
+ if(t==='Vargas, el dolor de un pueblo')return 'Noticiero Venevisión · Colaboración en la realización del documental.';if(y===2001)return '«Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas en 2001.';if(roles[t])return roles[t]
+ if(y<=1990)return y===1987&&t==='Asistente de iluminación'?'Venevisión · Septiembre de 1987 — septiembre de 1990 · 3 años':'Venevisión · Asistente de iluminación'+(y===1990?' hasta septiembre':'')
+ if(y<1993)return 'Venevisión · Microfonista (boom) y operador de audio en directo. Después, compaginación y edición en cinta de bobina abierta.'
+ if(y<1998)return 'Venevisión · Edición no lineal en WaveFrame. Bandas internacionales, ambientes, efectos, foley y mezcla de musicales.'
+ if(y<2002)return 'Venevisión · Edición de vídeo en Avid Media Composer y dirección de postproducción'
+ if(y<2005)return 'Venevisión · Editor de postproducción · Videoevents en paralelo'
+ if(y<=2015)return 'En paralelo con MINTUR · Editor y asesor audiovisual (2005–2016)'
+ return ''
+}
+
+
+
+const bank={"40_2":["https://www.ntn24.com/noticias-actualidad/conatel-renovo-concesion-al-canal-venevision-98960","assets/trayectoria/40-2.webp"],"20_0":["https://www.pinterest.com/pin/ins-mara-calero-miss-universe-venezuela-1987--428827195759291489/","assets/trayectoria/20-0.webp"],"p1":["https://meridiano.net/farandula/farandula/280450/-mucha-nostalgia--ruddy-rodriguez-revive-recuerdo-de--nina-bonita--junto-a-luis-jose-santander.html","assets/trayectoria/p1.webp"],"lee":["https://theatrecrafts.com/archive/documents/colortran_prestige_series2000c.pdf","assets/trayectoria/lee.webp"],"p7":["https://www.filmaffinity.com/es/movieimage.php?imageId=136664110","assets/trayectoria/p7.webp"],"80_2":["https://www.imdb.com/title/tt14177138/","assets/trayectoria/80-2.webp"],"p25":["https://www.imdb.com/title/tt0346607/","assets/trayectoria/p25.webp"],"42_1":["https://compulite.com/news/projects/survivor-israel","assets/trayectoria/42-1.webp"],"p4":["https://br.pinterest.com/pin/maribel-1989--663647695113707374/","assets/trayectoria/p4.webp"],"86_4":["https://www.geocities.ws/rockenfantasia/galeria/portadas/venevision90.htm","assets/trayectoria/86-4.webp"],"86_1":["https://www.imdb.com/title/tt0346607/mediaviewer/rm3900408833/","assets/trayectoria/86-1.webp"],"p6":["https://www.imdb.com/title/tt0224941/","assets/trayectoria/p6.webp"],"81_0":["https://www.pinterest.com/pin/428123508327282497/","assets/trayectoria/81-0.webp"],"p9":["https://www.themoviedb.org/tv/217663-adorable-monica","assets/trayectoria/p9.webp"],"86_0":["https://www.geocities.ws/rockenfantasia/galeria/portadas/venevision90.htm","assets/trayectoria/86-0.webp"],"10_0":["https://www.soundonsound.com/music-business/hot-metal-welcome-1979-studios","assets/trayectoria/10-0.webp"],"p12":["https://www.expreso.ec/ocio/30-anos-mundo-fieras-107294.html","assets/trayectoria/p12.webp"],"p13":["https://www.filmaffinity.com/es/film523154.html","assets/trayectoria/p13.webp"],"p14":["https://www.imdb.com/title/tt0222587/","assets/trayectoria/p14.webp"],"p15":["https://x.com/PantallaDeOro/status/1503757713272102922","assets/trayectoria/p15.webp"],"p26":["https://www.imdb.com/title/tt12683972/","assets/trayectoria/p26.webp"],"11_1":["https://yellowtechnology.co.uk/audio-wiring","assets/trayectoria/11-1.webp"],"34_1":["https://commons.wikimedia.org/wiki/File%3ANHKn_%C3%A4%C3%A4nitarkkaamo_-_Audio_Control_Room_NHK%2C_Tokyo.jpg","assets/trayectoria/34-1.webp"],"4_0":["https://www.rtve.es/fotogalerias/museo-rtve-evolucion-tecnologica-en-tve/187815/camara-fernseh-philips-gmbh-orticon-k30k-101e/43/","assets/trayectoria/4-0.webp"],"har":["","assets/trayectoria/har.webp"],"p16":["https://www.imdb.com/es/title/tt0362363/","assets/trayectoria/p16.webp"],"p28":["https://www.imdb.com/title/tt9548634/mediaviewer/rm581724672/","assets/trayectoria/p28.webp"],"asi2":["","assets/trayectoria/asi2.webp"],"p17":["https://www.el-carabobeno.com/ka-ina-regresa-a-las-pantallas-de-venevision/","assets/trayectoria/p17.webp"],"p18":["https://www.imdb.com/title/tt0306394/mediaviewer/rm574632705/","assets/trayectoria/p18.webp"],"p19":["https://venevisionplay.com/serie/6426e4e7c73625f9e381178c","assets/trayectoria/p19.webp"],"perdon":["","assets/trayectoria/perdon.webp"],"66_0":["https://massaget.kz/kino/ya-lyublyu-ego-mama-serialyinyin-akterler-kazr-kanday-75318/","assets/trayectoria/66-0.webp"],"jugar":["","assets/trayectoria/jugar.webp"],"p23":["https://www.venevisionplay.com/serie/6426e4dcc73625f9e3810e97","assets/trayectoria/p23.webp"],"5_3":["https://www.ebay.com/itm/185566338749","assets/trayectoria/5-3.webp"],"vargas":["","assets/trayectoria/vargas.webp"],"cosita":["","assets/trayectoria/cosita.webp"],"key":["","assets/trayectoria/key.webp"],"41_0":["https://www.tucayatravel.com/post/voyage-vers-la-plus-haute-chute-d-eau","assets/trayectoria/41-0.webp"],"5_0":["https://en.wikipedia.org/wiki/List_of_Panasonic_camcorders","assets/trayectoria/5-0.webp"],"32_0":["https://www.primevideo.com/detail/Lost/0NYGDPRS9KN6YK7NA5BLSYCD44","assets/trayectoria/32-0.webp"],"32_1":["https://www.reflex.cz/clanek/causy/73577/lost-ztraceni.html","assets/trayectoria/32-1.webp"],"30_0":["https://bancodeseries.com.br/index.php?action=ss&serieid=6314","assets/trayectoria/30-0.webp"],"39_1":["https://www.cinedump.com/reviews/2024/social-media-monster","assets/trayectoria/39-1.webp"],"pFeria Internacional de Turismo de Venezuela":["https://mesacreativaccs-ops.github.io/porfolio/","assets/trayectoria/pferia-internacional-de-turismo-de-venezuela.webp"],"13_0":["https://www.nikonusa.com/p/d850-refurbished/1585B/overview","assets/trayectoria/13-0.webp"],"31_0":["https://www.hollogramtv.com/2021/01/la-tele-tuya-tlt-venezuela-canal-roku.html","assets/trayectoria/31-0.webp"],"31_1":["https://iteleflix.com/ver/la-tele-tuya-venezuela-en-directo-online/","assets/trayectoria/31-1.webp"],"38_0":["https://www.miamiandbeaches.com/l/business-resources/gustavo-fernandez-photography/25324","assets/trayectoria/38-0.webp"],"avid":["","assets/trayectoria/avid.webp"],"13_1":["https://alexgubski.com/peter-lik-photography","assets/trayectoria/13-1.webp"],"pEl tiempo":["https://mesacreativaccs-ops.github.io/porfolio/","assets/trayectoria/pel-tiempo.webp"],"web":["","assets/trayectoria/web.webp"],"36_1":["https://learnenglishteens.britishcouncil.org/exams/listening-exams/while-you-listen","assets/trayectoria/36-1.webp"],"37_0":["https://www.osedea.com/industry/fintech","assets/trayectoria/37-0.webp"],"50_2":["https://spidersweb.pl/2024/02/sieci-neuronowe-czym-sa-i-jak-dzialaja.html","assets/trayectoria/50-2.webp"],"45_1":["https://www.cometly.com/post/marketing-analytics-techniques","assets/trayectoria/45-1.webp"],"15_0":["https://www.radioworld.co.uk/second_hand_icom_ic-735_hf_all_mode_transceiver","assets/trayectoria/15-0.webp"],"sac":["","assets/trayectoria/sac.webp"],"2_0":["https://auction.ru/offer/studer_970_reklama-i200896052644619.html","assets/trayectoria/2-0.webp"],"4_1":["https://www.letao.com.tw/yahoojp/auctions/item.php?aID=o1010187362","assets/trayectoria/4-1.webp"],"wave":["","assets/trayectoria/wave.webp"]}
+const visuales=[
+'42_0','20_0','p1','42_0','p7','80_2','p25',
+'p4','p4','86_4','80_4','86_1',
+'p6','81_0','p9','86_0','80_1','p25',
+'35_0','p12','p13','p14','p15','p26',
+'35_1','34_0','34_1','34_2','34_3',
+'p16','p28','83_3','p17','p18','p19','43_0','66_0','6_0','p23','84_1',
+'40_1','44_1','82_1','33_0','41_0','44_0','33_1','32_0','32_1','44_1','30_0','39_0','44_0','30_0','41_0','33_0',
+'pFeria Internacional de Turismo de Venezuela','pAlimentos Prodalva','31_0','44_0','31_1','44_1',
+'13_0','38_0','14_0','39_1','14_1','13_1','pEl tiempo','pLo que dejamos salir','37_0']
+visuales[7]='42_1';visuales[36]='66_0'
+const extras={
+0:'Iluminación de plató · Referencia',1:'Inés María Calero · Referencia de 1987',3:'Iluminación de plató · Referencia',7:'Iluminación escénica · Referencia',9:'Venevisión · Archivo gráfico',15:'Programación de Venevisión · 1990',16:'Joselo · Retrato',18:'Microfonista · Referencia',24:'Pértiga de sonido · Referencia',25:'Control de audio · Referencia',26:'Estudio de televisión · Referencia',27:'Control de realización · Referencia',28:'Mezcla en televisión · Referencia',31:'Óscar Yanes · Retrato',35:'Foley · Referencia',37:'Edición en Avid · Referencia',39:'Vargas · Archivo histórico',40:'Estudio de Venevisión',41:'Vídeo de eventos · Referencia',43:'Sala de montaje · Referencia',44:'Salto Ángel · Referencia turística',45:'Cámara de producción · Referencia',46:'Sala de edición · Referencia',47:'Lost · Imagen promocional',48:'Lost · Imagen promocional',49:'Producción de eventos · Referencia',51:'Edición de vídeo · Referencia',52:'Rodaje · Referencia',54:'Canaima · Referencia turística',55:'Montaje de vídeo · Referencia',59:'Producción de eventos · Referencia',61:'Rodaje de eventos · Referencia',62:'Cámara réflex · Referencia',63:'Estudio fotográfico · Referencia',64:'Edición · Referencia',65:'Montaje · Referencia',66:'Posproducción · Referencia',67:'Cámara réflex · Referencia',70:'Desarrollo web · Referencia'}
+visuales[0]="40_2";extras[0]="Plató de televisión · Referencia"
+visuales[3]="lee";extras[3]="Iluminación · Colortran"
+visuales[5]="80_2";extras[5]="El Show de Joselo"
+visuales[10]="80_2";extras[10]="El Show de Joselo"
+visuales[16]="80_2";extras[16]="El Show de Joselo"
+visuales[18]="10_0";extras[18]="Audio en cinta · Referencia"
+visuales[24]="11_1";extras[24]="Conexiones de audio"
+visuales[25]="10_0";extras[25]="Cinta de bobina abierta"
+visuales[26]="34_1";extras[26]="Estudio de televisión"
+visuales[27]="4_0";extras[27]="Grabación digital D-2"
+visuales[28]="har";extras[28]="Harrison PRO-790"
+visuales[31]="asi2";extras[31]="Óscar Yanes · Episodio 10"
+visuales[35]="perdon";extras[35]="El Perdón de los Pecados"
+visuales[37]="jugar";extras[37]="Jugando a ganar"
+visuales[39]="p28";extras[39]="Noticiero Venevisión"
+visuales[40]="40_2";extras[40]="Plató · Referencia"
+visuales[41]="5_3";extras[41]="Cámara de vídeo · Referencia"
+visuales[42]="cosita";extras[42]="Cosita rica"
+visuales[43]="key";extras[43]="Teclado de Avid"
+visuales[45]="5_0";extras[45]="Cámara · Referencia"
+visuales[46]="key";extras[46]="Teclado de edición"
+visuales[49]="5_3";extras[49]="Cámara · Referencia"
+visuales[51]="39_1";extras[51]="Montaje de vídeo"
+visuales[52]="5_0";extras[52]="Cámara · Referencia"
+visuales[55]="key";extras[55]="Teclado de edición"
+visuales[57]="13_0";extras[57]="Cámara DSLR · Referencia"
+visuales[59]="5_3";extras[59]="Cámara de producción"
+visuales[61]="5_0";extras[61]="Vídeo de eventos · Referencia"
+visuales[64]="avid";extras[64]="Avid Media Composer"
+visuales[66]="key";extras[66]="Teclado de Avid"
+visuales[69]="13_0";extras[69]="Fotografía · Cámara réflex"
+visuales[70]="web";extras[70]="Mesa Creativa España"
+visuales.splice(42,0,'vargas')
+for(let k=71;k>42;k--)extras[k]=extras[k-1]
+extras[42]='Vargas · Fotograma del documental'
+const equipo={
+15:['34_2','Control de televisión'],16:['34_0','Mezcla de audio'],9:['15_0','Transceptor de radio'],12:['35_1','Micrófono de pértiga'],13:['10_0','Cinta de bobina abierta'],14:['34_1','Control de sonido'],
+11:['1_0','Soundcraft SAC200','2_0','Studer · Serie 970'],23:['48_0','Harrison 32C · Misma marca, otro modelo'],17:['4_1','Sony DVR-20 · D-2'],21:['11_1','Panel de conexiones'],8:['36_1','Laboratorio de idiomas'],7:['6_0','Edición en Avid'],20:['p28','Noticiero Venevisión'],24:['33_1','Avid Media Composer 8000'],25:['33_0','Sala de edición'],19:['5_3','Panasonic AG-HVX200P'],0:['36_1','Práctica de comprensión oral'],1:['36_1','Laboratorio de idiomas'],22:['13_1','Nikon D850'],6:['45_1','Análisis de marketing'],18:['14_0','Edición en DaVinci Resolve'],5:['38_0','Fotografía de producto'],10:['50_2','Redes neuronales'],2:['37_0','Editor de código'],3:['50_2','Redes neuronales']}
+
+Object.assign(equipo,{
+15:['sac','Consola de audio · Referencia'],16:['34_1','Estudio de audio'],12:['11_1','Instalación de audio'],11:['sac','Soundcraft SAC-200','2_0','Studer · Serie 970'],23:['har','Harrison PRO-790'],7:['avid','Avid Media Composer','key','Teclado de Avid'],24:['avid','Interfaz de Avid'],25:['key','Teclado de Avid'],18:['39_1','Línea de edición'],20:['vargas','Vargas · Fotograma del documental']})
+function oficio(s,i){
+ if(s.year===2008)return ['avid','Avid Media Composer','Montaje y postproducción de Cambia la Ruta','Interfaz de Avid']
+ if(s.title.startsWith('Canal TLT'))return ['fcpx','Final Cut Pro X','Edición de vídeo para La Tele Tuya','Estación de edición · TLT']
+ if(s.title.startsWith('MINTUR'))return ['fcp','Final Cut Pro','Edición y postproducción para MINTUR','Estación de edición']
+ if(s.year===1989&&visuales[i]==='lee')return ['mole','Farol Mole-Richardson','Iluminación de plató para dramáticos de Venevisión','Mole-Richardson']
+ if(s.year<=1990)return [i===3?'40_2':'lee','Lee Colortran 2000','Operación de iluminación · 1987–1990',i===3?'Plató de TV · Referencia':'Serie Prestige 2000C · Referencia']
+ if(s.year===1992)return i===22?['wave','Banda internacional','Ambientes y efectos para el doblaje','WaveFrame · Referencia']:['10_0','Edición analógica','Compaginación en cinta de bobina abierta','Grabadora de cinta']
+ if(s.year<=1997)return ['wave','Edición de audio en WaveFrame','Bandas internacionales, efectos, foley y mezcla','WaveFrame']
+ if(s.year<=2006)return [visuales[i]==='key'||i%2===0?'avid':'key','Avid Media Composer','Edición no lineal de vídeo','Avid · Referencia']
+ if(s.year<=2015)return [visuales[i]==='key'?'avid':i%2?'key':'avid','Montaje audiovisual','Edición y postproducción','Avid · Referencia']
+ return [i%2?'avid':'39_1','Postproducción de vídeo','Organización y montaje de secuencias','Edición digital · Referencia']
+}
+Object.assign(bank,{"robert1":["","assets/trayectoria/robert1.webp"],"robert2":["","assets/trayectoria/robert2.webp"]})
+for (let [i,s] of stops.entries()){
+ if(s.year===2008&&s.title==='Makinando'){
+   s.title='Cambia la Ruta';s.type='Makinando · Sun Channel';visuales[i]='robert1';extras[i]='Robert Arocha · Avid Media Composer'
+   roles[s.title]='Edición y postproducción del reality en Avid Media Composer.'
+ }
+ if(s.year===2016&&s.title.startsWith('Canal TLT')){
+   visuales[i]='robert2';extras[i]='Robert Arocha · Final Cut Pro'
+   roles[s.title]='Fundador y gerente del departamento de postproducción · Edición en Final Cut Pro.'
+ }
+}
+Object.assign(bank,{"fcp":["","assets/trayectoria/fcp.webp"],"fcpx":["","assets/trayectoria/fcpx.webp"],"mole":["","assets/trayectoria/mole.webp"],"joselo":["","assets/trayectoria/joselo.webp"],"bien":["","assets/trayectoria/bien.webp"]});
+for(const [i,s] of stops.entries()){
+ if(s.year===1989&&['Fabiola','Maribel','Paraíso'].includes(s.title)){
+   s.doc=null;visuales[i]='lee';extras[i]='Lee Colortran 2000'
+ }
+ if(s.title==='El Show de Joselo'){visuales[i]='joselo';extras[i]='Joselo · Venevisión'}
+ if(s.title==='Bienvenidos'){visuales[i]='bien';extras[i]='Elenco de Bienvenidos · Venevisión'}
+ if(s.title.startsWith('MINTUR')){
+   roles[s.title]=s.year===2005?'Editor y asesor audiovisual · Conoce Venezuela · Producción, dirección y edición en Final Cut Pro':'Edición en Final Cut Pro para MINTUR · En paralelo con Cine Materiales'
+   if(s.doc){visuales[i]='fcp';extras[i]='Final Cut Pro'}
+ }
+ if(s.title.startsWith('Canal TLT')){
+   visuales[i]='robert2';extras[i]='Robert Arocha · Final Cut Pro X'
+   roles[s.title]=s.year===2016?'Fundador y gerente de postproducción · Edición en Final Cut Pro X':'Gerencia de postproducción en TLT · Edición en Final Cut Pro X · Dirección general de Videoevents'
+ }
+}
+
+/* Las fotos se cargan solo cuando aparecen en pantalla (antes se precargaban todas). */
+function photoButton(key,label){
+ const el=document.createElement('button');el.className='shot'+(key.startsWith('robert')?' personal':'')+(key==='web'?' web':'');el.type='button';el.setAttribute('aria-label','Ampliar · '+label)
+ const im=new Image();im.decoding='async';im.src=bank[key][1];im.alt=label
+ const cap=document.createElement('span');cap.textContent=label
+ el.append(im,cap);el.onclick=()=>show('<h3>'+label+'</h3><img alt="" class="zoom" src="'+im.src+'">'+(bank[key][0]?link(bank[key][0],'Consultar fuente'):''))
+ return el
+}
+function courseImages(doc,node){
+ const [k,l,k2,l2]=equipo[doc[3]]
+ const box=document.createElement('div');box.className='photos'
+ box.append(photoButton(k,l));if(k2)box.append(photoButton(k2,l2))
+ node.prepend(box)
+}
+function paint(s,i){
+ const top=$('topCard'),bottom=$('bottomCard')
+ const caption=extras[i]||([57,58,69,70].includes(i)?'Fotograma del porfolio':i===22?'Fotograma de Cara Sucia':'Referencia visual · '+s.title)
+ if(s.title==='Desarrollo web con IA'){
+ const fig=document.createElement('figure'),phone=photoButton('web','Mesa Creativa España')
+ fig.className='phoneSite';phone.querySelector('span').remove()
+ fig.innerHTML=link('https://mesacreativaccs.com/es','mesacreativaccs.com/es')
+ fig.prepend(phone);top.prepend(fig)
+ }else top.prepend(photoButton(visuales[i],caption))
+ if(s.year<=1990&&i!==0&&visuales[i]!=='lee')top.querySelector('p').append(' · Lee Colortran 2000')
+ if(s.doc){
+ bottom.querySelector('.seal')?.remove()
+ if(!frames[s.doc[3]])courseImages(s.doc,bottom)
+ }else{
+ const [k,title,info,label]=oficio(s,i)
+ bottom.innerHTML='<div><div class="tag">Técnica y equipo</div><h3>'+title+'</h3><p>'+info+'</p><button id="browse">Explorar el archivo</button></div>'
+ bottom.prepend(photoButton(k,label))
+ }
+}
+
+</script><script>const frames={}
+function thumbnail(d,node,large=false){
+ const key=d[3],source=frames[key]
+ if(source){
+ const img=new Image()
+ img.className=large?'zoom':'thumb'
+ img.src=source;img.alt='Detalle del documento · '+d[1]
+ if(!large){node.querySelector('.seal')?.remove();img.onclick=()=>detail(d);img.tabIndex=0;img.onkeydown=e=>{if(e.key==='Enter')detail(d)}}
+ node.prepend(img)
+ }
+ if(window.parent!==window||!large||[20,24,25].includes(key)||!['file:'].includes(location.protocol)&&location.hostname!=='127.0.0.1')return
+ const b=document.createElement('button')
+ b.textContent=source?'Cambiar recorte':'Añadir recorte del original'
+ b.onclick=()=>editFrame(d)
+ node.append(b)
+ if(Object.keys(frames).length){
+ const download=document.createElement('button')
+ download.textContent='Guardar animación con recortes'
+ download.onclick=exportFile
+ node.append(download)
+ }
+}
+function exportFile(){
+ const copy=document.documentElement.cloneNode(true)
+ copy.querySelector('dialog').removeAttribute('open')
+ for(const id of ['list','topCard','bottomCard','marks'])copy.querySelector('#'+id).replaceChildren()
+ for(const el of copy.querySelectorAll('script'))if(el.textContent.includes('const frames='))el.textContent=el.textContent.replace(/const frames=\{[^\n]*\}/,'const frames='+JSON.stringify(frames))
+ const a=document.createElement('a')
+ a.download='trayectoria-con-recortes.html';a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function editFrame(d){
+ show('<h3>'+d[1]+'</h3><p>Elige una imagen o captura del certificado. Arrastra sobre el título del curso, dejando fuera datos personales, números y firmas. Solo se guardará el recorte.</p><input type="file" id="file" accept="image/*"><p id="msg"></p><canvas id="cut" style="width:100%;touch-action:none;cursor:crosshair"></canvas><img id="result" alt="" class="zoom"><button id="keep" disabled>Usar este recorte</button><button id="back">Volver</button>')
+ const canvas=$('cut'),ctx=canvas.getContext('2d'),img=new Image()
+ let start=null,selected=''
+ $('back').onclick=()=>detail(d)
+ $('file').onchange=()=>{
+ const file=$('file').files[0];if(!file)return
+ $('keep').disabled=true;$('result').removeAttribute('src')
+ img.onload=()=>{canvas.width=img.width;canvas.height=img.height;ctx.drawImage(img,0,0);URL.revokeObjectURL(img.src)}
+ img.onerror=()=>{$('msg').textContent='Prueba con una captura JPG, PNG o WebP.'}
+ img.src=URL.createObjectURL(file)
+ }
+ function point(e){const r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*canvas.width),Math.round(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*canvas.height)]}
+ canvas.onpointerdown=e=>{if(!img.naturalWidth)return;canvas.setPointerCapture(e.pointerId);start=point(e);$('keep').disabled=true}
+ canvas.onpointermove=e=>{if(!start)return;const [x,y]=point(e);ctx.drawImage(img,0,0);ctx.strokeStyle='#006fea';ctx.lineWidth=canvas.width/240;ctx.strokeRect(...start,x-start[0],y-start[1])}
+ canvas.onpointerup=e=>{
+ if(!start)return
+ const [x,y]=point(e),left=Math.min(x,start[0]),top=Math.min(y,start[1]),w=Math.abs(x-start[0]),h=Math.abs(y-start[1]);start=null
+ if(w<12||h<12)return
+ const out=document.createElement('canvas'),scale=Math.min(1,1100/w,750/h)
+ out.width=w*scale;out.height=h*scale
+ out.getContext('2d').drawImage(img,left,top,w,h,0,0,out.width,out.height)
+ selected=out.toDataURL('image/jpeg',.91);$('result').src=selected;$('keep').disabled=false
+ }
+ $('keep').onclick=()=>{frames[d[3]]=selected;display(index);detail(d)}
+}
+</script><script>const $=id=>document.getElementById(id), max=stops.length-1, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let index=0,playing=false,timer,origin=0,span=0,drag=null
+const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'
+
+const when=d=>d[0].includes('-')?d[0].split('-').reverse().join(' / '):d[0]
+function display(n){
+ index=Math.max(0,Math.min(max,n))
+ const {year,date,type,p,title,doc}=stops[index],race=title.startsWith('The Amazing')
+ const caption=race?(year===2009?'Año de la serie en IMDb · Discovery Channel y Space':'Editor sénior · Temporadas 2 y 3 · Proyecto citado en 2011'):career(year,title)
+ $('topCard').innerHTML='<div><div class="tag">'+date+' · '+type+'</div><h2>'+title+'</h2><p>'+caption+'</p>'+(race?link('https://www.imdb.com/title/tt6040556/','Ficha de la serie')+' · '+link('https://www.imdb.com/es/name/nm8418281/','Robert Arocha en IMDb'):'')+'</div>'
+ $('bottomCard').innerHTML=doc?'<span class="seal">'+String(docs.indexOf(doc)+1).padStart(2,'0')+'</span><div><div class="tag">'+when(doc)+'</div><h3>'+doc[1]+'</h3><p>'+doc[2]+'</p><button id="detail">Ver ficha</button></div>':'<div><div class="tag">Formación</div><h3><i>'+(year===1987?'Primeros cursos de audio en 1988':'Archivo de formación y constancias')+'</i></h3><button id="browse">Explorar el archivo</button></div>'
+ paint(stops[index],index)
+ if(doc)thumbnail(doc,$('bottomCard'))
+ if(doc)$('detail').onclick=()=>detail(doc);else $('browse').onclick=archive
+ for(const a of document.querySelectorAll('article'))if(!reduce)a.animate([{transform:'translateY(3px)'},{transform:'none'}],{duration:190})
+ $('seek').value=index;$('seek').setAttribute('aria-valuetext',date+' · '+title);$('jump').value=year;$('year').textContent=year
+ $('prev').disabled=!index;$('next').disabled=index===max;$('pos').textContent=(index+1)+' / '+(max+1)
+ draw()
+}
+// Grieg, Op.46/1, Peters 10038 (1907), pp.81–82,85. Two-part reduction.
+// Time unit: sixteenth. One measure per career stop.
+const barSec=229/72,unit=barSec/12
+const motif=[
+ [[83,80,78,76,78,80],[52,52]],
+ [[83,80,78,76,78,80,78,80],[52,52]],
+ [[83,80,83,85,80,85],[52,49]],
+ [[83,80,78,76],[52,47,45,44]],
+ [[71,68,66,64,66,68],[40,40]],
+ [[71,68,66,64,66,68,66,68],[40,40]],
+ [[68,66,68,69,66,69],[40,45]],
+ [[71,68,66,64],[43,54,52,51]]]
+const passage=[
+ [[90,87,85,83,85,87,85,87],[47,47]],
+ [[78,75,73,71,73,75,73,75],[47,47]],
+ [[90,87,83,78,75,71],[47,47]],
+ [[90,87,83,78,75,71],[47,47]]]
+const theme=[...motif,...motif.map(pair=>pair.map(v=>v.map(n=>n+4))),...passage,...motif.slice(0,4)]
+const ending=[[[71,68,71,73,68,73],[52,47]],[[76,78],[52,47]],[[76],[40]]]
+const form=[...theme,...theme,...theme.slice(0,21),...ending]
+const lengths={1:[12],2:[6,6],4:[2,2,2,6],6:[2,2,2,2,2,2],8:[2,2,2,2,1,1,1,1]}
+let music=form.map(([mel,bass],i)=>[mel,bass].flatMap((notes,hand)=>{
+ let t=0
+ return notes.map((note,j)=>{
+ const len=hand&&notes.length===4?[6,2,2,2][j]:lengths[notes.length][j]
+ const midi=hand?(note>55?note-12:note):(mel[0]>83?note-12:note)
+ const event={hand,midi,t,len,at:i*barSec+t*unit,seconds:len*unit}
+ t+=len;return event})
+}))
+// Short-time spectra of the selected public-domain performance, computed locally.
+function analyseWorker(){
+ onmessage=({data:{pcm,sr,count}})=>{
+ const N=2048,H=Math.round(sr*.025),len=Math.ceil(pcm.length/H),pi=Math.PI
+ const w=new Float32Array(N),re=new Float32Array(N),im=new Float32Array(N),rev=new Uint16Array(N),cs=new Float32Array(N),sn=new Float32Array(N)
+ for(let i=0;i<N;i++){w[i]=.5-.5*Math.cos(i*2*pi/N);rev[i]=(rev[i>>1]>>1)|((i&1)<<10);cs[i]=Math.cos(2*pi*i/N);sn[i]=-Math.sin(2*pi*i/N)}
+ const bins=Array.from({length:94},(_,m)=>440*2**((m-69)/12)*N/sr)
+ const spec=new Float32Array(N/2),flux=new Float32Array(len),energy=new Float32Array(len),notes=new Float32Array(len*94)
+ for(let f=0;f<len;f++){
+ let k=f*H-N/2
+ for(let i=0;i<N;i++){re[rev[i]]=(pcm[k+i]||0)*w[i];im[i]=0}
+ for(let half=1;half<N;half*=2){
+ const step=N/(half*2)
+ for(let j=0;j<N;j+=half*2)for(let q=0;q<half;q++){
+ const a=j+q,b=a+half,c=cs[q*step],s=sn[q*step],u=re[b]*c-im[b]*s,v=im[b]*c+re[b]*s
+ re[b]=re[a]-u;im[b]=im[a]-v;re[a]+=u;im[a]+=v
+ }}
+ for(let j=6;j<700;j++){
+ const z=Math.log1p(3*Math.sqrt(re[j]*re[j]+im[j]*im[j]))
+ flux[f]+=Math.max(0,z-spec[j]);energy[f]+=z;spec[j]=z
+ }
+ function peak(x){let b=Math.round(x);return Math.max(spec[b],spec[b-1]*.92,spec[b+1]*.92)}
+ for(let m=35;m<=92;m++){
+ let x=bins[m],z=peak(x),prom=Math.max(0,z-.5*(peak(x*.90)+peak(x*1.10)))
+ notes[94*f+m]=z+.65*prom+.24*peak(x*2)+.09*peak(x*3)
+ }}
+ const duration=pcm.length/sr,fps=sr/H
+ const threshold=energy.reduce((a,b)=>Math.max(a,b),0)*.023
+ let first=energy.findIndex(e=>e>threshold);if(first<0)first=0
+ const start=Math.min(2,first/fps),step=(duration-start)/(count*6)
+ // Pick local positive spectral changes near each visual pulse. Constrain spacing to prevent jumps.
+ const times=[start]
+ for(let j=1;j<count*6;j++){
+ const target=start+j*step,mid=Math.round(target*fps),r=Math.max(1,Math.floor(step*fps*.40))
+ let avg=0,best=0,frame=mid
+ for(let i=mid-r;i<=mid+r;i++)avg+=flux[i]||0
+ avg/=2*r+1
+ for(let i=mid-r;i<=mid+r;i++){let score=(flux[i]||0)-avg*(.9*((i-mid)/r)**2)
+ if(score>best){best=score;frame=i}}
+ times.push(best>avg*1.08?frame/fps:target)
+ }
+ times.push(duration)
+ function strongest(a,b,lo,hi){
+ const from=Math.floor((a+.035)*fps),to=Math.min(len-1,Math.ceil(b*fps))
+ let winner=lo,high=-1
+ for(let m=lo;m<=hi;m++){let sum=0;for(let i=from;i<to;i++)sum+=notes[94*i+m]
+ if(sum>high){winner=m;high=sum}}
+ return winner
+ }
+ const bars=[]
+ for(let i=0;i<count;i++){
+ const bar=[]
+ for(let hand=0;hand<=1;hand++){
+ const stride=hand?3:1
+ for(let k=0;k<6;k+=stride){
+ let j=i*6+k
+ let midi=hand?strongest(times[j],times[j+stride],35,58):strongest(times[j],times[j+stride],60,92)
+ while(midi>(hand?55:83))midi-=12
+ while(midi<(hand?40:62))midi+=12
+ bar.push({hand,midi,t:k*2,len:stride*2})
+ }}
+ bars.push(bar)
+ }
+ postMessage({times,bars})
+ }
+}
+async function analyse(bytes,version){
+ if(!window.OfflineAudioContext||!window.Worker)return
+ const decoded=await new OfflineAudioContext(1,1,11025).decodeAudioData(bytes)
+ if(version!==revision)return
+ const pcm=decoded.getChannelData(0).slice()
+ if(decoded.numberOfChannels>1){let right=decoded.getChannelData(1);for(let n=0;n<pcm.length;n++)pcm[n]=(pcm[n]+right[n])*.5}
+ const url=URL.createObjectURL(new Blob(['('+analyseWorker.toString()+')()'],{type:'text/javascript'}))
+ const worker=new Worker(url);URL.revokeObjectURL(url)
+ worker.onmessage=e=>{
+ worker.terminate()
+ if(version!==revision)return
+ timings=e.data.times;music=e.data.bars;system=''
+ if(!playing&&track.readyState){if(Math.abs(position-index*barSec)<.001)track.currentTime=toTime(position);else position=toPosition(track.currentTime)}
+ draw();statusText()
+ }
+ worker.onerror=()=>worker.terminate()
+ worker.postMessage({pcm,sr:decoded.sampleRate,count:stops.length},[pcm.buffer])
+}
+
+
+function line(x,y,X,Y,w=1.5){return '<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="currentColor" stroke-width="'+w+'"/>'}
+function draw(){
+ const width=$('track').clientWidth
+ span=Math.max(1,Math.min(4,Math.floor(width/235)))
+ origin=Math.floor(index/span)*span;span=Math.min(span,max+1-origin)
+ const id=origin+'_'+width
+ if(system!==id){
+ system=id
+ const W=Math.max(width,span*220),bw=W/span
+ let out='<svg width="100%" height="184" viewBox="0 0 '+W+' 184" preserveAspectRatio="none" aria-hidden="true">'
+ for(let i=origin;i<origin+span;i++){
+ const x0=bw*(i-origin)
+ if(i!==origin)out+=line(x0-8,24,x0-8,72,1)+line(x0-8,116,x0-8,164,1)
+ for(const hand of [0,1]){
+ const notes=music[i].filter(e=>e.hand===hand)
+ const groups=[[],[]],acc=new Map()
+ for(const e of notes){
+ const pc=e.midi%12,step=7*Math.floor(e.midi/12)+[0,0,1,1,2,3,3,4,4,5,5,6][pc]
+ const y=(hand?164:72)-6*(step-(hand?25:37)),x=x0+bw*e.t/12
+ const low=hand?164:72,high=low-48
+ const sharp=[1,3,6,8,10].includes(pc),sign=(acc.get(step)??[0,1,3,4].includes(step%7))===sharp?'':sharp?'♯':'♮';acc.set(step,sharp)
+ const up=y>(hand?140:48)
+ const hollow=e.len>=8
+ out+='<g data-bar="'+i+'" data-t="'+e.t+'" data-h="'+hand+'" data-l="'+e.len+'">'
+ for(let ly=high-12;ly>=y;ly-=12)out+=line(x-10,ly,x+10,ly,1)
+ for(let ly=low+12;ly<=y;ly+=12)out+=line(x-10,ly,x+10,ly,1)
+ if(sign)out+='<text x="'+(x-17)+'" y="'+(y+5)+'" font-size="16">'+sign+'</text>'
+ out+='<ellipse cx="'+x+'" cy="'+y+'" rx="6.8" ry="4.3" transform="rotate(-20 '+x+' '+y+')" stroke="currentColor" stroke-width="1.5" fill="'+(hollow?'#f8eed9':'currentColor')+'"/>'
+ if(e.len>=4){
+ const stem=x+(up?6:-6);out+=line(stem,y,stem,y+(up?-28:28))
+ if(e.len===6||e.len===12)out+='<circle cx="'+(x+11)+'" cy="'+(y%12===0?y-5:y)+'" r="2" fill="currentColor"/>'
+ }else groups[Math.floor(e.t/6)].push({x,y,len:e.len})
+ out+='</g>'
+ }
+ for(const group of groups){
+ if(!group.length)continue
+ const up=group.reduce((a,b)=>a+b.y,0)/group.length>(hand?140:48)
+ const dir=up?-1:1,ys=group.map(n=>n.y),beam=(up?Math.min(...ys):Math.max(...ys))+dir*27
+ const xs=group.map(n=>n.x-6*dir)
+ group.forEach((n,j)=>{out+=line(xs[j],n.y,xs[j],beam)
+ if(j&&n.len===1&&group[j-1].len===1)out+=line(xs[j-1],beam-dir*6,xs[j],beam-dir*6,3)})
+ out+=line(xs[0],beam,xs.at(-1),beam,4)
+ }
+ }
+ }
+ $('marks').innerHTML=out+'</svg>';held=[...$('marks').querySelectorAll('g')]
+ }
+ illuminate()
+}
+function illuminate(){
+ const sub=Math.max(0,Math.min(11.999,(position/barSec-index)*12))
+ const x=100*(index-origin+sub/12)/span
+ $('needle').style.left=x+'%'
+ $('year').style.transform='translateX('+(x>93?'-93%':'-50%')+')'
+ for(const g of held){let d=g.dataset,active=+d.bar===index&&+d.t<=sub&&sub<+d.t+ +d.l
+ if(g.classList.contains('lit')!==active)g.classList.toggle('lit',active)}
+}
+const track=$('orchestra'),sourceURL=track.getAttribute('src')
+let cached=null,revision=0,localURL='',timings=null,requested=false,raf=0,position=0,withSound=true,system='',held=[],silent=false,epoch=0
+const total=stops.length*barSec
+function duration(){return Number.isFinite(track.duration)&&track.duration>0?track.duration:229}
+function toTime(p){
+ if(!timings)return duration()*p/total
+ const x=p*6/barSec,i=Math.min(timings.length-2,Math.floor(x))
+ if(x===0)return 0
+ return timings[i]+(timings[i+1]-timings[i])*(x-i)
+}
+function toPosition(time){
+ if(!timings)return Math.min(total,time*total/duration())
+ if(time<=timings[0])return 0
+ let lo=0,hi=timings.length-1
+ while(hi>lo+1){const mid=(lo+hi)>>1;if(timings[mid]<=time)lo=mid;else hi=mid}
+ return Math.min(total,(lo+(time-timings[lo])/(timings[hi]-timings[lo]))*barSec/6)
+}
+function clock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function statusText(message){
+ $('audioStatus').textContent=message||(silent?'Recorrido sin audio':timings?'Orquesta · Notas aproximadas':'Orquesta · Tiempo de reproducción')
+}
+function prepare(){
+ if(requested)return
+ requested=true
+ const rev=revision
+ fetch(sourceURL,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>{if(rev===revision){cached=new Blob([b],{type:'audio/mpeg'});return analyse(b,rev)}}).catch(()=>{})
+}
+function pause(){
+ playing=false;cancelAnimationFrame(raf);track.pause()
+ $('play').textContent=position>=total?'↺ Repetir':'▶ Reproducir'
+}
+function go(n){
+ pause();const j=Math.max(0,Math.min(max,n))
+ position=j*barSec
+ if(cached&&!localURL&&!silent&&j>0&&(!track.seekable.length||track.seekable.end(0)<toTime(position))){localURL=URL.createObjectURL(cached);track.src=localURL}
+ if(track.readyState&&Math.abs(track.currentTime-toTime(position))>.005)track.currentTime=toTime(position)
+ display(j);$('elapsed').textContent=clock(toTime(position))+' / '+clock(duration());$('play').textContent='▶ Reproducir'
+}
+function pulse(){
+ if(!playing)return
+ if(!silent&&!track.readyState){raf=requestAnimationFrame(pulse);return}
+ const sec=silent?(performance.now()/1000-epoch):track.currentTime
+ position=toPosition(sec)
+ const n=Math.min(max,Math.floor(position/barSec))
+ if(n!==index)display(n)
+ illuminate()
+ const shown=clock(sec)+' / '+clock(duration())
+ if($('elapsed').textContent!==shown)$('elapsed').textContent=shown
+ if((silent&&sec>=duration())||track.ended)return fold()
+ raf=requestAnimationFrame(pulse)
+}
+function audioFail(){
+ if(silent||!playing)return
+ pause();statusText('Audio no disponible. Reintenta o abre el archivo de Musopen.');$('audioHelp').hidden=false
+}
+track.addEventListener('ended',()=>{if(playing&&!silent)fold()})
+track.addEventListener('waiting',()=>{if(playing&&!silent)statusText('Cargando la orquesta…')})
+track.addEventListener('playing',()=>{if(playing&&!silent){$('audioHelp').hidden=true;statusText()}})
+track.addEventListener('error',audioFail)
+track.addEventListener('loadedmetadata',()=>{if(!silent&&position>0&&track.currentTime<.02)track.currentTime=toTime(position);$('elapsed').textContent=clock(toTime(position))+' / '+clock(duration())})
+$('music').onclick=()=>{
+ if(silent){pause();silent=false;track.muted=!withSound;$('play').click();return}
+ withSound=!withSound;track.muted=!withSound
+ $('music').setAttribute('aria-pressed',String(withSound))
+ $('music').textContent=withSound?'♫ Música':'Sin música'
+}
+$('play').onclick=()=>{
+ clearTimeout(openingTimer)
+ if(playing)return pause()
+ if(position>=total-.0001)go(0)
+ playing=true;$('play').textContent='Ⅱ Pausar'
+ if(silent){epoch=performance.now()/1000-toTime(position);statusText()}
+ else{
+ prepare();if(track.error)track.load()
+ if(track.readyState)track.currentTime=toTime(position)
+ statusText('Cargando la orquesta…')
+ track.play().catch(e=>{if(e.name!=='AbortError')audioFail()})
+ }
+ pulse()
+}
+$('chooseAudio').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ pause();silent=false;requested=true;revision++;timings=null
+ if(localURL)URL.revokeObjectURL(localURL)
+ localURL=URL.createObjectURL(file);track.src=localURL
+ analyse(await file.arrayBuffer(),revision).catch(()=>{})
+ $('play').click()
+}
+$('withoutAudio').onclick=()=>{pause();silent=true;$('audioHelp').hidden=true;$('play').click()}
+
+
+
+$('seek').max=max;$('seek').oninput=e=>go(+e.target.value)
+$('jump').innerHTML=years.map(([y])=>'<option>'+y+'</option>').join('')
+$('jump').onchange=e=>go(stops.findIndex(s=>s.year===+e.target.value))
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
+$('reset').onclick=()=>{go(0);for(const el of document.querySelectorAll('.sheet,.rod')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}}
+const staff=$('staff')
+function scrub(e){let box=$('track').getBoundingClientRect();go(drag+Math.floor(Math.max(0,Math.min(.99999,(e.clientX-box.left)/box.width))*span))}
+staff.onpointerdown=e=>{drag=origin;staff.setPointerCapture(e.pointerId);scrub(e)}
+staff.onpointermove=e=>{if(drag!==null)scrub(e)}
+staff.onlostpointercapture=()=>drag=null
+function show(html){clearTimeout(openingTimer);pause();$('list').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+function detail(d){show('<div class="tag">'+when(d)+'</div><h2>'+d[1]+'</h2><p>'+d[2]+'</p>'+'<button onclick="archive()">Ver todo el archivo</button>');if(!frames[d[3]])courseImages(d,$('list'));thumbnail(d,$('list'),true);if(d[3]===20)$('list').insertAdjacentHTML('beforeend','<h3>Premios del documental</h3><p>Según la carta, «Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas como mejor programa televisivo del año en las ediciones de 2001.</p>');if(d[3]===23)$('list').insertAdjacentHTML('beforeend',link('https://www.worldradiohistory.com/Archive-All-Music/Archive-RandR/1990s/1991/RR-1991-05-17.pdf#page=22','Anuncio original de la PRO-790 · pág. 22'))}
+$('modal').addEventListener('close',()=>{track.pause()})
+function archive(){
+ show('<h3>La mañana · Edvard Grieg</h3><p>Orquesta Sinfónica Nacional Checa para Musopen · Peer Gynt, op. 46, n.º 1. Grabación íntegra, a velocidad natural.</p><p>La línea azul sigue el tiempo del audio. Cuando el navegador puede analizar la grabación, las notas representan los sonidos predominantes de la melodía y los graves. Es una visualización aproximada a dos voces.</p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg">Musopen · Grabación de dominio público ↗</a><a target="_blank" rel="noopener" href="https://s9.imslp.org/files/imglnks/usimg/4/43/IMSLP88819-PMLP02533-Grieg_Klavierwerke_Band_3_Peters_Op_46_filter.pdf">Partitura de referencia · Peters, 1907 ↗</a><h3>Imágenes</h3><p>Las fotografías marcadas como «Referencia» ilustran los programas, equipos y lugares en los que trabajé; pertenecen a sus autores y cadenas, y se muestran con fines informativos. Las fotos de mi trabajo y de mis proyectos son propias.</p><h3>Proyectos sin fecha precisa</h3><p>Robinson, la gran aventura · Editor sénior en las temporadas Caribe y Patagonia</p><p>¿Quién quiere ser millonario? · Editor sénior para TV Azteca, México</p><p>Noticias del siglo XX · Documental</p><h3>Especiales musicales</h3><p>Venevisión</p><p>Luis Miguel · Ricardo Montaner</p><h3>Producciones y etapas</h3>'+stops.map((s,i)=>i&&s.p===stops[i-1].p?'':'<button onclick="choose('+i+')">'+s.date+' · '+s.title+'</button>').join('')+'<h3>Formación, constancias y reconocimientos</h3>'+docs.map((d,i)=>'<button onclick="detail(docs['+i+'])">'+when(d)+' · '+d[1]+'</button>').join('')+link('https://www.imdb.com/es/name/nm8418281/','Robert Arocha en IMDb'))
+}
+function choose(i){$('modal').close();go(i)}
+$('archive').onclick=archive;$('closeBtn').onclick=()=>$('modal').close()
+window.onresize=draw;document.onvisibilitychange=()=>{if(document.hidden)pause()}
+document.onkeydown=e=>{if(wrap.classList.contains('closed')||$('modal').open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)}
+const wrap=$('rollWrap'),cover=$('cover'),inside=$('inside'),paper=$('paper')
+let closingTimer,openingTimer
+const framed=window.parent!==window
+function report(){
+ if(framed)parent.postMessage({type:'trayectoria-height',h:Math.ceil(document.querySelector('main').getBoundingClientRect().height+12)},'*')
+}
+function measure(){
+ if(!wrap.classList.contains('closed'))wrap.style.height=inside.offsetHeight+'px'
+ report()
+}
+new ResizeObserver(measure).observe(inside)
+new ResizeObserver(report).observe(wrap)
+function unfold(){
+ clearTimeout(closingTimer)
+ if(!wrap.classList.contains('closed'))return
+ cover.disabled=true;inside.inert=false
+ wrap.classList.remove('closed');measure();draw()
+ if(framed)parent.postMessage({type:'trayectoria-open'},'*')
+}
+function fold(){
+ clearTimeout(openingTimer);clearTimeout(closingTimer)
+ pause();if($('modal').open)$('modal').close()
+ wrap.classList.add('closed');inside.inert=true;cover.disabled=false
+ wrap.style.height='148px';if(framed)parent.postMessage({type:'trayectoria-open'},'*')
+ closingTimer=setTimeout(()=>{if(wrap.classList.contains('closed')){go(0);report()}},reduce?0:1050)
+}
+$('fold').onclick=fold
+cover.onclick=()=>{
+ go(0);unfold()
+ prepare();track.preload='auto'
+ openingTimer=setTimeout(()=>{if(!wrap.classList.contains('closed')&&!playing&&!document.hidden&&!$('modal').open)$('play').click()},reduce?0:1150)
+}
+$('reset').onclick=()=>{clearTimeout(openingTimer);go(0)}
+
+const preset=location.hash.slice(1)
+go(0);inside.inert=true
+if(preset){const n=stops.findIndex(s=>String(s.year)===preset);if(n>=0){unfold();go(n)}}
+report()
+$('modal').addEventListener('beforetoggle',e=>{if(framed&&e.newState==='open')parent.postMessage({type:'trayectoria-open'},'*')})
+
+
+$('archive2').onclick=archive;if(!framed)document.body.classList.add('single')
+</script><script>
+/* Versión inglesa: trayectoria.html?lang=en (la usa /en/). Traduce los textos visibles y las
+   etiquetas accesibles en cuanto aparecen. Los nombres propios (programas, cadenas) no se tocan. */
+(()=>{
+if(new URLSearchParams(location.search).get('lang')!=='en')return
+document.documentElement.lang='en';document.title='Career · Robert Arocha'
+const D={
+'Trayectoria':'Career','Archivo':'Archive','Abrir el pergamino':'Open the scroll','Sol':'Treble','Fa':'Bass',
+'Cargos y producciones':'Roles and productions','Formación y técnica':'Training and technique','La mañana':'Morning',
+'▶ Reproducir':'▶ Play','Ⅱ Pausar':'Ⅱ Pause','↺ Repetir':'↺ Replay','♫ Música':'♫ Music','Sin música':'Music off',
+'Anterior':'Previous','Siguiente':'Next','Cerrar':'Close','Cerrar ×':'Close ×','Reiniciar':'Restart','Volver a abrir el pergamino':'Reopen the scroll',
+'Recorrer hitos':'Browse milestones','Ir al año':'Go to year','Desliza para recorrer la partitura':'Swipe to move through the score',
+'Abrir grabación local':'Open a local recording','Continuar sin sonido':'Continue without sound',
+'Recorrido sin audio':'Playing without sound','Orquesta':'Orchestra','Notas aproximadas':'Approximate notes','Tiempo de reproducción':'Playback time',
+'Cargando la orquesta…':'Loading the orchestra…','Audio no disponible. Reintenta o abre el archivo de Musopen.':'Audio unavailable. Try again or open the Musopen file.',
+'Orquesta Sinfónica Nacional Checa':'Czech National Symphony Orchestra','Orquesta Sinfónica Nacional Checa para Musopen':'Czech National Symphony Orchestra for Musopen',
+'Peer Gynt, op. 46, n.º 1. Grabación íntegra, a velocidad natural.':'Peer Gynt, Op. 46, No. 1. Complete recording at natural speed.',
+'La línea azul sigue el tiempo del audio. Cuando el navegador puede analizar la grabación, las notas representan los sonidos predominantes de la melodía y los graves. Es una visualización aproximada a dos voces.':'The blue line follows the audio. When the browser can analyse the recording, the notes show the dominant sounds of the melody and the bass. It is an approximate two-voice visualisation.',
+'Grabación de dominio público ↗':'Public-domain recording ↗','Partitura de referencia':'Reference score',
+'Imágenes':'Images','Las fotografías marcadas como «Referencia» ilustran los programas, equipos y lugares en los que trabajé; pertenecen a sus autores y cadenas, y se muestran con fines informativos. Las fotos de mi trabajo y de mis proyectos son propias.':'Photos marked “Reference” illustrate the shows, equipment and places I worked with; they belong to their authors and networks and are shown for information only. Photos of my own work and projects are mine.',
+'Proyectos sin fecha precisa':'Projects without an exact date','Editor sénior en las temporadas Caribe y Patagonia':'Senior editor on the Caribbean and Patagonia seasons',
+'Editor sénior para TV Azteca, México':'Senior editor for TV Azteca, Mexico','¿Quién quiere ser millonario?':'Who Wants to Be a Millionaire?',
+'Documental':'Documentary','Especiales musicales':'Music specials','Producciones y etapas':'Productions and stages',
+'Formación, constancias y reconocimientos':'Training, work certificates and recognitions',
+'Ampliar':'Enlarge','Ver ficha':'View record','Ver todo el archivo':'View the full archive','Explorar el archivo':'Explore the archive',
+'Técnica y equipo':'Technique and equipment','Formación':'Training','Primeros cursos de audio en 1988':'First audio courses in 1988',
+'Archivo de formación y constancias':'Training records and work certificates','Detalle del documento':'Document detail','Consultar fuente ↗':'View source ↗',
+'Ficha de la serie ↗':'Series page ↗','Robert Arocha en IMDb ↗':'Robert Arocha on IMDb ↗','Año de la serie en IMDb':'Series year on IMDb',
+'Discovery Channel y Space':'Discovery Channel and Space','Editor sénior':'Senior editor','Temporadas 2 y 3':'Seasons 2 and 3',
+'Premios del documental':'Documentary awards','Anuncio original de la PRO-790':'Original PRO-790 advertisement','pág. 22 ↗':'p. 22 ↗',
+'Según la carta, «Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas como mejor programa televisivo del año en las ediciones de 2001.':'According to the letter, “Vargas, el dolor de un pueblo” won the National Journalism Award and the Vargas State Regional Award for best television programme of the year in 2001.',
+'«Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas en 2001.':'“Vargas, el dolor de un pueblo” won the National Journalism Award and the Vargas State Regional Award in 2001.',
+'Por mi colaboración en la realización de «Vargas, el dolor de un pueblo».':'For my contribution to the making of “Vargas, el dolor de un pueblo”.',
+'Colaboración en la realización del documental.':'Contribution to the making of the documentary.',
+/* etapas y tipos */
+'Dramáticos':'Drama series','Dramáticos y programas especiales':'Drama series and specials','Programa especial':'Special','Humor':'Comedy',
+'Prensa y opinión':'News and current affairs','Reconocimiento':'Recognition','Televisión':'Television','Trayectoria ':'Career',
+'Asistente de iluminación':'Lighting assistant','Asistente de audio':'Audio assistant','Asistente de iluminación hasta septiembre':'Lighting assistant until September',
+'Reconocimiento de Noticiero Venevisión':'Recognition from Noticiero Venevisión','Desarrollo web con IA':'Web development with AI',
+'Fotografía, edición e idiomas':'Photography, editing and languages','Feria Internacional de Turismo de Venezuela':'Venezuela International Tourism Fair',
+'El tiempo':'Time (El tiempo)','Lo que dejamos salir':'What We Let Out (Lo que dejamos salir)','Empresa propia':'Own company',
+'Editor de postproducción':'Post-production editor','Editor sénior de Avid':'Senior Avid editor','Editor y asesor audiovisual':'Editor and audiovisual adviser',
+'Editor y asesor audiovisual (2005–2016)':'Editor and audiovisual adviser (2005–2016)','Producción, dirección y edición':'Production, direction and editing',
+'Producción, dirección y edición en Final Cut Pro':'Production, direction and editing in Final Cut Pro','Constancia laboral':'Employment certificate',
+'Buenas prácticas de manufactura':'Good Manufacturing Practices','Producción, cámara DSLR, edición y postproducción':'Production, DSLR camera, editing and post-production',
+'Edición y postproducción':'Editing and post-production','Cortometraje':'Short film','Dirección, cámara, montaje y color':'Direction, camera, editing and colour',
+'Fotografía en blanco y negro':'Black-and-white photography','Textos y montaje':'Texts and editing',
+'Diseño y publicación de webs y aplicaciones':'Design and publishing of websites and apps','FOCYL y Training Consulting':'FOCYL and Training Consulting',
+'Fundador y gerente del departamento de postproducción':'Founder and head of the post-production department','Fundador y gerente de postproducción':'Founder and head of post-production',
+'Director general':'Managing director','Dirección general':'General management','Dirección general de Videoevents':'Managing director of Videoevents',
+'Gerencia de postproducción en TLT':'Post-production management at TLT','Gerencia de postproducción en TLT y dirección general de Videoevents':'Post-production management at TLT and managing director of Videoevents',
+'Promociones y especiales para AXN y Sony en Avid Media Composer':'Promos and specials for AXN and Sony in Avid Media Composer','AXN y Sony':'AXN and Sony',
+'Edición y postproducción del reality en Avid Media Composer.':'Editing and post-production of the reality show in Avid Media Composer.',
+'Edición en Final Cut Pro X':'Editing in Final Cut Pro X','Edición en Final Cut Pro':'Editing in Final Cut Pro','Edición en Final Cut Pro.':'Editing in Final Cut Pro.',
+'Edición en Final Cut Pro para MINTUR':'Editing in Final Cut Pro for MINTUR','Edición y postproducción para MINTUR':'Editing and post-production for MINTUR',
+'Edición de vídeo para La Tele Tuya':'Video editing for La Tele Tuya','Montaje y postproducción de Cambia la Ruta':'Editing and post-production of Cambia la Ruta',
+'Asistencia de audio en diversos proyectos de televisión.':'Audio assistance on various television projects.',
+'Comencé a preparar la banda internacional de audio de Cara Sucia para su doblaje en otros idiomas.':'I began preparing the international audio track (M&E) of Cara Sucia for dubbing into other languages.',
+'Microfonista (boom) y operador de audio en directo. Después, compaginación y edición en cinta de bobina abierta.':'Boom operator and live audio operator. Later, audio assembly and editing on open-reel tape.',
+'Edición no lineal en WaveFrame. Bandas internacionales, ambientes, efectos, foley y mezcla de musicales.':'Nonlinear editing in WaveFrame. International tracks (M&E), ambiences, effects, foley and mixing of music shows.',
+'Edición de vídeo en Avid Media Composer y dirección de postproducción':'Video editing in Avid Media Composer and post-production direction',
+'Videoevents en paralelo':'Videoevents alongside','Proyecto citado en 2011':'Project cited in 2011','Desde 1992':'Since 1992',
+'Mesa Creativa España':'Mesa Creativa Spain','Salto Ángel':'Angel Falls','Episodio 10':'Episode 10','Elenco de Bienvenidos':'Cast of Bienvenidos',
+/* técnica y equipo */
+'Operación de iluminación':'Lighting operation','Iluminación':'Lighting','Iluminación de plató para dramáticos de Venevisión':'Studio lighting for Venevisión drama series',
+'Iluminación de plató':'Studio lighting','Iluminación escénica':'Stage lighting','Farol Mole-Richardson':'Mole-Richardson lamp','Plató de televisión':'Television studio',
+'Plató de TV':'TV studio','Plató':'Studio','Referencia':'Reference','Referencia visual':'Visual reference','Referencia turística':'Tourism reference',
+'Referencia de 1987':'Reference, 1987','Archivo gráfico':'Photo archive','Archivo histórico':'Historical archive','Programación de Venevisión':'Venevisión programming',
+'Retrato':'Portrait','Microfonista':'Boom operator','Pértiga de sonido':'Sound boom','Micrófono de pértiga':'Boom microphone','Control de audio':'Audio control room',
+'Control de sonido':'Sound control room','Control de televisión':'Television control room','Control de realización':'Production control room','Mezcla de audio':'Audio mixing',
+'Mezcla en televisión':'Television mixing','Estudio de televisión':'Television studio','Estudio de audio':'Audio studio','Estudio de Venevisión':'Venevisión studio',
+'Estudio fotográfico':'Photo studio','Consola de audio':'Audio console','Instalación de audio':'Audio installation','Conexiones de audio':'Audio connections',
+'Panel de conexiones':'Patch panel','Audio en cinta':'Tape audio','Cinta de bobina abierta':'Open-reel tape','Grabadora de cinta':'Tape recorder',
+'Edición analógica':'Analog editing','Compaginación en cinta de bobina abierta':'Assembly on open-reel tape','Banda internacional':'International track (M&E)',
+'Ambientes y efectos para el doblaje':'Ambiences and effects for dubbing','Edición de audio en WaveFrame':'Audio editing in WaveFrame',
+'Bandas internacionales, efectos, foley y mezcla':'International tracks, effects, foley and mixing','Grabación digital D-2':'D-2 digital recording',
+'Misma marca, otro modelo':'Same brand, another model','Edición no lineal de vídeo':'Nonlinear video editing','Montaje audiovisual':'Audiovisual editing',
+'Postproducción de vídeo':'Video post-production','Organización y montaje de secuencias':'Organising and editing sequences','Edición digital':'Digital editing',
+'Edición en Avid':'Editing in Avid','Edición':'Editing','Interfaz de Avid':'Avid interface','Teclado de Avid':'Avid keyboard','Teclado de edición':'Editing keyboard',
+'Sala de edición':'Editing suite','Línea de edición':'Editing timeline','Montaje de vídeo':'Video editing','Montaje':'Editing','Estación de edición':'Editing workstation',
+'Edición de vídeo':'Video editing','Edición en DaVinci Resolve':'Editing in DaVinci Resolve','Posproducción':'Post-production',
+'Cámara':'Camera','Cámara de vídeo':'Video camera','Cámara de producción':'Production camera','Cámara DSLR':'DSLR camera','Cámara réflex':'DSLR camera',
+'Vídeo de eventos':'Event video','Producción de eventos':'Event production','Fotografía':'Photography','Fotografía de producto':'Product photography',
+'Fotograma del documental':'Frame from the documentary','Fotograma del porfolio':'Frame from the portfolio','Fotograma de Cara Sucia':'Frame from Cara Sucia',
+'Imagen promocional':'Promotional image','Transceptor de radio':'Radio transceiver','Laboratorio de idiomas':'Language lab','Práctica de comprensión oral':'Listening practice',
+'Análisis de marketing':'Marketing analytics','Redes neuronales':'Neural networks','Editor de código':'Code editor','Serie 970':'970 series',
+/* formación */
+'Operador de audio en TV':'Television audio operator','Operador de estaciones de radiocomunicaciones':'Radio communications station operator',
+'Ministerio de Transporte y Comunicaciones':'Ministry of Transport and Communications','Técnicas básicas de audio para TV':'Basic audio techniques for TV',
+'Consolas Soundcraft SAC-200 y Studer 970-3':'Soundcraft SAC-200 and Studer 970-3 consoles','Consolas de audio Harrison Pro-790':'Harrison Pro-790 audio consoles',
+'VTR-D2, DVR-20 y calidad de la señal de vídeo':'VTR-D2, DVR-20 and video signal quality','Conexiones en instalaciones de audio en TV':'Wiring in TV audio installations',
+'Seminario':'Seminar','Inglés americano intensivo':'Intensive American English','Carta de agradecimiento':'Letter of thanks',
+'Academia Nacional de Ciencias y Artes del Cine y la Televisión':'National Academy of Film and Television Arts and Sciences (Venezuela)',
+'Centro de Capacitación del Arte y la Tecnología':'Centre for Art and Technology Training','Operación de la cámara AG-HVX200P':'Operating the AG-HVX200P camera',
+'Técnicas creativas avanzadas en fotografía digital':'Advanced creative techniques in digital photography','IA práctica para marketing':'Practical AI for marketing',
+'Fotografía digital y empresa':'Digital photography and business','Competencia en IA':'AI fluency','Marco y fundamentos':'Framework and foundations',
+'Academia Claude':'Claude Academy','Publicación de páginas web (MF0952_2)':'Web page publishing (MF0952_2)',
+'Certificado de profesionalidad IFCD0110':'IFCD0110 professional certificate (Spain)','Sin fecha':'Undated'}
+const M={enero:'January',febrero:'February',marzo:'March',abril:'April',mayo:'May',junio:'June',julio:'July',agosto:'August',septiembre:'September',octubre:'October',noviembre:'November',diciembre:'December'}
+const mon=w=>M[w.toLowerCase()]
+const RULES=[
+ [/^(\w+) de (\d{4}) — (\w+) de (\d{4})$/,(m,a,b,c,d)=>mon(a)&&mon(c)?mon(a)+' '+b+' — '+mon(c)+' '+d:m],
+ [/^(\w+) a (\w+) de (\d{4})$/,(m,a,b,c)=>mon(a)&&mon(b)?mon(a)+' to '+mon(b)+' '+c:m],
+ [/^(\w+) de (\d{4})$/,(m,a,b)=>mon(a)?mon(a)+' '+b:m],
+ [/^(\d+) años$/,(m,n)=>n+' years'],[/^(\d+) horas$/,(m,n)=>n+' hours'],[/^(\d+) módulos$/,(m,n)=>n+' modules'],[/^(\d+) fichas$/,(m,n)=>n+' cards'],
+ [/^En paralelo con Venevisión hasta (\d{4})$/,(m,y)=>'Alongside Venevisión until '+y],[/^En paralelo con (.+)$/,(m,x)=>'Alongside '+(D[x]||x)]]
+function seg(p){
+ const t=p.trim();if(!t)return p
+ let r=D[t];if(r===undefined)for(const [re,f] of RULES){if(re.test(t)){r=t.replace(re,f);break}}
+ if(r===undefined&&/ ↗$/.test(t)&&D[t.slice(0,-2)])r=D[t.slice(0,-2)]+' ↗'
+ return r===undefined?p:p.replace(t,r)
+}
+function tr(s){
+ if(!s||!/[A-Za-zÀ-ÿ]/.test(s))return s
+ const t=s.trim();if(D[t]!==undefined)return s.replace(t,D[t])
+ return s.split(' · ').map(seg).join(' · ')
+}
+const ATTR=['aria-label','title','alt','aria-valuetext']
+function node(n){
+ if(n.nodeType===3){if(n.parentElement&&n.parentElement.closest('script,style'))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+ if(n.nodeType!==1||n.matches('script,style'))return
+ for(const a of ATTR)if(n.hasAttribute(a)){const v=tr(n.getAttribute(a));if(v!==n.getAttribute(a))n.setAttribute(a,v)}
+ for(const c of n.childNodes)node(c)
+}
+node(document.body)
+new MutationObserver(list=>{for(const m of list){if(m.type==='childList')m.addedNodes.forEach(node);else if(m.type==='characterData')node(m.target);else node(m.target)}})
+ .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})
+})()
+</script>
+</html>
