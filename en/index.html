@@ -170,7 +170,12 @@ h3:first-of-type{margin-top:0}
 .site-url{display:block;color:var(--tc);font-size:.9rem;margin:-.1rem 0 .45rem;overflow-wrap:anywhere}
 .site:hover .site-card{background:#36383b;border-color:var(--tc)}
 .site:hover{color:var(--text)}
-.site-multi:hover .site-card{background:radial-gradient(ellipse at 50% 120%,#45484c 0%,var(--panel) 70%);border-color:var(--line);border-left-color:var(--tc)}
+.site-multi{position:relative}
+.site-multi .stretch{color:inherit;text-decoration:none}
+.site-multi .stretch::after{content:"";position:absolute;inset:0}
+.site-multi .site-url a,.site-multi .links{position:relative;z-index:1}
+.site-multi .site-url a{color:inherit;text-decoration:none}
+.site-multi .site-url a:hover{text-decoration:underline}
 .site-multi .links{display:flex;gap:1rem;flex-wrap:wrap;justify-content:flex-end}
 .flow-title{font:700 1.15rem var(--display,inherit);margin:1.6rem 0 .6rem}
 .flow{max-width:72ch;margin:0 0 2rem;padding-left:1.4rem;color:var(--muted);line-height:1.6}
@@ -438,8 +443,8 @@ footer p{margin:0}
       <div class="site site-multi">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="../assets/img/cotiza-web.avif"><img src="../assets/img/cotiza-web.jpg" width="360" height="680" alt="Cotiza y Cierra demo on a phone" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
-          <span class="site-title" data-i18n="tCotiza">Cotiza y Cierra, quotes over WhatsApp</span>
-          <span class="site-url">cotiza-espana.pages.dev · cotiza-venezuela.pages.dev</span>
+          <a class="site-title stretch" href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener" data-i18n="tCotiza">Cotiza y Cierra, quotes over WhatsApp</a>
+          <span class="site-url"><a href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener">cotiza-espana.pages.dev</a> · <a href="https://cotiza-venezuela.pages.dev/" target="_blank" rel="noopener">cotiza-venezuela.pages.dev</a></span>
           <span class="site-desc" data-i18n="dCotiza">A web app that turns a messy WhatsApp message into a clear quote using the business&#x27;s own catalog prices. A person reviews and confirms it before it is sent. Two separate demos: home repairs in Spain (euros and VAT) and a print shop in Venezuela (dollars and bolívares at the BCV rate).</span>
           <span class="meta"><span data-i18n="mCotiza">Web app, 2026</span><span class="links"><a class="go" href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener" data-i18n="goDemoEs">Spain demo</a> <a class="go" href="https://cotiza-venezuela.pages.dev/" target="_blank" rel="noopener" data-i18n="goDemoVe">Venezuela demo</a></span></span>
         </span>
