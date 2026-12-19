@@ -31,7 +31,7 @@ article{min-height:180px}article>div:not(.photos){max-width:65%}article h2{font-
 @media(max-width:680px){#staff{--start:108px}#track{right:6px}.key{left:44px}.key b{font-size:18px}.key{top:29px}.key.fa{top:121px}#needle b{font-size:12px}.sheet{padding-inline:15px}}
 .key svg{height:48px;width:45px;margin-right:6px;overflow:visible}.key svg text{font-weight:400}@media(max-width:680px){.key svg{width:33px;margin-right:2px}} body{background:transparent;display:block;min-height:0}body.single{background:#24272c;color:white;min-height:100vh;display:grid;align-items:center}body.single main{margin:18px auto;width:min(94vw,1160px)}
 main{margin:0 auto;width:99%;max-width:1220px}main>header{display:none}.single main>header{display:flex}
-#rollWrap{position:relative;overflow:hidden;height:148px;transition:height 1.05s cubic-bezier(.58,.03,.24,1)}
+#rollWrap{position:relative;overflow:hidden;overflow:clip;height:148px;transition:height 1.05s cubic-bezier(.58,.03,.24,1)}
 #inside{padding:27px 2px 6px;position:absolute;top:0;width:100%;transition:opacity .25s}
 #cover{position:absolute;inset:0;width:100%;height:148px;display:flex;align-items:center;justify-content:center;gap:26px;padding:0;border:none;border-radius:0;color:#fffbef;background:transparent;opacity:0;pointer-events:none;transition:opacity .22s}
 #cover .label{text-align:left}#cover strong{display:block;font:normal clamp(22px,3vw,34px) Georgia;letter-spacing:-.03em}#cover small{display:block;margin-top:8px;font-size:10px;letter-spacing:.12em}
@@ -51,7 +51,7 @@ footer{gap:9px;margin:27px 1% 0;transition:opacity .2s .7s}.closed footer{opacit
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:680px){#topCard h2{font-size:20px;line-height:1.04;margin:2px 0}article p{margin:1px auto}#topCard .shot img{height:88px}#topCard .shot.web img{height:115px}#topCard a{font-size:11px}article .tag{letter-spacing:.1em}#topCard .shot span{max-width:235px}#topCard{gap:4px}#bottomCard .photos .shot img{max-width:100%}}
 #rollWrap:not(.closed) #cover{visibility:hidden}.closed #inside{visibility:hidden;transition:opacity .2s .82s,visibility 0s 1s}
-.shot.personal img{width:158px;height:150px;object-fit:contain}.shot.personal span{font-size:11px}@media(max-width:680px){#topCard .shot.personal img{height:113px;width:135px}#topCard .shot.personal{max-width:100%}}  .recording{display:flex;justify-content:center;gap:6px 18px;font:13px/1.3 Arial;color:#e3e7ed;flex-wrap:wrap;text-align:center;margin:14px auto 4px}#elapsed{font-variant-numeric:tabular-nums}#audioHelp{text-align:center;padding:8px;font-size:13px}#audioHelp input{max-width:170px}.closed .recording,.closed #audioHelp{visibility:hidden}@media(max-width:700px){.recording{font-size:11px}}
+.shot.personal img{width:158px;height:150px;object-fit:contain}.shot.personal span{font-size:11px}@media(max-width:680px){#topCard .shot.personal img{height:113px;width:135px}#topCard .shot.personal{max-width:100%}}  .dock{position:sticky;bottom:0;z-index:2;background:#3B3D40;padding-bottom:env(safe-area-inset-bottom)}.single .dock{background:#24272c}.recording{display:flex;justify-content:center;gap:6px 18px;font:13px/1.3 Arial;color:#e3e7ed;flex-wrap:wrap;text-align:center;margin:14px auto 4px}#elapsed{font-variant-numeric:tabular-nums}#audioHelp{text-align:center;padding:8px;font-size:13px}#audioHelp input{max-width:170px}.closed .recording,.closed #audioHelp{visibility:hidden}@media(max-width:700px){.recording{font-size:11px}}
 #topCard .phoneSite{margin:0;display:grid;justify-items:center;gap:3px;flex-shrink:0}#topCard .phoneSite .shot{max-width:100%}#topCard .phoneSite img{height:135px}#topCard .phoneSite a{font:600 13px/1.5 Arial;color:#174874;text-decoration:underline;text-underline-offset:3px;padding:3px 0}#topCard .phoneSite a:hover{color:#7c361f}@media(max-width:680px){#topCard .phoneSite .shot.web img{height:105px}}</style>
 <main><header><div><small>Robert Arocha</small><h1>Trayectoria</h1></div><button id="archive">Archivo</button><a href="https://www.imdb.com/es/name/nm8418281/" target="_blank" rel="noopener">IMDb ↗</a></header>
 <div id="rollWrap" class="closed"><button id="cover"><span class="mini"><i class="rod"></i><i class="rod"></i></span><span class="label"><strong>Abrir el pergamino</strong><small>1987 — 2026 · 3 min 49 s</small></span><span class="start">▶</span></button><div id="inside"><section id="paper"><div class="sheet"><div class="row"><span>Sol · Cargos y producciones</span><span>1987 — 2026</span></div>
@@ -62,7 +62,7 @@ footer{gap:9px;margin:27px 1% 0;transition:opacity .2s .7s}.closed footer{opacit
 <div class="lines low"><svg viewBox="0 0 52 104"><path d="M6 80C46 59 34 14 13 28Q5 33 6 42A7 7 0 1 0 9 36C21 14 48 49 6 80"/><circle cx="42" cy="31" r="3.3"/><circle cx="42" cy="43" r="3.3"/></svg></div>
 <div class="key" aria-hidden="true"><svg width="48" height="65" style="overflow:visible" viewBox="0 8 48 48"><text x="0" y="16" font-size="24">♯</text><text x="11" y="34" font-size="24">♯</text><text x="22" y="10" font-size="24">♯</text><text x="33" y="28" font-size="24">♯</text></svg><b>6<br>8</b></div><div class="key fa" aria-hidden="true"><svg width="48" height="65" style="overflow:visible" viewBox="0 8 48 48"><text x="0" y="28" font-size="24">♯</text><text x="11" y="46" font-size="24">♯</text><text x="22" y="22" font-size="24">♯</text><text x="33" y="40" font-size="24">♯</text></svg><b>6<br>8</b></div><div id="track"><div id="marks"></div><div id="needle"><b id="year"></b></div></div></div>
 <article id="bottomCard"></article><div class="row"><span>Fa · Formación y técnica</span><span>25 fichas</span></div></div><i class="rod"></i><i class="rod"></i></section>
-<audio id="orchestra" preload="none" src="assets/trayectoria/grieg-la-manana.mp3"></audio><footer><button id="prev" aria-label="Anterior">◀</button><button id="play">▶ Reproducir</button><button id="next" aria-label="Siguiente">▶</button><button id="music" aria-pressed="true" title="La mañana · Edvard Grieg">♫ Música</button><input id="seek" type="range" min="0" value="0" aria-label="Recorrer hitos"><span id="pos"></span><select id="jump" aria-label="Ir al año"></select><button id="reset" title="Volver a abrir el pergamino" aria-label="Reiniciar">↺</button><button id="archive2">Archivo</button><button id="fold">Cerrar</button></footer><div class="recording"><span>Grieg · La mañana</span><span id="audioStatus">Orquesta Sinfónica Nacional Checa</span><span id="elapsed">0:00 / 3:49</span></div><div id="audioHelp" hidden><label>Abrir grabación local <input type="file" id="chooseAudio" accept="audio/ogg,audio/mpeg,.ogg,.mp3"></label> <button id="withoutAudio">Continuar sin sonido</button></div></div></div></main>
+<audio id="orchestra" preload="none" src="assets/trayectoria/grieg-la-manana.mp3"></audio><div class="dock"><footer><button id="prev" aria-label="Anterior">◀</button><button id="play">▶ Reproducir</button><button id="next" aria-label="Siguiente">▶</button><button id="music" aria-pressed="true" title="La mañana · Edvard Grieg">♫ Música</button><input id="seek" type="range" min="0" value="0" aria-label="Recorrer hitos"><span id="pos"></span><select id="jump" aria-label="Ir al año"></select><button id="reset" title="Volver a abrir el pergamino" aria-label="Reiniciar">↺</button><button id="archive2">Archivo</button><button id="fold">Cerrar</button></footer><div class="recording"><span>Grieg · La mañana</span><span id="audioStatus">Orquesta Sinfónica Nacional Checa</span><span id="elapsed">0:00 / 3:49</span></div></div><div id="audioHelp" hidden><label>Abrir grabación local <input type="file" id="chooseAudio" accept="audio/ogg,audio/mpeg,.ogg,.mp3"></label> <button id="withoutAudio">Continuar sin sonido</button></div></div></div></main>
 <dialog id="modal"><header>Archivo · Robert Arocha<button id="closeBtn">Cerrar ×</button></header><div id="list"></div></dialog>
 <script>const titles=['Miss Venezuela','Niña bonita','Alba Marina','Fabiola','Maribel','Paraíso','Pasionaria','Sueño contigo','Inés Duarte, secretaria','Adorable Mónica','Muñeca','Bellísima','Mundo de fieras','La mujer prohibida','Macarena','Cara Sucia','Peligrosa','Ka Ina','Sol de tentación','Quirpa de tres mujeres','El Perdón de los Pecados','Entre tú y yo','Jugando a ganar','El país de las mujeres','Cosita rica','Bienvenidos','Cheverísimo','El Show de Joselo','Noticiero Venevisión','¡Así son las cosas!']
 const docs=[
@@ -451,12 +451,13 @@ function archive(){
 function choose(i){$('modal').close();go(i)}
 $('archive').onclick=archive;$('closeBtn').onclick=()=>$('modal').close()
 window.onresize=draw;document.onvisibilitychange=()=>{if(document.hidden)pause()}
-document.onkeydown=e=>{if(wrap.classList.contains('closed')||$('modal').open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)}
+document.onkeydown=e=>{if(wrap.classList.contains('closed')||$('modal').open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='Escape')fold();if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)}
 const wrap=$('rollWrap'),cover=$('cover'),inside=$('inside')
 let closingTimer,openingTimer
 const framed=window.parent!==window
+const height=()=>Math.ceil(document.querySelector('main').getBoundingClientRect().height+12)
 function report(){
- if(framed)parent.postMessage({type:'trayectoria-height',h:Math.ceil(document.querySelector('main').getBoundingClientRect().height+12)},'*')
+ if(framed)parent.postMessage({type:'trayectoria-height',h:height()},'*')
 }
 function measure(){
  if(!wrap.classList.contains('closed'))wrap.style.height=inside.offsetHeight+'px'
@@ -469,13 +470,13 @@ function unfold(){
  if(!wrap.classList.contains('closed'))return
  cover.disabled=true;inside.inert=false
  wrap.classList.remove('closed');measure();draw()
- if(framed)parent.postMessage({type:'trayectoria-open'},'*')
+ if(framed)parent.postMessage({type:'trayectoria-open',h:height()-wrap.offsetHeight+inside.offsetHeight},'*')
 }
 function fold(){
  clearTimeout(openingTimer);clearTimeout(closingTimer)
  pause();if($('modal').open)$('modal').close()
  wrap.classList.add('closed');inside.inert=true;cover.disabled=false
- wrap.style.height='148px';if(framed)parent.postMessage({type:'trayectoria-open'},'*')
+ wrap.style.height='148px';if(framed)parent.postMessage({type:'trayectoria-close'},'*')
  closingTimer=setTimeout(()=>{if(wrap.classList.contains('closed')){go(0);report()}},reduce?0:1050)
 }
 $('fold').onclick=fold
@@ -490,7 +491,7 @@ const preset=location.hash.slice(1)
 go(0);inside.inert=true
 if(preset){const n=stops.findIndex(s=>String(s.year)===preset);if(n>=0){unfold();go(n)}}
 report()
-$('modal').addEventListener('beforetoggle',e=>{if(framed&&e.newState==='open')parent.postMessage({type:'trayectoria-open'},'*')})
+$('modal').addEventListener('beforetoggle',e=>{if(framed&&e.newState==='open')parent.postMessage({type:'trayectoria-focus'},'*')})
 
 
 $('archive2').onclick=archive;if(!framed)document.body.classList.add('single')

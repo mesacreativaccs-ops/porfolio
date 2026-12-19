@@ -171,6 +171,10 @@ h3:first-of-type{margin-top:0}
 .site:hover .site-card{background:#36383b;border-color:var(--tc)}
 .site:hover{color:var(--text)}
 .site-multi{position:relative}
+html{overflow-anchor:none}
+html.fijo{overflow:hidden}
+#partitura{border:0;display:block;width:100%;height:160px}
+#partitura.pleno{position:fixed;inset:0;height:100%;z-index:50;background:var(--surround)}
 .site-multi .stretch{color:inherit;text-decoration:none}
 .site-multi .stretch::after{content:"";position:absolute;inset:0}
 .site-multi .site-url a,.site-multi .links{position:relative;z-index:1}
@@ -473,14 +477,28 @@ footer p{margin:0}
   <section id="trayectoria" class="wrap" aria-labelledby="t-career">
     <h2 id="t-career" data-i18n="careerTitle">Career</h2>
     <p class="lede" data-i18n="careerLede">From lighting at Venevisión to web development with AI. Open the score to go through my career.</p>
-    <iframe title="Career of Robert Arocha" id="partitura" src="../trayectoria.html?lang=en" loading="lazy" style="border:0;display:block;width:100%;height:160px;overflow-anchor:none" allow="autoplay"></iframe>
+    <iframe title="Career of Robert Arocha" id="partitura" src="../trayectoria.html?lang=en" loading="lazy" allow="autoplay"></iframe>
     <script>
     (function(){
       const frame=document.getElementById('partitura');
+      /* Abierto: si el pergamino cabe en la pantalla se centra; si no, ocupa la pantalla completa
+         con los controles fijos abajo. Al cerrarlo, la página vuelve al punto donde estaba. */
+      let back=0;
+      const full=()=>frame.classList.contains('pleno');
+      const fit=h=>{frame.style.height=Math.max(155,Math.min(1500,h))+'px'};
+      const actions={
+        'trayectoria-height':d=>{if(!full()&&Number.isFinite(d.h))fit(d.h)},
+        'trayectoria-open':d=>{
+          back=scrollY;
+          if(d.h>innerHeight){frame.style.height='';frame.classList.add('pleno');document.documentElement.classList.add('fijo');return}
+          fit(d.h);
+          scrollTo({top:frame.getBoundingClientRect().top+scrollY-(innerHeight-d.h)/2,behavior:'instant'});
+        },
+        'trayectoria-close':()=>{frame.classList.remove('pleno');document.documentElement.classList.remove('fijo');scrollTo({top:back,behavior:'instant'})},
+        'trayectoria-focus':()=>{if(!full())frame.scrollIntoView({block:'start',behavior:'instant'})}
+      };
       window.addEventListener('message',function(e){
-        if(e.source!==frame.contentWindow||!e.data)return;
-        if(e.data.type==='trayectoria-height'&&Number.isFinite(e.data.h))frame.style.height=Math.max(155,Math.min(1500,e.data.h))+'px';
-        if(e.data.type==='trayectoria-open')frame.scrollIntoView({block:'start',behavior:'instant'});
+        if(e.source===frame.contentWindow&&e.data&&actions[e.data.type])actions[e.data.type](e.data);
       });
     })();
     </script>
