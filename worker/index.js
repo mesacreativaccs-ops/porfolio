@@ -1,9 +1,9 @@
 /*
  * Porfolio: entrega los vídeos por trozos (peticiones Range, respuesta 206).
- * Los archivos estáticos de Workers devuelven siempre el archivo entero (200),
- * y en el móvil eso hace que el vídeo tarde, no se pueda avanzar o se corte
- * con «network error». Este Worker solo se ejecuta para /assets/video/*;
- * el resto de la web se sirve directamente, sin pasar por aquí.
+ * Los archivos estáticos de Workers devuelven siempre el archivo entero (200) y
+ * sin su tamaño; en el móvil eso hacía que el vídeo se cortara con «network error».
+ * Este Worker solo se ejecuta para /assets/video/*; el resto de la web se sirve
+ * directamente, sin pasar por aquí.
  */
 export default {
   async fetch(request, env) {
@@ -13,8 +13,6 @@ export default {
     const headers = new Headers(res.headers);
     headers.set("Accept-Ranges", "bytes");
     const rangeHeader = request.headers.get("Range");
-    // Diagnóstico visible en la respuesta (no contiene datos privados).
-    headers.set("X-Porfolio-Range", rangeHeader ? "recibido" : "no-recibido");
 
     let size = Number(res.headers.get("Content-Length"));
     let buffer = null;
@@ -22,9 +20,6 @@ export default {
       // Cloudflare no siempre indica el tamaño: se lee el archivo (máx. 25 MB) para conocerlo.
       buffer = await res.arrayBuffer();
       size = buffer.byteLength;
-      headers.set("X-Porfolio-Size", "leido");
-    } else {
-      headers.set("X-Porfolio-Size", size > 0 ? "cabecera" : "desconocido");
     }
 
     const range = parseRange(rangeHeader, size);

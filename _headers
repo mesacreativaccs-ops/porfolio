@@ -1,0 +1,12 @@
+# Cabeceras de seguridad para todo el porfolio (Cloudflare Workers las aplica; este archivo no se publica).
+# - HSTS: el navegador usará siempre HTTPS.
+# - frame-ancestors / X-Frame-Options: solo el propio porfolio puede incrustar sus páginas (la partitura va en un iframe propio).
+# - COOP: aísla la ventana de otras webs.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

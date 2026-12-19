@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://porfolio.mesacreativaccs.workers.dev/en/">
 <link rel="preload" href="../assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" as="image" type="image/avif" imagesrcset="../assets/img/demo-reel-640.avif 640w, ../assets/img/demo-reel-1280.avif 1280w" imagesizes="(min-width: 960px) 60vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="../assets/img/demo-reel-400.avif 400w, ../assets/img/demo-reel-640.avif 640w, ../assets/img/demo-reel-800.avif 800w, ../assets/img/demo-reel-1280.avif 1280w" imagesizes="(min-width: 1280px) 734px, (min-width: 960px) calc((100vw - 5.5rem) * 7 / 11 - 1.6rem), calc(100vw - 4.1rem)" fetchpriority="high">
 <style>
 @font-face{font-family:"Anton";src:url(../assets/fonts/anton.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Fira Sans";src:url(../assets/fonts/fira-regular.woff) format("woff");font-weight:400;font-display:swap}
@@ -57,7 +57,6 @@ a{color:var(--text);text-decoration-color:var(--tc);text-underline-offset:.2em;t
 a:hover{color:var(--tc)}
 :focus-visible{outline:3px solid var(--tc);outline-offset:3px}
 .wrap{width:var(--wrap);margin-inline:auto}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:1rem;top:-3rem;background:var(--tc);color:#1d1e20;padding:.5rem 1rem;z-index:10}
 .skip:focus{top:1rem}
 
@@ -237,8 +236,8 @@ footer p{margin:0}
       <div class="player" data-video="demo-reel">
         <button type="button" aria-label="Play demo reel" data-i18n-aria="playReel">
           <picture>
-            <source type="image/avif" srcset="../assets/img/demo-reel-640.avif 640w, ../assets/img/demo-reel-1280.avif 1280w" sizes="(min-width: 960px) 60vw, 100vw">
-            <img src="../assets/img/demo-reel-1280.jpg" srcset="../assets/img/demo-reel-640.jpg 640w, ../assets/img/demo-reel-1280.jpg 1280w" sizes="(min-width: 960px) 60vw, 100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+            <source type="image/avif" srcset="../assets/img/demo-reel-400.avif 400w, ../assets/img/demo-reel-640.avif 640w, ../assets/img/demo-reel-800.avif 800w, ../assets/img/demo-reel-1280.avif 1280w" sizes="(min-width: 1280px) 734px, (min-width: 960px) calc((100vw - 5.5rem) * 7 / 11 - 1.6rem), calc(100vw - 4.1rem)">
+            <img src="../assets/img/demo-reel-1280.jpg" srcset="../assets/img/demo-reel-400.jpg 400w, ../assets/img/demo-reel-640.jpg 640w, ../assets/img/demo-reel-800.jpg 800w, ../assets/img/demo-reel-1280.jpg 1280w" sizes="(min-width: 1280px) 734px, (min-width: 960px) calc((100vw - 5.5rem) * 7 / 11 - 1.6rem), calc(100vw - 4.1rem)" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
           </picture>
           <span class="play" aria-hidden="true"></span>
         </button>
@@ -297,7 +296,7 @@ footer p{margin:0}
       <figure class="work">
         <div class="player" data-video="fitven-2015" data-preview style="--ar:672/368;--fit:contain">
           <button type="button" aria-label="Play the official FITVEN 2015 video" data-i18n-aria="playFitven">
-            <picture><source type="image/avif" srcset="../assets/img/fitven-2015-640.avif 640w, ../assets/img/fitven-2015-1280.avif 1280w" sizes="(min-width: 800px) 30vw, 100vw"><img src="../assets/img/fitven-2015-1280.jpg" srcset="../assets/img/fitven-2015-640.jpg 640w, ../assets/img/fitven-2015-1280.jpg 1280w" sizes="(min-width: 800px) 30vw, 100vw" width="1280" height="544" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/fitven-2015-400.avif 400w, ../assets/img/fitven-2015-640.avif 640w, ../assets/img/fitven-2015-800.avif 800w, ../assets/img/fitven-2015-1280.avif 1280w" sizes="(min-width: 1280px) 392px, (min-width: 801px) calc((100vw - 6.5rem) / 3), calc(100vw - 2.5rem)"><img src="../assets/img/fitven-2015-1280.jpg" srcset="../assets/img/fitven-2015-400.jpg 400w, ../assets/img/fitven-2015-640.jpg 640w, ../assets/img/fitven-2015-800.jpg 800w, ../assets/img/fitven-2015-1280.jpg 1280w" sizes="(min-width: 1280px) 392px, (min-width: 801px) calc((100vw - 6.5rem) / 3), calc(100vw - 2.5rem)" width="1280" height="544" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
@@ -332,7 +331,7 @@ footer p{margin:0}
       <figure class="work">
         <div class="player" data-video="multicam-davinci" data-preview>
           <button type="button" aria-label="Play multicamera edit in DaVinci Resolve" data-i18n-aria="playDavinci">
-            <picture><source type="image/avif" srcset="../assets/img/multicam-davinci-640.avif 640w, ../assets/img/multicam-davinci-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/multicam-davinci-1280.jpg" srcset="../assets/img/multicam-davinci-640.jpg 640w, ../assets/img/multicam-davinci-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="727" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/multicam-davinci-400.avif 400w, ../assets/img/multicam-davinci-640.avif 640w, ../assets/img/multicam-davinci-800.avif 800w, ../assets/img/multicam-davinci-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/multicam-davinci-1280.jpg" srcset="../assets/img/multicam-davinci-400.jpg 400w, ../assets/img/multicam-davinci-640.jpg 640w, ../assets/img/multicam-davinci-800.jpg 800w, ../assets/img/multicam-davinci-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="727" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
@@ -345,7 +344,7 @@ footer p{margin:0}
       <figure class="work">
         <div class="player" data-video="multicam-premiere" data-preview>
           <button type="button" aria-label="Play multicamera edit in Premiere and After Effects" data-i18n-aria="playPremiere">
-            <picture><source type="image/avif" srcset="../assets/img/multicam-premiere-640.avif 640w, ../assets/img/multicam-premiere-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/multicam-premiere-1280.jpg" srcset="../assets/img/multicam-premiere-640.jpg 640w, ../assets/img/multicam-premiere-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/multicam-premiere-400.avif 400w, ../assets/img/multicam-premiere-640.avif 640w, ../assets/img/multicam-premiere-800.avif 800w, ../assets/img/multicam-premiere-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/multicam-premiere-1280.jpg" srcset="../assets/img/multicam-premiere-400.jpg 400w, ../assets/img/multicam-premiere-640.jpg 640w, ../assets/img/multicam-premiere-800.jpg 800w, ../assets/img/multicam-premiere-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
@@ -362,7 +361,7 @@ footer p{margin:0}
       <figure class="work wide">
         <div class="player" data-video="el-tiempo" data-preview>
           <button type="button" aria-label="Play the short film Time" data-i18n-aria="playTiempo">
-            <picture><source type="image/avif" srcset="../assets/img/el-tiempo-640.avif 640w, ../assets/img/el-tiempo-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/el-tiempo-1280.jpg" srcset="../assets/img/el-tiempo-640.jpg 640w, ../assets/img/el-tiempo-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/el-tiempo-400.avif 400w, ../assets/img/el-tiempo-640.avif 640w, ../assets/img/el-tiempo-800.avif 800w, ../assets/img/el-tiempo-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/el-tiempo-1280.jpg" srcset="../assets/img/el-tiempo-400.jpg 400w, ../assets/img/el-tiempo-640.jpg 640w, ../assets/img/el-tiempo-800.jpg 800w, ../assets/img/el-tiempo-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
@@ -375,7 +374,7 @@ footer p{margin:0}
       <figure class="work wide">
         <div class="player" data-video="proyecto-fotografico" data-preview>
           <button type="button" aria-label="Play the photo project What We Let Out" data-i18n-aria="playFoto">
-            <picture><source type="image/avif" srcset="../assets/img/proyecto-fotografico-640.avif 640w, ../assets/img/proyecto-fotografico-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/proyecto-fotografico-1280.jpg" srcset="../assets/img/proyecto-fotografico-640.jpg 640w, ../assets/img/proyecto-fotografico-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="../assets/img/proyecto-fotografico-400.avif 400w, ../assets/img/proyecto-fotografico-640.avif 640w, ../assets/img/proyecto-fotografico-800.avif 800w, ../assets/img/proyecto-fotografico-1280.avif 1280w" sizes="(min-width: 800px) 45vw, 100vw"><img src="../assets/img/proyecto-fotografico-1280.jpg" srcset="../assets/img/proyecto-fotografico-400.jpg 400w, ../assets/img/proyecto-fotografico-640.jpg 640w, ../assets/img/proyecto-fotografico-800.jpg 800w, ../assets/img/proyecto-fotografico-1280.jpg 1280w" sizes="(min-width: 800px) 45vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture>
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>

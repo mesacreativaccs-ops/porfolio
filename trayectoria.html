@@ -11,27 +11,24 @@
 article{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;gap:22px;min-height:148px;padding:12px 0}.tag{color:#815b2d}h2,h3{font:normal clamp(26px,3vw,42px)/1.07 Georgia;margin:6px auto;letter-spacing:-.035em}h3{font-size:clamp(20px,2vw,29px)}p{margin:4px auto;line-height:1.35;color:#584832;max-width:680px}article a,article button{color:#1156a5;font:bold 13px Arial;padding:4px 0;border:none;text-decoration:underline;text-underline-offset:3px}
 #staff{position:relative;height:184px;margin:6px 0 0;touch-action:pan-y;cursor:ew-resize;--start:clamp(55px,9vw,100px)}
 .lines{position:absolute;left:12px;right:0;height:49px;top:24px;background:repeating-linear-gradient(#544936 0 1px,transparent 1px 12px);border-right:5px double}.low{top:116px}.lines svg{position:absolute;width:52px;height:104px;left:6px;top:-29px;fill:#24221c}.low svg{top:-25px}
-#track{position:absolute;inset:0 29px 0 var(--start)}.mark{position:absolute;top:0;height:100%;width:1px;pointer-events:none}.mark:before,.mark:after{content:'';position:absolute;left:-7px;top:43px;width:15px;height:10px;border-radius:50%;transform:rotate(-22deg);background:#453927}.mark:after{top:135px}.empty:after{background:none;border:1px solid #997951;height:8px;width:12px}.mark b{position:absolute;top:83px;transform:translateX(-50%);font:13px/18px Georgia;color:#695239}
+#track{position:absolute;inset:0 29px 0 var(--start)}
 #needle{position:absolute;top:4px;bottom:2px;left:0;width:3px;background:#0467ea;box-shadow:0 0 8px #007bff80;transform:translateX(-50%);pointer-events:none}#needle:before{content:'';position:absolute;left:-6px;border:8px solid transparent;border-top:12px solid #0467ea}#needle b{position:absolute;top:73px;left:1px;transform:translateX(-50%);padding:5px 11px;background:#075ccc;color:white;border-radius:4px;font: bold 18px Arial}
-footer{justify-content:center;margin:32px 2% 0}#play{background:#aaceff;color:#112037;font-weight:bold;min-width:132px}input{flex:1;min-width:40px;accent-color:#83baff}#pos{font:14px monospace}dialog{border:0;background:#f8eed9;color:#292319;width:min(620px,94vw);max-height:85vh;padding:0}dialog::backdrop{background:#05090dcc}dialog header{background:#262a31;color:white;position:sticky;top:0;padding:14px;margin:0}#list{padding:18px}#list button,#list a{display:block;border-radius:0;text-align:left;width:100%;border-bottom:1px solid #c7b89e;padding:12px 4px}#list button:hover{background:#eadcbf}#list a{color:#1156a5}.frame{max-width:24%;height:112px;background:#272729;border-block:7px dotted #514c43;object-fit:contain;box-shadow:0 3px 6px #0003}.seal{color:#916631;font:italic 30px Georgia;border:4px double;border-radius:50%;width:64px;line-height:56px;flex-shrink:0}
-@media(max-width:680px){main{width:97vw}header{gap:7px}small,.tag{font-size:9px}button,select{font-size:13px;padding:10px}header>a,.seal,#pos{display:none}.row{font-size:13px}.row:last-child{font-size:10px}article{gap:7px;min-height:170px}#topCard{min-height:216px}p{font-size:13px}.frame{height:88px}footer{gap:6px;flex-wrap:wrap}#play{min-width:108px}input{flex-basis:100%;order:5}.lines svg{left:0;width:35px}.sheet{padding-inline:19px}#staff{--start:64px}h2{font-size:24px}h3{font-size:20px}}
+footer{justify-content:center;margin:32px 2% 0}#play{background:#aaceff;color:#112037;font-weight:bold;min-width:132px}input{flex:1;min-width:40px;accent-color:#83baff}#pos{font:14px monospace}dialog{border:0;background:#f8eed9;color:#292319;width:min(620px,94vw);max-height:85vh;padding:0}dialog::backdrop{background:#05090dcc}dialog header{background:#262a31;color:white;position:sticky;top:0;padding:14px;margin:0}#list{padding:18px}#list button,#list a{display:block;border-radius:0;text-align:left;width:100%;border-bottom:1px solid #c7b89e;padding:12px 4px}#list button:hover{background:#eadcbf}#list a{color:#1156a5}.seal{color:#916631;font:italic 30px Georgia;border:4px double;border-radius:50%;width:64px;line-height:56px;flex-shrink:0}
+@media(max-width:680px){main{width:97vw}header{gap:7px}small,.tag{font-size:9px}button,select{font-size:13px;padding:10px}header>a,.seal,#pos{display:none}.row{font-size:13px}.row:last-child{font-size:10px}article{gap:7px;min-height:170px}#topCard{min-height:216px}p{font-size:13px}footer{gap:6px;flex-wrap:wrap}#play{min-width:108px}input{flex-basis:100%;order:5}.lines svg{left:0;width:35px}.sheet{padding-inline:19px}#staff{--start:64px}h2{font-size:24px}h3{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-
-.frame{width:clamp(110px,22vw,230px);max-width:31%;height:130px;cursor:zoom-in;border-block:5px dotted #4f4841}
 .zoom{display:block;width:100%;max-height:62vh;object-fit:contain;margin:14px auto}
-.thumb{max-width:30%;max-height:126px;object-fit:contain;cursor:zoom-in;border:4px solid #fff;box-shadow:0 3px 9px #24120447;transform:rotate(-2deg)}
-@media(max-width:680px){footer{gap:4px}footer button,footer select{font-size:12px;padding:9px 7px}#play{min-width:94px}.frame{height:92px}#music{order:6}.thumb{max-height:95px}}
+@media(max-width:680px){footer{gap:4px}footer button,footer select{font-size:12px;padding:9px 7px}#play{min-width:94px}#music{order:6}}
 
 .shot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;cursor:zoom-in;text-decoration:none;border:0;border-radius:0;color:#624a31;flex:0 0 auto;max-width:31%}
 .shot img{display:block;width:clamp(170px,19vw,232px);height:117px;max-width:100%;object-fit:contain;background:#211f1d;box-shadow:0 3px 7px #3c260f35}
 .shot span{font:12px/1.2 Arial;max-width:230px}.shot:hover img,.shot:focus-visible img{outline:2px solid #1665be}
-.photos{display:flex;gap:10px;justify-content:center;max-width:37%;flex-shrink:0}.photos .shot{max-width:100%;min-width:0;flex-shrink:1}.photos .shot:has(+button) img,.photos .shot+button img{width:156px}
+.photos{display:flex;gap:10px;justify-content:center;max-width:37%;flex-shrink:0}.photos .shot{max-width:100%;min-width:0;flex-shrink:1}
 #list .photos{max-width:100%}#list .shot{display:flex;text-align:center;width:auto}#list .shot img{width:100%;height:185px}
 article{min-height:180px}article>div:not(.photos){max-width:65%}article h2{font-size:clamp(23px,3vw,39px)}
 @media(max-width:680px){article,#topCard{flex-direction:column;gap:6px;min-height:238px;padding:6px 0}.photos,.shot,article>div:not(.photos){max-width:100%}.shot img{height:96px;width:175px}.photos .shot img{width:150px}.shot span{font-size:10px}.photos{width:100%}article h3{font-size:18px}article p{font-size:12px}.row{font-size:12px}main{margin:12px auto}footer{margin-top:24px}#staff{margin:0;transform:scaleY(.9)}}
 #staff{--start:159px}#track{right:12px}#marks svg{overflow:visible;display:block}#marks{color:#30271e}#marks .lit{color:#005de2}#marks text{fill:currentColor}#needle{width:2px;box-shadow:0 0 7px #007bff88}#needle b{font-size:14px;top:76px;padding:4px 8px}#needle:before{top:-20px}#needle{top:-1px}#needle b{top:81px}#staff{margin-top:20px}.key svg{overflow:visible}
-.key{position:absolute;left:71px;top:24px;display:flex;align-items:center;font:bold 24px/1 Georgia;color:#251f18}.key.fa{top:116px}.key span{position:relative;font-size:23px;margin-right:8px;letter-spacing:-2px}.key sup{font-size:inherit;vertical-align:-8px}.key b{font-size:24px}
-@media(max-width:680px){#staff{--start:108px}#track{right:6px}.key{left:44px}.key span{font-size:17px;margin-right:5px}.key b{font-size:18px}.key{top:29px}.key.fa{top:121px}#needle b{font-size:12px}.sheet{padding-inline:15px}}
+.key{position:absolute;left:71px;top:24px;display:flex;align-items:center;font:bold 24px/1 Georgia;color:#251f18}.key.fa{top:116px}.key b{font-size:24px}
+@media(max-width:680px){#staff{--start:108px}#track{right:6px}.key{left:44px}.key b{font-size:18px}.key{top:29px}.key.fa{top:121px}#needle b{font-size:12px}.sheet{padding-inline:15px}}
 .key svg{height:48px;width:45px;margin-right:6px;overflow:visible}.key svg text{font-weight:400}@media(max-width:680px){.key svg{width:33px;margin-right:2px}} body{background:transparent;display:block;min-height:0}body.single{background:#24272c;color:white;min-height:100vh;display:grid;align-items:center}body.single main{margin:18px auto;width:min(94vw,1160px)}
 main{margin:0 auto;width:99%;max-width:1220px}main>header{display:none}.single main>header{display:flex}
 #rollWrap{position:relative;overflow:hidden;height:148px;transition:height 1.05s cubic-bezier(.58,.03,.24,1)}
@@ -46,7 +43,7 @@ main{margin:0 auto;width:99%;max-width:1220px}main>header{display:none}.single m
 .closed .sheet{clip-path:inset(0 50%)}.closed #paper .rod{left:calc(50% - var(--edge))}.closed #paper .rod:last-child{left:50%}
 footer{gap:9px;margin:27px 1% 0;transition:opacity .2s .7s}.closed footer{opacity:0;transition-delay:0s}footer button,footer select{padding:9px 13px}#play{min-width:119px}
 .shot img{background:transparent;box-shadow:none;object-fit:contain;display:block;border-radius:3px}.shot span{max-width:225px}
-.shot.web img{height:150px;width:144px}.shot.web{max-width:32%}.shot.web span{max-width:150px}
+.shot.web img{height:150px;width:144px}.shot.web{max-width:32%}
 #topCard,#bottomCard{height:194px;min-height:194px}
 @media(min-width:850px){#topCard,#bottomCard{height:182px;min-height:182px}}
 @media(max-width:850px){footer{flex-wrap:wrap}#seek{order:10;min-width:90%}#pos{display:none}footer button,footer select{font-size:12px;padding:8px}#play{min-width:95px}}
@@ -121,13 +118,15 @@ const roles={
 'El tiempo':'Cortometraje · Dirección, cámara, montaje y color · ESI',
 'Lo que dejamos salir':'Fotografía en blanco y negro · Textos y montaje · ESI',
 'Desarrollo web con IA':'Diseño y publicación de webs y aplicaciones · FOCYL y Training Consulting',
-'Canal TLT · 2016–2021':'Fundador y gerente del departamento de postproducción',
+'Canal TLT · 2016–2021':'Fundador y gerente de postproducción · Edición en Final Cut Pro X',
 'Videoevents · 2016–2024':'Director general',
 'Videoevents':'Dirección general · 2016–2024',
-'Canal TLT · Videoevents':'Gerencia de postproducción en TLT y dirección general de Videoevents',
-'MINTUR · 2005–2016':'Editor y asesor audiovisual · Conoce Venezuela · Producción, dirección y edición',
+'Canal TLT · Videoevents':'Gerencia de postproducción en TLT · Edición en Final Cut Pro X · Dirección general de Videoevents',
+'MINTUR · 2005–2016':'Editor y asesor audiovisual · Conoce Venezuela · Producción, dirección y edición en Final Cut Pro',
 'Videoevents · 2002–2005':'Empresa propia · En paralelo con Venevisión hasta 2004',
-'HBO Latin America · AXN y Sony':'Lost · Promociones y especiales para AXN y Sony en Avid Media Composer'
+'HBO Latin America · AXN y Sony':'Lost · Promociones y especiales para AXN y Sony en Avid Media Composer',
+'Cambia la Ruta':'Edición y postproducción del reality en Avid Media Composer.',
+'MINTUR · Cine Materiales':'Edición en Final Cut Pro para MINTUR · En paralelo con Cine Materiales'
 }
 function career(y,t){
  if(y===1992&&t===titles[15])return 'Venevisión · Comencé a preparar la banda internacional de audio de Cara Sucia para su doblaje en otros idiomas.'
@@ -145,61 +144,74 @@ function career(y,t){
 
 
 
-const bank={"40_2":["https://www.ntn24.com/noticias-actualidad/conatel-renovo-concesion-al-canal-venevision-98960","assets/trayectoria/40-2.webp"],"20_0":["https://www.pinterest.com/pin/ins-mara-calero-miss-universe-venezuela-1987--428827195759291489/","assets/trayectoria/20-0.webp"],"p1":["https://meridiano.net/farandula/farandula/280450/-mucha-nostalgia--ruddy-rodriguez-revive-recuerdo-de--nina-bonita--junto-a-luis-jose-santander.html","assets/trayectoria/p1.webp"],"lee":["https://theatrecrafts.com/archive/documents/colortran_prestige_series2000c.pdf","assets/trayectoria/lee.webp"],"p7":["https://www.filmaffinity.com/es/movieimage.php?imageId=136664110","assets/trayectoria/p7.webp"],"80_2":["https://www.imdb.com/title/tt14177138/","assets/trayectoria/80-2.webp"],"p25":["https://www.imdb.com/title/tt0346607/","assets/trayectoria/p25.webp"],"42_1":["https://compulite.com/news/projects/survivor-israel","assets/trayectoria/42-1.webp"],"p4":["https://br.pinterest.com/pin/maribel-1989--663647695113707374/","assets/trayectoria/p4.webp"],"86_4":["https://www.geocities.ws/rockenfantasia/galeria/portadas/venevision90.htm","assets/trayectoria/86-4.webp"],"86_1":["https://www.imdb.com/title/tt0346607/mediaviewer/rm3900408833/","assets/trayectoria/86-1.webp"],"p6":["https://www.imdb.com/title/tt0224941/","assets/trayectoria/p6.webp"],"81_0":["https://www.pinterest.com/pin/428123508327282497/","assets/trayectoria/81-0.webp"],"p9":["https://www.themoviedb.org/tv/217663-adorable-monica","assets/trayectoria/p9.webp"],"86_0":["https://www.geocities.ws/rockenfantasia/galeria/portadas/venevision90.htm","assets/trayectoria/86-0.webp"],"10_0":["https://www.soundonsound.com/music-business/hot-metal-welcome-1979-studios","assets/trayectoria/10-0.webp"],"p12":["https://www.expreso.ec/ocio/30-anos-mundo-fieras-107294.html","assets/trayectoria/p12.webp"],"p13":["https://www.filmaffinity.com/es/film523154.html","assets/trayectoria/p13.webp"],"p14":["https://www.imdb.com/title/tt0222587/","assets/trayectoria/p14.webp"],"p15":["https://x.com/PantallaDeOro/status/1503757713272102922","assets/trayectoria/p15.webp"],"p26":["https://www.imdb.com/title/tt12683972/","assets/trayectoria/p26.webp"],"11_1":["https://yellowtechnology.co.uk/audio-wiring","assets/trayectoria/11-1.webp"],"34_1":["https://commons.wikimedia.org/wiki/File%3ANHKn_%C3%A4%C3%A4nitarkkaamo_-_Audio_Control_Room_NHK%2C_Tokyo.jpg","assets/trayectoria/34-1.webp"],"4_0":["https://www.rtve.es/fotogalerias/museo-rtve-evolucion-tecnologica-en-tve/187815/camara-fernseh-philips-gmbh-orticon-k30k-101e/43/","assets/trayectoria/4-0.webp"],"har":["","assets/trayectoria/har.webp"],"p16":["https://www.imdb.com/es/title/tt0362363/","assets/trayectoria/p16.webp"],"p28":["https://www.imdb.com/title/tt9548634/mediaviewer/rm581724672/","assets/trayectoria/p28.webp"],"asi2":["","assets/trayectoria/asi2.webp"],"p17":["https://www.el-carabobeno.com/ka-ina-regresa-a-las-pantallas-de-venevision/","assets/trayectoria/p17.webp"],"p18":["https://www.imdb.com/title/tt0306394/mediaviewer/rm574632705/","assets/trayectoria/p18.webp"],"p19":["https://venevisionplay.com/serie/6426e4e7c73625f9e381178c","assets/trayectoria/p19.webp"],"perdon":["","assets/trayectoria/perdon.webp"],"66_0":["https://massaget.kz/kino/ya-lyublyu-ego-mama-serialyinyin-akterler-kazr-kanday-75318/","assets/trayectoria/66-0.webp"],"jugar":["","assets/trayectoria/jugar.webp"],"p23":["https://www.venevisionplay.com/serie/6426e4dcc73625f9e3810e97","assets/trayectoria/p23.webp"],"5_3":["https://www.ebay.com/itm/185566338749","assets/trayectoria/5-3.webp"],"vargas":["","assets/trayectoria/vargas.webp"],"cosita":["","assets/trayectoria/cosita.webp"],"key":["","assets/trayectoria/key.webp"],"41_0":["https://www.tucayatravel.com/post/voyage-vers-la-plus-haute-chute-d-eau","assets/trayectoria/41-0.webp"],"5_0":["https://en.wikipedia.org/wiki/List_of_Panasonic_camcorders","assets/trayectoria/5-0.webp"],"32_0":["https://www.primevideo.com/detail/Lost/0NYGDPRS9KN6YK7NA5BLSYCD44","assets/trayectoria/32-0.webp"],"32_1":["https://www.reflex.cz/clanek/causy/73577/lost-ztraceni.html","assets/trayectoria/32-1.webp"],"30_0":["https://bancodeseries.com.br/index.php?action=ss&serieid=6314","assets/trayectoria/30-0.webp"],"39_1":["https://www.cinedump.com/reviews/2024/social-media-monster","assets/trayectoria/39-1.webp"],"pFeria Internacional de Turismo de Venezuela":["https://mesacreativaccs-ops.github.io/porfolio/","assets/trayectoria/pferia-internacional-de-turismo-de-venezuela.webp"],"13_0":["https://www.nikonusa.com/p/d850-refurbished/1585B/overview","assets/trayectoria/13-0.webp"],"31_0":["https://www.hollogramtv.com/2021/01/la-tele-tuya-tlt-venezuela-canal-roku.html","assets/trayectoria/31-0.webp"],"31_1":["https://iteleflix.com/ver/la-tele-tuya-venezuela-en-directo-online/","assets/trayectoria/31-1.webp"],"38_0":["https://www.miamiandbeaches.com/l/business-resources/gustavo-fernandez-photography/25324","assets/trayectoria/38-0.webp"],"avid":["","assets/trayectoria/avid.webp"],"13_1":["https://alexgubski.com/peter-lik-photography","assets/trayectoria/13-1.webp"],"pEl tiempo":["https://mesacreativaccs-ops.github.io/porfolio/","assets/trayectoria/pel-tiempo.webp"],"web":["","assets/trayectoria/web.webp"],"36_1":["https://learnenglishteens.britishcouncil.org/exams/listening-exams/while-you-listen","assets/trayectoria/36-1.webp"],"37_0":["https://www.osedea.com/industry/fintech","assets/trayectoria/37-0.webp"],"50_2":["https://spidersweb.pl/2024/02/sieci-neuronowe-czym-sa-i-jak-dzialaja.html","assets/trayectoria/50-2.webp"],"45_1":["https://www.cometly.com/post/marketing-analytics-techniques","assets/trayectoria/45-1.webp"],"15_0":["https://www.radioworld.co.uk/second_hand_icom_ic-735_hf_all_mode_transceiver","assets/trayectoria/15-0.webp"],"sac":["","assets/trayectoria/sac.webp"],"2_0":["https://auction.ru/offer/studer_970_reklama-i200896052644619.html","assets/trayectoria/2-0.webp"],"4_1":["https://www.letao.com.tw/yahoojp/auctions/item.php?aID=o1010187362","assets/trayectoria/4-1.webp"],"wave":["","assets/trayectoria/wave.webp"]}
-const visuales=[
-'42_0','20_0','p1','42_0','p7','80_2','p25',
-'p4','p4','86_4','80_4','86_1',
-'p6','81_0','p9','86_0','80_1','p25',
-'35_0','p12','p13','p14','p15','p26',
-'35_1','34_0','34_1','34_2','34_3',
-'p16','p28','83_3','p17','p18','p19','43_0','66_0','6_0','p23','84_1',
-'40_1','44_1','82_1','33_0','41_0','44_0','33_1','32_0','32_1','44_1','30_0','39_0','44_0','30_0','41_0','33_0',
-'pFeria Internacional de Turismo de Venezuela','pAlimentos Prodalva','31_0','44_0','31_1','44_1',
-'13_0','38_0','14_0','39_1','14_1','13_1','pEl tiempo','pLo que dejamos salir','37_0']
-visuales[7]='42_1';visuales[36]='66_0'
-const extras={
-0:'Iluminación de plató · Referencia',1:'Inés María Calero · Referencia de 1987',3:'Iluminación de plató · Referencia',7:'Iluminación escénica · Referencia',9:'Venevisión · Archivo gráfico',15:'Programación de Venevisión · 1990',16:'Joselo · Retrato',18:'Microfonista · Referencia',24:'Pértiga de sonido · Referencia',25:'Control de audio · Referencia',26:'Estudio de televisión · Referencia',27:'Control de realización · Referencia',28:'Mezcla en televisión · Referencia',31:'Óscar Yanes · Retrato',35:'Foley · Referencia',37:'Edición en Avid · Referencia',39:'Vargas · Archivo histórico',40:'Estudio de Venevisión',41:'Vídeo de eventos · Referencia',43:'Sala de montaje · Referencia',44:'Salto Ángel · Referencia turística',45:'Cámara de producción · Referencia',46:'Sala de edición · Referencia',47:'Lost · Imagen promocional',48:'Lost · Imagen promocional',49:'Producción de eventos · Referencia',51:'Edición de vídeo · Referencia',52:'Rodaje · Referencia',54:'Canaima · Referencia turística',55:'Montaje de vídeo · Referencia',59:'Producción de eventos · Referencia',61:'Rodaje de eventos · Referencia',62:'Cámara réflex · Referencia',63:'Estudio fotográfico · Referencia',64:'Edición · Referencia',65:'Montaje · Referencia',66:'Posproducción · Referencia',67:'Cámara réflex · Referencia',70:'Desarrollo web · Referencia'}
-visuales[0]="40_2";extras[0]="Plató de televisión · Referencia"
-visuales[3]="lee";extras[3]="Iluminación · Colortran"
-visuales[5]="80_2";extras[5]="El Show de Joselo"
-visuales[10]="80_2";extras[10]="El Show de Joselo"
-visuales[16]="80_2";extras[16]="El Show de Joselo"
-visuales[18]="10_0";extras[18]="Audio en cinta · Referencia"
-visuales[24]="11_1";extras[24]="Conexiones de audio"
-visuales[25]="10_0";extras[25]="Cinta de bobina abierta"
-visuales[26]="34_1";extras[26]="Estudio de televisión"
-visuales[27]="4_0";extras[27]="Grabación digital D-2"
-visuales[28]="har";extras[28]="Harrison PRO-790"
-visuales[31]="asi2";extras[31]="Óscar Yanes · Episodio 10"
-visuales[35]="perdon";extras[35]="El Perdón de los Pecados"
-visuales[37]="jugar";extras[37]="Jugando a ganar"
-visuales[39]="p28";extras[39]="Noticiero Venevisión"
-visuales[40]="40_2";extras[40]="Plató · Referencia"
-visuales[41]="5_3";extras[41]="Cámara de vídeo · Referencia"
-visuales[42]="cosita";extras[42]="Cosita rica"
-visuales[43]="key";extras[43]="Teclado de Avid"
-visuales[45]="5_0";extras[45]="Cámara · Referencia"
-visuales[46]="key";extras[46]="Teclado de edición"
-visuales[49]="5_3";extras[49]="Cámara · Referencia"
-visuales[51]="39_1";extras[51]="Montaje de vídeo"
-visuales[52]="5_0";extras[52]="Cámara · Referencia"
-visuales[55]="key";extras[55]="Teclado de edición"
-visuales[57]="13_0";extras[57]="Cámara DSLR · Referencia"
-visuales[59]="5_3";extras[59]="Cámara de producción"
-visuales[61]="5_0";extras[61]="Vídeo de eventos · Referencia"
-visuales[64]="avid";extras[64]="Avid Media Composer"
-visuales[66]="key";extras[66]="Teclado de Avid"
-visuales[69]="13_0";extras[69]="Fotografía · Cámara réflex"
-visuales[70]="web";extras[70]="Mesa Creativa España"
-visuales.splice(42,0,'vargas')
-for(let k=71;k>42;k--)extras[k]=extras[k-1]
-extras[42]='Vargas · Fotograma del documental'
-const equipo={
-15:['34_2','Control de televisión'],16:['34_0','Mezcla de audio'],9:['15_0','Transceptor de radio'],12:['35_1','Micrófono de pértiga'],13:['10_0','Cinta de bobina abierta'],14:['34_1','Control de sonido'],
-11:['1_0','Soundcraft SAC200','2_0','Studer · Serie 970'],23:['48_0','Harrison 32C · Misma marca, otro modelo'],17:['4_1','Sony DVR-20 · D-2'],21:['11_1','Panel de conexiones'],8:['36_1','Laboratorio de idiomas'],7:['6_0','Edición en Avid'],20:['p28','Noticiero Venevisión'],24:['33_1','Avid Media Composer 8000'],25:['33_0','Sala de edición'],19:['5_3','Panasonic AG-HVX200P'],0:['36_1','Práctica de comprensión oral'],1:['36_1','Laboratorio de idiomas'],22:['13_1','Nikon D850'],6:['45_1','Análisis de marketing'],18:['14_0','Edición en DaVinci Resolve'],5:['38_0','Fotografía de producto'],10:['50_2','Redes neuronales'],2:['37_0','Editor de código'],3:['50_2','Redes neuronales']}
-
-Object.assign(equipo,{
-15:['sac','Consola de audio · Referencia'],16:['34_1','Estudio de audio'],12:['11_1','Instalación de audio'],11:['sac','Soundcraft SAC-200','2_0','Studer · Serie 970'],23:['har','Harrison PRO-790'],7:['avid','Avid Media Composer','key','Teclado de Avid'],24:['avid','Interfaz de Avid'],25:['key','Teclado de Avid'],18:['39_1','Línea de edición'],20:['vargas','Vargas · Fotograma del documental']})
+const bank={
+"40_2":["https://www.ntn24.com/noticias-actualidad/conatel-renovo-concesion-al-canal-venevision-98960","assets/trayectoria/40-2.webp"],
+"20_0":["https://www.pinterest.com/pin/ins-mara-calero-miss-universe-venezuela-1987--428827195759291489/","assets/trayectoria/20-0.webp"],
+"p1":["https://meridiano.net/farandula/farandula/280450/-mucha-nostalgia--ruddy-rodriguez-revive-recuerdo-de--nina-bonita--junto-a-luis-jose-santander.html","assets/trayectoria/p1.webp"],
+"lee":["https://theatrecrafts.com/archive/documents/colortran_prestige_series2000c.pdf","assets/trayectoria/lee.webp"],
+"p7":["https://www.filmaffinity.com/es/movieimage.php?imageId=136664110","assets/trayectoria/p7.webp"],
+"p6":["https://www.imdb.com/title/tt0224941/","assets/trayectoria/p6.webp"],
+"81_0":["https://www.pinterest.com/pin/428123508327282497/","assets/trayectoria/81-0.webp"],
+"p9":["https://www.themoviedb.org/tv/217663-adorable-monica","assets/trayectoria/p9.webp"],
+"86_0":["https://www.geocities.ws/rockenfantasia/galeria/portadas/venevision90.htm","assets/trayectoria/86-0.webp"],
+"10_0":["https://www.soundonsound.com/music-business/hot-metal-welcome-1979-studios","assets/trayectoria/10-0.webp"],
+"p12":["https://www.expreso.ec/ocio/30-anos-mundo-fieras-107294.html","assets/trayectoria/p12.webp"],
+"p13":["https://www.filmaffinity.com/es/film523154.html","assets/trayectoria/p13.webp"],
+"p14":["https://www.imdb.com/title/tt0222587/","assets/trayectoria/p14.webp"],
+"p15":["https://x.com/PantallaDeOro/status/1503757713272102922","assets/trayectoria/p15.webp"],
+"p26":["https://www.imdb.com/title/tt12683972/","assets/trayectoria/p26.webp"],
+"11_1":["https://yellowtechnology.co.uk/audio-wiring","assets/trayectoria/11-1.webp"],
+"34_1":["https://commons.wikimedia.org/wiki/File%3ANHKn_%C3%A4%C3%A4nitarkkaamo_-_Audio_Control_Room_NHK%2C_Tokyo.jpg","assets/trayectoria/34-1.webp"],
+"4_0":["https://www.rtve.es/fotogalerias/museo-rtve-evolucion-tecnologica-en-tve/187815/camara-fernseh-philips-gmbh-orticon-k30k-101e/43/","assets/trayectoria/4-0.webp"],
+"har":["","assets/trayectoria/har.webp"],
+"p16":["https://www.imdb.com/es/title/tt0362363/","assets/trayectoria/p16.webp"],
+"p28":["https://www.imdb.com/title/tt9548634/mediaviewer/rm581724672/","assets/trayectoria/p28.webp"],
+"asi2":["","assets/trayectoria/asi2.webp"],
+"p17":["https://www.el-carabobeno.com/ka-ina-regresa-a-las-pantallas-de-venevision/","assets/trayectoria/p17.webp"],
+"p18":["https://www.imdb.com/title/tt0306394/mediaviewer/rm574632705/","assets/trayectoria/p18.webp"],
+"p19":["https://venevisionplay.com/serie/6426e4e7c73625f9e381178c","assets/trayectoria/p19.webp"],
+"perdon":["","assets/trayectoria/perdon.webp"],
+"66_0":["https://massaget.kz/kino/ya-lyublyu-ego-mama-serialyinyin-akterler-kazr-kanday-75318/","assets/trayectoria/66-0.webp"],
+"jugar":["","assets/trayectoria/jugar.webp"],
+"p23":["https://www.venevisionplay.com/serie/6426e4dcc73625f9e3810e97","assets/trayectoria/p23.webp"],
+"5_3":["https://www.ebay.com/itm/185566338749","assets/trayectoria/5-3.webp"],
+"vargas":["","assets/trayectoria/vargas.webp"],
+"cosita":["","assets/trayectoria/cosita.webp"],
+"key":["","assets/trayectoria/key.webp"],
+"41_0":["https://www.tucayatravel.com/post/voyage-vers-la-plus-haute-chute-d-eau","assets/trayectoria/41-0.webp"],
+"5_0":["https://en.wikipedia.org/wiki/List_of_Panasonic_camcorders","assets/trayectoria/5-0.webp"],
+"32_0":["https://www.primevideo.com/detail/Lost/0NYGDPRS9KN6YK7NA5BLSYCD44","assets/trayectoria/32-0.webp"],
+"32_1":["https://www.reflex.cz/clanek/causy/73577/lost-ztraceni.html","assets/trayectoria/32-1.webp"],
+"30_0":["https://bancodeseries.com.br/index.php?action=ss&serieid=6314","assets/trayectoria/30-0.webp"],
+"39_1":["https://www.cinedump.com/reviews/2024/social-media-monster","assets/trayectoria/39-1.webp"],
+"pFeria Internacional de Turismo de Venezuela":["https://mesacreativaccs-ops.github.io/porfolio/","assets/trayectoria/pferia-internacional-de-turismo-de-venezuela.webp"],
+"13_0":["https://www.nikonusa.com/p/d850-refurbished/1585B/overview","assets/trayectoria/13-0.webp"],
+"38_0":["https://www.miamiandbeaches.com/l/business-resources/gustavo-fernandez-photography/25324","assets/trayectoria/38-0.webp"],
+"avid":["","assets/trayectoria/avid.webp"],
+"13_1":["https://alexgubski.com/peter-lik-photography","assets/trayectoria/13-1.webp"],
+"pEl tiempo":["https://mesacreativaccs-ops.github.io/porfolio/","assets/trayectoria/pel-tiempo.webp"],
+"web":["","assets/trayectoria/web.webp"],
+"36_1":["https://learnenglishteens.britishcouncil.org/exams/listening-exams/while-you-listen","assets/trayectoria/36-1.webp"],
+"37_0":["https://www.osedea.com/industry/fintech","assets/trayectoria/37-0.webp"],
+"50_2":["https://spidersweb.pl/2024/02/sieci-neuronowe-czym-sa-i-jak-dzialaja.html","assets/trayectoria/50-2.webp"],
+"45_1":["https://www.cometly.com/post/marketing-analytics-techniques","assets/trayectoria/45-1.webp"],
+"15_0":["https://www.radioworld.co.uk/second_hand_icom_ic-735_hf_all_mode_transceiver","assets/trayectoria/15-0.webp"],
+"sac":["","assets/trayectoria/sac.webp"],
+"2_0":["https://auction.ru/offer/studer_970_reklama-i200896052644619.html","assets/trayectoria/2-0.webp"],
+"4_1":["https://www.letao.com.tw/yahoojp/auctions/item.php?aID=o1010187362","assets/trayectoria/4-1.webp"],
+"wave":["","assets/trayectoria/wave.webp"],
+"robert1":["","assets/trayectoria/robert1.webp"],
+"robert2":["","assets/trayectoria/robert2.webp"],
+"fcp":["","assets/trayectoria/fcp.webp"],
+"fcpx":["","assets/trayectoria/fcpx.webp"],
+"mole":["","assets/trayectoria/mole.webp"],
+"joselo":["","assets/trayectoria/joselo.webp"],
+"bien":["","assets/trayectoria/bien.webp"]}
+/* Foto principal de cada parada (clave del banco) y su pie */
+const visuales=["40_2", "20_0", "p1", "lee", "p7", "joselo", "bien", "lee", "lee", "lee", "joselo", "bien", "p6", "81_0", "p9", "86_0", "joselo", "bien", "10_0", "p12", "p13", "p14", "p15", "p26", "11_1", "10_0", "34_1", "4_0", "har", "p16", "p28", "asi2", "p17", "p18", "p19", "perdon", "66_0", "jugar", "p23", "p28", "40_2", "5_3", "vargas", "cosita", "key", "41_0", "5_0", "key", "32_0", "32_1", "robert1", "30_0", "39_1", "5_0", "30_0", "fcp", "key", "pFeria Internacional de Turismo de Venezuela", "13_0", "robert2", "5_3", "robert2", "5_0", "13_0", "38_0", "avid", "39_1", "key", "13_1", "pEl tiempo", "13_0", "web"]
+const extras={"0": "Plató de televisión · Referencia", "1": "Inés María Calero · Referencia de 1987", "3": "Iluminación · Colortran", "5": "Joselo · Venevisión", "6": "Elenco de Bienvenidos · Venevisión", "7": "Lee Colortran 2000", "8": "Lee Colortran 2000", "9": "Lee Colortran 2000", "10": "Joselo · Venevisión", "11": "Elenco de Bienvenidos · Venevisión", "15": "Programación de Venevisión · 1990", "16": "Joselo · Venevisión", "17": "Elenco de Bienvenidos · Venevisión", "18": "Audio en cinta · Referencia", "24": "Conexiones de audio", "25": "Cinta de bobina abierta", "26": "Estudio de televisión", "27": "Grabación digital D-2", "28": "Harrison PRO-790", "31": "Óscar Yanes · Episodio 10", "35": "El Perdón de los Pecados", "37": "Jugando a ganar", "39": "Noticiero Venevisión", "40": "Plató · Referencia", "41": "Cámara de vídeo · Referencia", "42": "Vargas · Fotograma del documental", "43": "Cosita rica", "44": "Teclado de Avid", "45": "Salto Ángel · Referencia turística", "46": "Cámara · Referencia", "47": "Teclado de edición", "48": "Lost · Imagen promocional", "49": "Lost · Imagen promocional", "50": "Robert Arocha · Avid Media Composer", "51": null, "52": "Montaje de vídeo", "53": "Cámara · Referencia", "54": null, "55": "Final Cut Pro", "56": "Teclado de edición", "57": null, "58": "Cámara DSLR · Referencia", "59": "Robert Arocha · Final Cut Pro X", "60": "Cámara de producción", "61": "Robert Arocha · Final Cut Pro X", "62": "Vídeo de eventos · Referencia", "63": "Cámara réflex · Referencia", "64": "Estudio fotográfico · Referencia", "65": "Avid Media Composer", "66": "Montaje · Referencia", "67": "Teclado de Avid", "68": "Cámara réflex · Referencia", "69": null, "70": "Fotografía · Cámara réflex", "71": "Mesa Creativa España"}
+/* Fotos de equipo de cada ficha de formación: [clave, pie, clave 2, pie 2] */
+const equipo={"0": ["36_1", "Práctica de comprensión oral"], "1": ["36_1", "Laboratorio de idiomas"], "2": ["37_0", "Editor de código"], "3": ["50_2", "Redes neuronales"], "5": ["38_0", "Fotografía de producto"], "6": ["45_1", "Análisis de marketing"], "7": ["avid", "Avid Media Composer", "key", "Teclado de Avid"], "8": ["36_1", "Laboratorio de idiomas"], "9": ["15_0", "Transceptor de radio"], "10": ["50_2", "Redes neuronales"], "11": ["sac", "Soundcraft SAC-200", "2_0", "Studer · Serie 970"], "12": ["11_1", "Instalación de audio"], "13": ["10_0", "Cinta de bobina abierta"], "14": ["34_1", "Control de sonido"], "15": ["sac", "Consola de audio · Referencia"], "16": ["34_1", "Estudio de audio"], "17": ["4_1", "Sony DVR-20 · D-2"], "18": ["39_1", "Línea de edición"], "19": ["5_3", "Panasonic AG-HVX200P"], "20": ["vargas", "Vargas · Fotograma del documental"], "21": ["11_1", "Panel de conexiones"], "22": ["13_1", "Nikon D850"], "23": ["har", "Harrison PRO-790"], "24": ["avid", "Interfaz de Avid"], "25": ["key", "Teclado de Avid"]}
 function oficio(s,i){
  if(s.year===2008)return ['avid','Avid Media Composer','Montaje y postproducción de Cambia la Ruta','Interfaz de Avid']
  if(s.title.startsWith('Canal TLT'))return ['fcpx','Final Cut Pro X','Edición de vídeo para La Tele Tuya','Estación de edición · TLT']
@@ -212,35 +224,12 @@ function oficio(s,i){
  if(s.year<=2015)return [visuales[i]==='key'?'avid':i%2?'key':'avid','Montaje audiovisual','Edición y postproducción','Avid · Referencia']
  return [i%2?'avid':'39_1','Postproducción de vídeo','Organización y montaje de secuencias','Edición digital · Referencia']
 }
-Object.assign(bank,{"robert1":["","assets/trayectoria/robert1.webp"],"robert2":["","assets/trayectoria/robert2.webp"]})
-for (let [i,s] of stops.entries()){
- if(s.year===2008&&s.title==='Makinando'){
-   s.title='Cambia la Ruta';s.type='Makinando · Sun Channel';visuales[i]='robert1';extras[i]='Robert Arocha · Avid Media Composer'
-   roles[s.title]='Edición y postproducción del reality en Avid Media Composer.'
- }
- if(s.year===2016&&s.title.startsWith('Canal TLT')){
-   visuales[i]='robert2';extras[i]='Robert Arocha · Final Cut Pro'
-   roles[s.title]='Fundador y gerente del departamento de postproducción · Edición en Final Cut Pro.'
- }
-}
-Object.assign(bank,{"fcp":["","assets/trayectoria/fcp.webp"],"fcpx":["","assets/trayectoria/fcpx.webp"],"mole":["","assets/trayectoria/mole.webp"],"joselo":["","assets/trayectoria/joselo.webp"],"bien":["","assets/trayectoria/bien.webp"]});
-for(const [i,s] of stops.entries()){
- if(s.year===1989&&['Fabiola','Maribel','Paraíso'].includes(s.title)){
-   s.doc=null;visuales[i]='lee';extras[i]='Lee Colortran 2000'
- }
- if(s.title==='El Show de Joselo'){visuales[i]='joselo';extras[i]='Joselo · Venevisión'}
- if(s.title==='Bienvenidos'){visuales[i]='bien';extras[i]='Elenco de Bienvenidos · Venevisión'}
- if(s.title.startsWith('MINTUR')){
-   roles[s.title]=s.year===2005?'Editor y asesor audiovisual · Conoce Venezuela · Producción, dirección y edición en Final Cut Pro':'Edición en Final Cut Pro para MINTUR · En paralelo con Cine Materiales'
-   if(s.doc){visuales[i]='fcp';extras[i]='Final Cut Pro'}
- }
- if(s.title.startsWith('Canal TLT')){
-   visuales[i]='robert2';extras[i]='Robert Arocha · Final Cut Pro X'
-   roles[s.title]=s.year===2016?'Fundador y gerente de postproducción · Edición en Final Cut Pro X':'Gerencia de postproducción en TLT · Edición en Final Cut Pro X · Dirección general de Videoevents'
- }
+/* Ajustes de paradas concretas */
+for(const s of stops){
+ if(s.year===2008&&s.title==='Makinando'){s.title='Cambia la Ruta';s.type='Makinando · Sun Channel'}
+ if(s.year===1989&&['Fabiola','Maribel','Paraíso'].includes(s.title))s.doc=null
 }
 
-/* Las fotos se cargan solo cuando aparecen en pantalla (antes se precargaban todas). */
 function photoButton(key,label){
  const el=document.createElement('button');el.className='shot'+(key.startsWith('robert')?' personal':'')+(key==='web'?' web':'');el.type='button';el.setAttribute('aria-label','Ampliar · '+label)
  const im=new Image();im.decoding='async';im.src=bank[key][1];im.alt=label
@@ -266,7 +255,7 @@ function paint(s,i){
  if(s.year<=1990&&i!==0&&visuales[i]!=='lee')top.querySelector('p').append(' · Lee Colortran 2000')
  if(s.doc){
  bottom.querySelector('.seal')?.remove()
- if(!frames[s.doc[3]])courseImages(s.doc,bottom)
+ courseImages(s.doc,bottom)
  }else{
  const [k,title,info,label]=oficio(s,i)
  bottom.innerHTML='<div><div class="tag">Técnica y equipo</div><h3>'+title+'</h3><p>'+info+'</p><button id="browse">Explorar el archivo</button></div>'
@@ -274,62 +263,6 @@ function paint(s,i){
  }
 }
 
-</script><script>const frames={}
-function thumbnail(d,node,large=false){
- const key=d[3],source=frames[key]
- if(source){
- const img=new Image()
- img.className=large?'zoom':'thumb'
- img.src=source;img.alt='Detalle del documento · '+d[1]
- if(!large){node.querySelector('.seal')?.remove();img.onclick=()=>detail(d);img.tabIndex=0;img.onkeydown=e=>{if(e.key==='Enter')detail(d)}}
- node.prepend(img)
- }
- if(window.parent!==window||!large||[20,24,25].includes(key)||!['file:'].includes(location.protocol)&&location.hostname!=='127.0.0.1')return
- const b=document.createElement('button')
- b.textContent=source?'Cambiar recorte':'Añadir recorte del original'
- b.onclick=()=>editFrame(d)
- node.append(b)
- if(Object.keys(frames).length){
- const download=document.createElement('button')
- download.textContent='Guardar animación con recortes'
- download.onclick=exportFile
- node.append(download)
- }
-}
-function exportFile(){
- const copy=document.documentElement.cloneNode(true)
- copy.querySelector('dialog').removeAttribute('open')
- for(const id of ['list','topCard','bottomCard','marks'])copy.querySelector('#'+id).replaceChildren()
- for(const el of copy.querySelectorAll('script'))if(el.textContent.includes('const frames='))el.textContent=el.textContent.replace(/const frames=\{[^\n]*\}/,'const frames='+JSON.stringify(frames))
- const a=document.createElement('a')
- a.download='trayectoria-con-recortes.html';a.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
-}
-function editFrame(d){
- show('<h3>'+d[1]+'</h3><p>Elige una imagen o captura del certificado. Arrastra sobre el título del curso, dejando fuera datos personales, números y firmas. Solo se guardará el recorte.</p><input type="file" id="file" accept="image/*"><p id="msg"></p><canvas id="cut" style="width:100%;touch-action:none;cursor:crosshair"></canvas><img id="result" alt="" class="zoom"><button id="keep" disabled>Usar este recorte</button><button id="back">Volver</button>')
- const canvas=$('cut'),ctx=canvas.getContext('2d'),img=new Image()
- let start=null,selected=''
- $('back').onclick=()=>detail(d)
- $('file').onchange=()=>{
- const file=$('file').files[0];if(!file)return
- $('keep').disabled=true;$('result').removeAttribute('src')
- img.onload=()=>{canvas.width=img.width;canvas.height=img.height;ctx.drawImage(img,0,0);URL.revokeObjectURL(img.src)}
- img.onerror=()=>{$('msg').textContent='Prueba con una captura JPG, PNG o WebP.'}
- img.src=URL.createObjectURL(file)
- }
- function point(e){const r=canvas.getBoundingClientRect();return [Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*canvas.width),Math.round(Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))*canvas.height)]}
- canvas.onpointerdown=e=>{if(!img.naturalWidth)return;canvas.setPointerCapture(e.pointerId);start=point(e);$('keep').disabled=true}
- canvas.onpointermove=e=>{if(!start)return;const [x,y]=point(e);ctx.drawImage(img,0,0);ctx.strokeStyle='#006fea';ctx.lineWidth=canvas.width/240;ctx.strokeRect(...start,x-start[0],y-start[1])}
- canvas.onpointerup=e=>{
- if(!start)return
- const [x,y]=point(e),left=Math.min(x,start[0]),top=Math.min(y,start[1]),w=Math.abs(x-start[0]),h=Math.abs(y-start[1]);start=null
- if(w<12||h<12)return
- const out=document.createElement('canvas'),scale=Math.min(1,1100/w,750/h)
- out.width=w*scale;out.height=h*scale
- out.getContext('2d').drawImage(img,left,top,w,h,0,0,out.width,out.height)
- selected=out.toDataURL('image/jpeg',.91);$('result').src=selected;$('keep').disabled=false
- }
- $('keep').onclick=()=>{frames[d[3]]=selected;display(index);detail(d)}
-}
 </script><script>const $=id=>document.getElementById(id), max=stops.length-1, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 let index=0,playing=false,timer,origin=0,span=0,drag=null
 const link=(url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'
@@ -342,7 +275,6 @@ function display(n){
  $('topCard').innerHTML='<div><div class="tag">'+date+' · '+type+'</div><h2>'+title+'</h2><p>'+caption+'</p>'+(race?link('https://www.imdb.com/title/tt6040556/','Ficha de la serie')+' · '+link('https://www.imdb.com/es/name/nm8418281/','Robert Arocha en IMDb'):'')+'</div>'
  $('bottomCard').innerHTML=doc?'<span class="seal">'+String(docs.indexOf(doc)+1).padStart(2,'0')+'</span><div><div class="tag">'+when(doc)+'</div><h3>'+doc[1]+'</h3><p>'+doc[2]+'</p><button id="detail">Ver ficha</button></div>':'<div><div class="tag">Formación</div><h3><i>'+(year===1987?'Primeros cursos de audio en 1988':'Archivo de formación y constancias')+'</i></h3><button id="browse">Explorar el archivo</button></div>'
  paint(stops[index],index)
- if(doc)thumbnail(doc,$('bottomCard'))
  if(doc)$('detail').onclick=()=>detail(doc);else $('browse').onclick=archive
  for(const a of document.querySelectorAll('article'))if(!reduce)a.animate([{transform:'translateY(3px)'},{transform:'none'}],{duration:190})
  $('seek').value=index;$('seek').setAttribute('aria-valuetext',date+' · '+title);$('jump').value=year;$('year').textContent=year
@@ -427,32 +359,16 @@ function illuminate(){
  for(const g of held){let d=g.dataset,active=+d.bar===cb&&+d.t<=sub&&sub<+d.t+ +d.l
  if(g.classList.contains('lit')!==active)g.classList.toggle('lit',active)}
 }
-const track=$('orchestra'),sourceURL=track.getAttribute('src')
-let cached=null,revision=0,localURL='',timings=null,requested=false,raf=0,position=0,withSound=true,system='',held=[],silent=false,epoch=0
+const track=$('orchestra')
+let localURL='',raf=0,position=0,withSound=true,system='',held=[],silent=false,epoch=0
 const total=stops.length*barSec
 function duration(){return Number.isFinite(track.duration)&&track.duration>0?track.duration:229}
-function toTime(p){
- if(!timings)return duration()*p/total
- const x=p*6/barSec,i=Math.min(timings.length-2,Math.floor(x))
- if(x===0)return 0
- return timings[i]+(timings[i+1]-timings[i])*(x-i)
-}
-function toPosition(time){
- if(!timings)return Math.min(total,time*total/duration())
- if(time<=timings[0])return 0
- let lo=0,hi=timings.length-1
- while(hi>lo+1){const mid=(lo+hi)>>1;if(timings[mid]<=time)lo=mid;else hi=mid}
- return Math.min(total,(lo+(time-timings[lo])/(timings[hi]-timings[lo]))*barSec/6)
-}
+/* position: tiempo del recorrido de paradas; se reparte de forma lineal sobre la grabación */
+function toTime(p){return duration()*p/total}
+function toPosition(time){return Math.min(total,time*total/duration())}
 function clock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 function statusText(message){
  $('audioStatus').textContent=message||(silent?'Recorrido sin audio':'Orquesta · Partitura de Grieg')
-}
-function prepare(){
- if(requested)return
- requested=true
- const rev=revision
- fetch(sourceURL,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()}).then(b=>{if(rev===revision)cached=new Blob([b],{type:'audio/mpeg'})}).catch(()=>{})
 }
 function pause(){
  playing=false;cancelAnimationFrame(raf);track.pause()
@@ -461,7 +377,6 @@ function pause(){
 function go(n){
  pause();const j=Math.max(0,Math.min(max,n))
  position=j*barSec
- if(cached&&!localURL&&!silent&&j>0&&(!track.seekable.length||track.seekable.end(0)<toTime(position))){localURL=URL.createObjectURL(cached);track.src=localURL}
  if(track.readyState&&Math.abs(track.currentTime-toTime(position))>.005)track.currentTime=toTime(position)
  display(j);$('elapsed').textContent=clock(toTime(position))+' / '+clock(duration());$('play').textContent='▶ Reproducir'
 }
@@ -500,7 +415,7 @@ $('play').onclick=()=>{
  playing=true;$('play').textContent='Ⅱ Pausar'
  if(silent){epoch=performance.now()/1000-toTime(position);statusText()}
  else{
- prepare();if(track.error)track.load()
+ if(track.error)track.load()
  if(track.readyState)track.currentTime=toTime(position)
  statusText('Cargando la orquesta…')
  track.play().catch(e=>{if(e.name!=='AbortError')audioFail()})
@@ -509,7 +424,7 @@ $('play').onclick=()=>{
 }
 $('chooseAudio').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
- pause();silent=false;requested=true;revision++;timings=null
+ pause();silent=false
  if(localURL)URL.revokeObjectURL(localURL)
  localURL=URL.createObjectURL(file);track.src=localURL
  $('play').click()
@@ -522,14 +437,13 @@ $('seek').max=max;$('seek').oninput=e=>go(+e.target.value)
 $('jump').innerHTML=years.map(([y])=>'<option>'+y+'</option>').join('')
 $('jump').onchange=e=>go(stops.findIndex(s=>s.year===+e.target.value))
 $('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1)
-$('reset').onclick=()=>{go(0);for(const el of document.querySelectorAll('.sheet,.rod')){el.style.animation='none';void el.offsetWidth;el.style.animation=''}}
 const staff=$('staff')
 function scrub(e){let box=$('track').getBoundingClientRect();go(drag+Math.floor(Math.max(0,Math.min(.99999,(e.clientX-box.left)/box.width))*span))}
 staff.onpointerdown=e=>{drag=origin;staff.setPointerCapture(e.pointerId);scrub(e)}
 staff.onpointermove=e=>{if(drag!==null)scrub(e)}
 staff.onlostpointercapture=()=>drag=null
 function show(html){clearTimeout(openingTimer);pause();$('list').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
-function detail(d){show('<div class="tag">'+when(d)+'</div><h2>'+d[1]+'</h2><p>'+d[2]+'</p>'+'<button onclick="archive()">Ver todo el archivo</button>');if(!frames[d[3]])courseImages(d,$('list'));thumbnail(d,$('list'),true);if(d[3]===20)$('list').insertAdjacentHTML('beforeend','<h3>Premios del documental</h3><p>Según la carta, «Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas como mejor programa televisivo del año en las ediciones de 2001.</p>');if(d[3]===23)$('list').insertAdjacentHTML('beforeend',link('https://www.worldradiohistory.com/Archive-All-Music/Archive-RandR/1990s/1991/RR-1991-05-17.pdf#page=22','Anuncio original de la PRO-790 · pág. 22'))}
+function detail(d){show('<div class="tag">'+when(d)+'</div><h2>'+d[1]+'</h2><p>'+d[2]+'</p>'+'<button onclick="archive()">Ver todo el archivo</button>');courseImages(d,$('list'));if(d[3]===20)$('list').insertAdjacentHTML('beforeend','<h3>Premios del documental</h3><p>Según la carta, «Vargas, el dolor de un pueblo» recibió el Premio Nacional de Periodismo y el Premio Regional del Estado Vargas como mejor programa televisivo del año en las ediciones de 2001.</p>');if(d[3]===23)$('list').insertAdjacentHTML('beforeend',link('https://www.worldradiohistory.com/Archive-All-Music/Archive-RandR/1990s/1991/RR-1991-05-17.pdf#page=22','Anuncio original de la PRO-790 · pág. 22'))}
 $('modal').addEventListener('close',()=>{track.pause()})
 function archive(){
  show('<h3>La mañana · Edvard Grieg</h3><p>Orquesta Sinfónica Nacional Checa para Musopen · Peer Gynt, op. 46, n.º 1. Grabación íntegra, a velocidad natural.</p><p>Las notas son las de la partitura de Grieg: la melodía y el bajo de su reducción para piano (C. F. Peters), sincronizados compás a compás con esta grabación. La línea azul sigue la música en tiempo real.</p><p>Codificación de la partitura: Craig Stuart Sapp, KernScores.</p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg">Musopen · Grabación de dominio público ↗</a><a target="_blank" rel="noopener" href="https://s9.imslp.org/files/imglnks/usimg/4/43/IMSLP88819-PMLP02533-Grieg_Klavierwerke_Band_3_Peters_Op_46_filter.pdf">Partitura de referencia · Peters, 1907 ↗</a><h3>Imágenes</h3><p>Las fotografías marcadas como «Referencia» ilustran los programas, equipos y lugares en los que trabajé; pertenecen a sus autores y cadenas, y se muestran con fines informativos. Las fotos de mi trabajo y de mis proyectos son propias.</p><h3>Proyectos sin fecha precisa</h3><p>Robinson, la gran aventura · Editor sénior en las temporadas Caribe y Patagonia</p><p>¿Quién quiere ser millonario? · Editor sénior para TV Azteca, México</p><p>Noticias del siglo XX · Documental</p><h3>Especiales musicales</h3><p>Venevisión</p><p>Luis Miguel · Ricardo Montaner</p><h3>Producciones y etapas</h3>'+stops.map((s,i)=>i&&s.p===stops[i-1].p?'':'<button onclick="choose('+i+')">'+s.date+' · '+s.title+'</button>').join('')+'<h3>Formación, constancias y reconocimientos</h3>'+docs.map((d,i)=>'<button onclick="detail(docs['+i+'])">'+when(d)+' · '+d[1]+'</button>').join('')+link('https://www.imdb.com/es/name/nm8418281/','Robert Arocha en IMDb'))
@@ -538,7 +452,7 @@ function choose(i){$('modal').close();go(i)}
 $('archive').onclick=archive;$('closeBtn').onclick=()=>$('modal').close()
 window.onresize=draw;document.onvisibilitychange=()=>{if(document.hidden)pause()}
 document.onkeydown=e=>{if(wrap.classList.contains('closed')||$('modal').open||['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)}
-const wrap=$('rollWrap'),cover=$('cover'),inside=$('inside'),paper=$('paper')
+const wrap=$('rollWrap'),cover=$('cover'),inside=$('inside')
 let closingTimer,openingTimer
 const framed=window.parent!==window
 function report(){
@@ -567,7 +481,7 @@ function fold(){
 $('fold').onclick=fold
 cover.onclick=()=>{
  go(0);unfold()
- prepare();track.preload='auto'
+ track.preload='auto'
  openingTimer=setTimeout(()=>{if(!wrap.classList.contains('closed')&&!playing&&!document.hidden&&!$('modal').open)$('play').click()},reduce?0:1150)
 }
 $('reset').onclick=()=>{clearTimeout(openingTimer);go(0)}
