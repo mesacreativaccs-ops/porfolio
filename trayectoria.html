@@ -22,6 +22,9 @@ footer{justify-content:center;margin:32px 2% 0}#play{background:#aaceff;color:#1
 .shot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;cursor:zoom-in;text-decoration:none;border:0;border-radius:0;color:#624a31;flex:0 0 auto;max-width:31%}
 .shot img{display:block;width:clamp(170px,19vw,232px);height:117px;max-width:100%;object-fit:contain;background:#211f1d;box-shadow:0 3px 7px #3c260f35}
 .shot span{font:12px/1.2 Arial;max-width:230px}.shot:hover img,.shot:focus-visible img{outline:2px solid #1665be}
+/* Las fotos aparecen con un fundido suave cuando terminan de cargar */
+.shot img{opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.shot img.ready{opacity:1;transform:none}
+.zoom{animation:appear .5s ease}@keyframes appear{from{opacity:0;transform:scale(.97)}}
 .photos{display:flex;gap:10px;justify-content:center;max-width:37%;flex-shrink:0}.photos .shot{max-width:100%;min-width:0;flex-shrink:1}
 #list .photos{max-width:100%}#list .shot{display:flex;text-align:center;width:auto}#list .shot img{width:100%;height:185px}
 article{min-height:180px}article>div:not(.photos){max-width:65%}article h2{font-size:clamp(23px,3vw,39px)}
@@ -256,7 +259,7 @@ for(const s of stops){
 
 function photoButton(key,label){
  const el=document.createElement('button');el.className='shot'+(key.startsWith('robert')?' personal':'')+(key==='web'?' web':'');el.type='button';el.setAttribute('aria-label','Ampliar · '+label)
- const im=new Image();im.decoding='async';im.src=bank[key][1];im.alt=label
+ const im=new Image();im.decoding='async';im.onload=im.onerror=()=>im.classList.add('ready');im.src=bank[key][1];im.alt=label
  const cap=document.createElement('span');cap.textContent=label
  el.append(im,cap);el.onclick=()=>show('<h3>'+label+'</h3><img alt="" class="zoom" src="'+im.src+'">'+(bank[key][0]?link(bank[key][0],'Consultar fuente'):''))
  return el
