@@ -133,13 +133,17 @@ h3:first-of-type{margin-top:0}
 
 .works{display:grid;gap:2.5rem 2rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .works.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.works.mixed{grid-template-columns:repeat(4,minmax(0,1fr))}
-.works.mixed .wide{grid-column:span 2}
-@media (min-width:801px){.works.mixed .col2{grid-column-start:2}}
+/* Proyectos propios: 8 columnas para que las piezas anchas ocupen la mitad y los 3 verticales queden centrados */
+.works.mixed{grid-template-columns:repeat(8,minmax(0,1fr))}
+.works.mixed>.work{grid-column:span 2}
+.works.mixed .wide{grid-column:span 4}
+@media (min-width:801px){.works.mixed .col2{grid-column:2/span 2}}
 @media (max-width:800px){
   .works,.works.three{grid-template-columns:1fr}
   .works.mixed{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .works.mixed>.work{grid-column:auto}
   .works.mixed .wide{grid-column:1/-1}
+  .works.mixed>.work:not(.wide):last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 1rem)}
 }
 .work{margin:0}
 /* Fichas alineadas por filas: títulos, textos y pies a la misma altura en cada fila */
@@ -395,6 +399,19 @@ footer p{margin:0}
         </figcaption>
       </figure>
       <figure class="work col2">
+        <div class="player" data-video="sigo-en-gratitud" data-preview style="--ar:9/16">
+          <button type="button" aria-label="Play the short film Sigo en gratitud" data-i18n-aria="playGratitud">
+            <picture><source type="image/avif" srcset="../assets/img/sigo-en-gratitud-360.avif 360w, ../assets/img/sigo-en-gratitud-540.avif 540w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/sigo-en-gratitud-540.jpg" srcset="../assets/img/sigo-en-gratitud-360.jpg 360w, ../assets/img/sigo-en-gratitud-540.jpg 540w" sizes="(min-width: 800px) 22vw, 50vw" width="540" height="960" alt="" loading="lazy" decoding="async"></picture>
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <figcaption>
+          <h4>Sigo en gratitud</h4>
+          <p data-i18n="dGratitud">An autobiographical short film made with generative AI: from childhood to lighting, audio, editing and web development. I wrote the script and directed the music and the edit through prompts.</p>
+          <div class="meta"><span data-i18n="mVertical">Vertical 9:16</span><span class="tc">1:28</span></div>
+        </figcaption>
+      </figure>
+      <figure class="work">
         <div class="player" data-video="promo-rrss-ia" data-preview style="--ar:9/16">
           <button type="button" aria-label="Play AI social media promo" data-i18n-aria="playPromo">
             <picture><source type="image/avif" srcset="../assets/img/promo-rrss-ia-360.avif 360w, ../assets/img/promo-rrss-ia-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="../assets/img/promo-rrss-ia-720.jpg" srcset="../assets/img/promo-rrss-ia-360.jpg 360w, ../assets/img/promo-rrss-ia-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>

@@ -127,5 +127,7 @@
  "flowT5": "Publishing and upkeep",
  "flowD5": "I publish on Cloudflare with automatic deployment, optimize images and video, document every project and keep the Spain and Venezuela markets separate, with minimal infrastructure costs.",
  "goDemoEs": "Spain demo",
- "goDemoVe": "Venezuela demo"
+ "goDemoVe": "Venezuela demo",
+ "playGratitud": "Play the short film Sigo en gratitud",
+ "dGratitud": "An autobiographical short film made with generative AI: from childhood to lighting, audio, editing and web development. I wrote the script and directed the music and the edit through prompts."
 }
