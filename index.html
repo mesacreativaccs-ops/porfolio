@@ -132,6 +132,23 @@ h3:first-of-type{margin-top:0}
 
 .works{display:grid;gap:2.5rem 2rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .works.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Experiencia: el cargo más reciente a todo el ancho y el resto en dos columnas, alineados por filas */
+.exp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2rem}
+.exp li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:.25rem;border-top:3px solid var(--line);padding-top:.8rem}
+.exp li.lead{grid-column:1/-1;border-top-color:var(--tc)}
+.exp .yrs{color:var(--tc);font-variant-numeric:tabular-nums;font-size:.9rem}
+.exp h3{margin:0;padding:0;border:0;font-size:1.35rem}
+.exp .org{font-weight:600}
+.exp p{margin:.2rem 0 0;color:var(--muted);max-width:72ch}
+@media (max-width:700px){.exp{grid-template-columns:1fr}}
+/* Recomendaciones: cita y firma alineadas por filas */
+.refs{margin-top:3rem}
+.refs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+.refs-list figure{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:.8rem;margin:0;padding-left:1.1rem;border-left:3px solid var(--tc)}
+.refs-list blockquote{margin:0}.refs-list blockquote p{margin:0;font-size:1.05rem;line-height:1.55}
+.refs-list figcaption strong{display:block}.refs-list figcaption span{color:var(--muted);font-size:.92rem}
+.refs-more{margin:1.25rem 0 0;font-size:.95rem}
+@media (max-width:700px){.refs-list{grid-template-columns:1fr}}
 /* Proyectos propios: 8 columnas para que las piezas anchas ocupen la mitad y los 3 verticales queden centrados */
 .works.mixed{grid-template-columns:repeat(8,minmax(0,1fr))}
 .works.mixed>.work{grid-column:span 2}
@@ -221,6 +238,7 @@ footer p{margin:0}
   <a class="brand" href="#main">Robert Arocha</a>
   <nav aria-label="Secciones" data-i18n-aria="navLabel">
     <ul>
+      <li><a href="#experiencia" data-i18n="navExp">Experiencia</a></li>
       <li><a href="#trabajos" data-i18n="navWork">Trabajos</a></li>
       <li><a href="#trayectoria" data-i18n="navCareer">Trayectoria</a></li>
       <li><a href="#contacto" data-i18n="navContact">Contacto</a></li>
@@ -272,6 +290,31 @@ footer p{margin:0}
     <ul>
       <li>Venevisión</li><li>Discovery Channel</li><li>Space</li><li>TV Azteca</li><li>HBO Latin America</li><li>Sony</li><li>AXN</li><li>E! Entertainment</li><li>DirecTV</li><li>Sun Channel</li>
     </ul>
+  </section>
+
+  <section id="experiencia" class="wrap" aria-labelledby="t-exp">
+    <h2 id="t-exp" data-i18n="expTitle">Experiencia</h2>
+    <ol class="exp">
+      <li class="lead"><span class="yrs" data-i18n="eTltYrs">Julio 2016 – mayo 2021</span><h3 data-i18n="eTltRole">Fundador y gerente del departamento de postproducción</h3><span class="org" data-i18n="eTltOrg">Canal de TV TLT</span><p data-i18n="eTltText">Creé el departamento y dirigí un equipo de ingenieros de audio, coloristas en DaVinci Resolve, editores y postproductores. Supervisé la producción propia (montaje, audio, etalonaje y control de calidad) y adapté series extranjeras: doblaje y reestructuración en episodios con cortes comerciales.</p></li>
+      <li><span class="yrs" data-i18n="eVidYrs">2002–2005 y 2016–2024</span><h3 data-i18n="eVidRole">Director general (autónomo)</h3><span class="org">Videoevents</span><p data-i18n="eVidText">Eventos audiovisuales y producción de contenido audiovisual.</p></li>
+      <li><span class="yrs" data-i18n="eMinYrs">Diciembre 2005 – 2016</span><h3 data-i18n="eMinRole">Editor y asesor audiovisual</h3><span class="org" data-i18n="eMinOrg">MINTUR, Ministerio de Turismo de Venezuela</span><p data-i18n="eMinText">Produje, dirigí y edité el programa Conoce Venezuela y los vídeos oficiales de promoción turística; asesoré en la compra de equipos.</p></li>
+      <li><span class="yrs">2005 – 2015</span><h3 data-i18n="eProRole">Editor senior por proyecto</h3><span class="org" data-i18n="eProOrg">TV Azteca, Discovery Channel, AXN, Sony, HBO y E!</span><p data-i18n="eProText">¿Quién quiere ser millonario? (TV Azteca), The Amazing Race Latinoamérica (Discovery Channel y Space), promociones y especiales de Lost (AXN y Sony), HBO y E! Entertainment.</p></li>
+      <li><span class="yrs" data-i18n="eVenYrs">1987 – diciembre 2004</span><h3 data-i18n="eVenRole">Editor de postproducción</h3><span class="org">Venevisión TV</span><p data-i18n="eVenText">Carrera interna de 17 años: de la iluminación y el audio en directo a editor en Avid Media Composer y Symphony con dirección de postproducción. Robinson, la Gran Aventura, Noticiero Venevisión y Miss Venezuela.</p></li>
+    </ol>
+    <div class="refs">
+      <h3 data-i18n="refsTitle">Recomendaciones</h3>
+      <div class="refs-list">
+        <figure>
+          <blockquote><p data-i18n="qEdu">«Su desempeño en el trabajo es de excelente calidad y es un profesional que colabora y ayuda a sus compañeros. Tenerlo como miembro de un equipo garantiza la ejecución de los proyectos con puntualidad, dedicación y excelencia.»</p></blockquote>
+          <figcaption><strong>Eduardo Ortega</strong><span data-i18n="qEduRole">AV &amp; Television planning, consulting and development. Ocupaba un cargo superior al mío.</span></figcaption>
+        </figure>
+        <figure>
+          <blockquote><p data-i18n="qOmar">«En Venevisión se superó durante todos los años que estuvo laborando allí, pasando por muchas áreas de la operación del vídeo, audio, iluminación y postproducción de audio y vídeo. Demostró su gran talento para aprender y aplicar muy efectivamente sus conocimientos, siendo innovador en cada una de las áreas.»</p></blockquote>
+          <figcaption><strong>Omar Noguera</strong><span data-i18n="qOmarRole">Jefe de Audio y Telefonía en Venevisión. Fue mi supervisor directo.</span></figcaption>
+        </figure>
+      </div>
+      <p class="refs-more"><a href="https://www.linkedin.com/in/robertmauricioarocha/" target="_blank" rel="noopener" data-i18n="refsLink">Recomendaciones completas en LinkedIn (enero de 2025)</a></p>
+    </div>
   </section>
 
   <section id="trabajos" class="wrap" aria-labelledby="t-work">

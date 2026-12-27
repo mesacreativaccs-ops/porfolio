@@ -10,3 +10,10 @@ Los respaldos de la versión anterior están en `E:\CLAUDE APP Y LANDING\CV Y PO
 - `tools/encode.sh`: añadido el vídeo y el modo `movil` con el que se hacen las versiones ligeras (-movil.mp4).
 - Archivos: index.html, en/index.html, tools/textos-en.json, tools/encode.sh, .assetsignore, docs/registro-cambios.md, assets/video/sigo-en-gratitud.mp4, assets/preview/sigo-en-gratitud.mp4, assets/img/sigo-en-gratitud-360/540 (.jpg y .avif).
 - Versión anterior publicada: commit f5b5d06. Respaldo: `2026-12-27 antes del video Sigo en gratitud.zip`.
+- Publicado en los commits cf353db (archivos) y e866929 (`.assetsignore`, para que `docs` no se publique). PageSpeed después: 100 en las cuatro categorías, en móvil y en ordenador.
+
+## 2026-12-27 · Sección «Experiencia» en la portada
+- Nueva sección tras «He editado para», con su enlace en el menú: Canal TLT (2016–2021) destacado a todo el ancho, y Videoevents, MINTUR, trabajos por proyecto (2005–2015) y Venevisión, con los textos del CV. Versión en inglés con los textos del CV en inglés.
+- Recomendaciones de LinkedIn de Eduardo Ortega y Omar Noguera (enero de 2025) bajo la experiencia, con enlace al perfil; sin fotos. En la cita de Omar solo se añadieron tildes y comas; en inglés van traducidas.
+- Archivos: index.html, en/index.html, tools/textos-en.json, docs/registro-cambios.md.
+- Versión anterior publicada: commit e866929.
