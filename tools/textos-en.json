@@ -7,13 +7,11 @@
  "role": "Post-production director and senior video editor",
  "intro": "More than 25 years editing television: reality shows, game shows, multicamera music programs and documentaries for Venevisión, Discovery Channel, TV Azteca, HBO and Sony. Since 2026 I also build websites and web apps with AI. Based in Valladolid, Spain, working for Spain and Latin America.",
  "playReel": "Play demo reel",
- "reelCaption": "Demo reel",
  "chLabel": "Demo reel chapters",
  "chMillo": "Who Wants to Be a Millionaire? (Mexico)",
  "cta": "Email me",
  "avail": "Available for new projects in Valladolid, Madrid or remotely",
  "netLead": "I have edited for",
- "reelDur": "Running time 3 minutes 37 seconds",
  "workTitle": "Work",
  "workLede": "A selection of television, multicamera editing and personal projects. Each video only starts loading when you play it.",
  "grpCorp": "Corporate video",
@@ -156,5 +154,10 @@
  "qOmarRole": "Head of Audio and Telephony at Venevisión. My direct supervisor.",
  "refsLink": "Full recommendations on LinkedIn, in Spanish (January 2025)",
  "cvView": "View CV",
- "cvPdf": "Download CV (PDF)"
+ "cvPdf": "Download CV (PDF)",
+ "reelTabs": "Demo reel versions",
+ "reelShort": "Reel",
+ "reelFull": "Full version",
+ "chLabelFull": "Chapters of the full version",
+ "chMilloFull": "Who Wants to Be a Millionaire? (Mexico)"
 }

@@ -28,3 +28,12 @@ Los respaldos de la versión anterior están en `E:\CLAUDE APP Y LANDING\CV Y PO
 - tools/build-en.py: en /en/ los enlaces van al CV en inglés.
 - Archivos: index.html, en/index.html, cv/index.html, cv/en/index.html, tools/textos-en.json, tools/build-en.py, docs/registro-cambios.md, assets/cv/CV_Robert_Arocha_ES.pdf, assets/cv/CV_Robert_Arocha_EN.pdf.
 - Versión anterior publicada: commit 5ad7f5e. Respaldo: `2026-12-27 antes del enfoque en postproduccion.zip`.
+- Publicado en el commit e2008cc. PageSpeed después: 100 en las cuatro categorías, en móvil y en ordenador.
+
+## 2026-12-27 · Reel corto en la portada
+- Nuevo assets/video/demo-reel-corto.mp4 (1:41, 1280×720, H.264 CRF 26, AAC 128k, 17,5 MB) montado desde el reel completo: título, The Amazing Race (0:06–0:30), Robinson (1:06,8–2:01), Cambia la Ruta (2:43–2:51), ¿Quién quiere ser millonario? (2:57–3:06) y créditos con «Editores: Robert Arocha» (3:33–3:37). Fundidos de 0,3 s, volumen igualado a −19 LUFS. Subtítulos demo-reel-corto.es.vtt sacados de los del reel completo.
+- Monitor de la portada con pestañas «Reel» (1:41) y «Versión completa» (3:37), cada una con sus capítulos; se cambian con clic o con las flechas del teclado. Capítulos en 4 columnas (2 en móvil).
+- Quitadas de tools/textos-en.json las claves sin uso reelCaption y reelDur.
+- Errata «REEEL» corregida a «REEL» en el título animado del reel (fotograma a fotograma, conservando la animación) y en las portadas demo-reel-400/640/800/1280 (.jpg y .avif). El reel completo se volvió a codificar en 2 pasadas a 770 kbps con los mismos parámetros que el anterior (SSIM 0,992 frente al publicado; 24,2 MB). El reel corto se monta desde el reel corregido.
+- Archivos: index.html, en/index.html, tools/textos-en.json, docs/registro-cambios.md, assets/video/demo-reel.mp4, assets/video/demo-reel-corto.mp4, assets/video/demo-reel-corto.es.vtt y las 8 portadas demo-reel-*.
+- Versión anterior publicada: commit e2008cc. Respaldo: `2026-12-27 antes del reel corto.zip`.

@@ -94,7 +94,9 @@ a:hover{color:var(--tc)}
 .intro{color:var(--muted);margin:0;max-width:44ch}
 .avail{display:flex;align-items:center;gap:.6rem;margin:1.25rem 0 0;font-weight:500}
 .tally{width:.7rem;height:.7rem;border-radius:50%;background:#E5483A;box-shadow:0 0 0 3px rgba(229,72,58,.25);flex:none}
-.chapters{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.chapters{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.chapters[hidden]{display:none}
+@media (min-width:560px){.chapters{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .chapters button{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;cursor:pointer;background:var(--panel);padding:.55rem .6rem;font-size:.88rem;line-height:1.3}
 .chapters button:hover{background:#3a3c40}
 .chapters button:focus-visible{outline:3px solid var(--tc);outline-offset:-3px}
@@ -106,6 +108,11 @@ video::cue{background:rgba(0,0,0,.8);color:#fff;line-height:1.35}
 
 .monitor{margin:0;background:var(--panel);padding:.75rem;border:1px solid var(--line)}
 .monitor figcaption{padding:0}
+/* Pestañas del reel: versión corta y completa */
+.reel-tabs{display:flex;gap:.25rem}
+.reel-tabs button{all:unset;box-sizing:border-box;cursor:pointer;padding:.25rem .6rem;border:1px solid var(--line);font-size:.9rem}
+.reel-tabs button[aria-selected=true]{border-color:var(--tc);color:var(--tc)}
+.reel-tabs button:focus-visible{outline:3px solid var(--tc);outline-offset:1px}
 .readout{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem .25rem 0;font-size:.95rem}
 .readout .tc{color:var(--tc);font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:.04em}
 
@@ -277,7 +284,7 @@ footer p{margin:0}
       <p class="cv-links"><a href="cv/" data-i18n="cvView">Ver CV</a><a href="assets/cv/CV_Robert_Arocha_ES.pdf" download data-i18n="cvPdf">Descargar CV (PDF)</a></p>
     </div>
     <figure class="monitor">
-      <div class="player" data-video="demo-reel">
+      <div class="player" id="reel" data-video="demo-reel-corto">
         <button type="button" aria-label="Reproducir demo reel" data-i18n-aria="playReel">
           <picture>
             <source type="image/avif" srcset="assets/img/demo-reel-400.avif 400w, assets/img/demo-reel-640.avif 640w, assets/img/demo-reel-800.avif 800w, assets/img/demo-reel-1280.avif 1280w" sizes="(min-width: 1280px) 734px, (min-width: 960px) calc((100vw - 5.5rem) * 7 / 11 - 1.6rem), calc(100vw - 4.1rem)">
@@ -287,12 +294,24 @@ footer p{margin:0}
         </button>
       </div>
       <figcaption>
-        <div class="readout"><span data-i18n="reelCaption">Demo reel</span><span class="tc" aria-label="Duración 3 minutos 37 segundos" data-i18n-aria="reelDur">00:03:37</span></div>
-        <ol class="chapters" aria-label="Capítulos del demo reel" data-i18n-aria="chLabel">
+        <div class="readout">
+          <div class="reel-tabs" role="tablist" aria-label="Versiones del demo reel" data-i18n-aria="reelTabs">
+            <button type="button" role="tab" aria-selected="true" aria-controls="reel" data-reel="demo-reel-corto" data-ch="ch-corto" data-dur="00:01:41"><span data-i18n="reelShort">Reel</span></button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="reel" data-reel="demo-reel" data-ch="ch-completo" data-dur="00:03:37" tabindex="-1"><span data-i18n="reelFull">Versión completa</span></button>
+          </div>
+          <span class="tc" id="reel-tc">00:01:41</span>
+        </div>
+        <ol class="chapters" id="ch-corto" aria-label="Capítulos del reel" data-i18n-aria="chLabel">
+          <li><button type="button" data-t="3"><span class="tc">00:03</span>The Amazing Race Latinoamérica</button></li>
+          <li><button type="button" data-t="27"><span class="tc">00:27</span>Robinson, la Gran Aventura</button></li>
+          <li><button type="button" data-t="80.6"><span class="tc">01:21</span>Cambia la Ruta</button></li>
+          <li><button type="button" data-t="88.7"><span class="tc">01:29</span><span data-i18n="chMillo">¿Quién quiere ser millonario?</span></button></li>
+        </ol>
+        <ol class="chapters" id="ch-completo" aria-label="Capítulos de la versión completa" data-i18n-aria="chLabelFull" hidden>
           <li><button type="button" data-t="0"><span class="tc">00:00</span>The Amazing Race Latinoamérica</button></li>
           <li><button type="button" data-t="61"><span class="tc">01:01</span>Robinson, la Gran Aventura</button></li>
           <li><button type="button" data-t="147"><span class="tc">02:27</span>Cambia la Ruta</button></li>
-          <li><button type="button" data-t="177"><span class="tc">02:57</span><span data-i18n="chMillo">¿Quién quiere ser millonario?</span></button></li>
+          <li><button type="button" data-t="177"><span class="tc">02:57</span><span data-i18n="chMilloFull">¿Quién quiere ser millonario?</span></button></li>
         </ol>
       </figcaption>
     </figure>
@@ -654,12 +673,12 @@ footer p{margin:0}
       (AV1.has(name) ? `<source src="${BASE}${name}.webm" type='video/webm; codecs="av01.0.08M.10, opus"'>` : "") +
       (MOVIL.has(name) ? `<source src="${BASE}${name}-movil.mp4" media="(max-width: 900px)" type='video/mp4; codecs="avc1.4d401f, mp4a.40.2"'>` : "") +
       `<source src="${BASE}${name}.mp4" type='video/mp4; codecs="avc1.640028, mp4a.40.2"'>`;
-    /* Subtítulos (WebVTT) solo en el reel. Se activan desde el botón CC del reproductor. */
-    if (name === "demo-reel") {
+    /* Subtítulos (WebVTT) solo en los reels. Se activan desde el botón CC del reproductor. */
+    if (name.startsWith("demo-reel")) {
       v.crossOrigin = "anonymous"; // permite cargar la pista también desde la copia local con <base>
       const tr = document.createElement("track");
       tr.kind = "subtitles"; tr.srclang = "es"; tr.label = "Español";
-      tr.src = BASE + "demo-reel.es.vtt";
+      tr.src = BASE + name + ".es.vtt";
       v.append(tr);
     }
     btn.replaceWith(v);
@@ -731,10 +750,33 @@ footer p{margin:0}
       btn.addEventListener("pointerleave", () => { if (pv) pv.pause(); });
     }
   });
+  /* Reel: pestañas «Reel» (1:41) y «Versión completa» (3:37) sobre el mismo monitor, cada una con sus capítulos */
+  const reel = document.getElementById("reel");
+  const tabs = [...document.querySelectorAll(".reel-tabs [role=tab]")];
+  function selectReel(tab) {
+    const v = reel.querySelector("video");
+    if (v) { v.pause(); v.replaceWith(v._facade); }
+    reel.dataset.video = tab.dataset.reel;
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.dataset.ch).hidden = !on;
+    });
+    document.getElementById("reel-tc").textContent = tab.dataset.dur;
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => { if (t.getAttribute("aria-selected") !== "true") selectReel(t); });
+    t.addEventListener("keydown", (e) => {
+      const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!n) return;
+      const next = tabs[(i + n + tabs.length) % tabs.length];
+      next.focus(); next.click();
+    });
+  });
   /* Capítulos del reel */
   document.querySelectorAll(".chapters button").forEach((b) => {
     b.addEventListener("click", () => {
-      const v = mount(document.querySelector('.player[data-video="demo-reel"]'));
+      const v = mount(reel);
       const t = +b.dataset.t;
       const go = () => { v.currentTime = t; v.play().catch(() => {}); };
       if (v.readyState >= 1) go(); else v.addEventListener("loadedmetadata", go, { once: true });
