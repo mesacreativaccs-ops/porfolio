@@ -17,3 +17,14 @@ Los respaldos de la versión anterior están en `E:\CLAUDE APP Y LANDING\CV Y PO
 - Recomendaciones de LinkedIn de Eduardo Ortega y Omar Noguera (enero de 2025) bajo la experiencia, con enlace al perfil; sin fotos. En la cita de Omar solo se añadieron tildes y comas; en inglés van traducidas.
 - Archivos: index.html, en/index.html, tools/textos-en.json, docs/registro-cambios.md.
 - Versión anterior publicada: commit e866929.
+- Publicado en el commit 5ad7f5e. PageSpeed después: 100 en las cuatro categorías, en móvil y en ordenador.
+
+## 2026-12-27 · Enfoque en edición y postproducción, enlaces al CV
+- Porfolio dirigido a departamentos de edición y postproducción, con la web como valor añadido: grupo «Además: webs y apps con IA», introducción en dos líneas, «Cómo trabajo» plegado y fichas web acortadas (sin quitar proyectos ni enlaces).
+- Disponibilidad: «Disponible para nuevos proyectos, en Valladolid, Madrid o remoto».
+- Canal TLT: equipo multidisciplinario de 10 personas, en el porfolio y en el CV (español e inglés, siguen en 2 páginas).
+- Enlaces al CV: botón «CV» en la cabecera, y «Ver CV» y «Descargar CV (PDF)» bajo la disponibilidad y en Contacto. PDF generados desde el CV de la web en assets/cv/ (fechas de Venevisión corregidas: 1991–1993 y 1994–1998).
+- Cabecera: el menú se oculta por debajo de 780 px; corrige un desborde horizontal que ya existía entre 641 y 700 px.
+- tools/build-en.py: en /en/ los enlaces van al CV en inglés.
+- Archivos: index.html, en/index.html, cv/index.html, cv/en/index.html, tools/textos-en.json, tools/build-en.py, docs/registro-cambios.md, assets/cv/CV_Robert_Arocha_ES.pdf, assets/cv/CV_Robert_Arocha_EN.pdf.
+- Versión anterior publicada: commit 5ad7f5e. Respaldo: `2026-12-27 antes del enfoque en postproduccion.zip`.

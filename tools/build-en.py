@@ -108,6 +108,9 @@ out = re.sub(r'(srcset|imagesrcset)="([^"]*)"',
 out = out.replace("url(assets/", "url(../assets/")
 out = sub1(r'const BASE = "assets/video/";', 'const BASE = "../assets/video/";', out)
 out = sub1(r'"assets/preview/"', '"../assets/preview/"', out)
+# El CV enlazado es el inglés, en la web y en PDF
+out = out.replace('href="cv/"', 'href="../cv/en/"')
+out = out.replace("../assets/cv/CV_Robert_Arocha_ES.pdf", "../assets/cv/CV_Robert_Arocha_EN.pdf")
 # La partitura de la trayectoria es la misma página, en inglés con ?lang=en
 out = sub1(r'src="trayectoria.html"', 'src="../trayectoria.html?lang=en"', out)
 

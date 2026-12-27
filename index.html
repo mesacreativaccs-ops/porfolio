@@ -61,15 +61,17 @@ a:hover{color:var(--tc)}
 
 /* Cabecera */
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}
-.top nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.top nav ul{display:flex;gap:clamp(.9rem,1.6vw,1.5rem);list-style:none;margin:0;padding:0}
 .top a{text-decoration:none;font-weight:500}
 .top a:hover{text-decoration:underline}
 .brand{font:700 1.5rem/1 var(--display);letter-spacing:.01em}
-.lang{font:500 .95rem var(--body);background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
-.lang:hover{border-color:var(--tc)}
-@media (max-width:640px){.top nav{display:none}}
+.lang,.cv-top{font:500 .95rem var(--body);background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.lang:hover,.cv-top:hover{border-color:var(--tc)}
+@media (max-width:780px){.top nav{display:none}}
 
 .top-actions{display:flex;gap:.75rem;align-items:center}
+.top-actions a{white-space:nowrap}
+@media (max-width:480px){.top-actions{gap:.35rem}.top-actions a{padding:.4rem .5rem}}
 .cta{font-weight:500;background:var(--tc);color:#1d1e20;padding:.45rem .9rem;text-decoration:none}
 .cta:hover{color:#1d1e20;background:#ffc24f}
 
@@ -132,6 +134,15 @@ h3:first-of-type{margin-top:0}
 
 .works{display:grid;gap:2.5rem 2rem;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .works.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Enlaces al CV, arriba y en Contacto */
+.cv-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:1rem 0 0;font-weight:500}
+.cv-links a{color:var(--text);text-decoration-color:var(--tc);text-underline-offset:.25em}
+.cv-links a:hover{color:var(--tc)}
+/* «Cómo trabajo» en web: plegado, se abre al pulsar */
+.flow-box{margin:0 0 2rem}
+.flow-box summary{cursor:pointer;width:max-content;max-width:100%}
+.flow-box summary::marker{color:var(--tc)}
+.flow-box .flow{margin:.6rem 0 0}
 /* Experiencia: el cargo más reciente a todo el ancho y el resto en dos columnas, alineados por filas */
 .exp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 2rem}
 .exp li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:.25rem;border-top:3px solid var(--line);padding-top:.8rem}
@@ -245,6 +256,7 @@ footer p{margin:0}
     </ul>
   </nav>
   <div class="top-actions">
+    <a class="cv-top" href="cv/" aria-label="Ver CV" data-i18n-aria="cvView">CV</a>
     <a class="cta" href="mailto:robertpostpro@gmail.com?subject=Proyecto%20de%20postproducci%C3%B3n" data-i18n="cta">Escríbeme</a>
     <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   </div>
@@ -261,7 +273,8 @@ footer p{margin:0}
     </div>
     <div class="h-text">
       <p class="intro" data-i18n="intro">Más de 25 años editando televisión: reality shows, concursos, programas musicales multicámara y documentales para Venevisión, Discovery Channel, TV Azteca, HBO y Sony. Desde 2026 también desarrollo páginas y aplicaciones web con IA. Vivo en Valladolid y trabajo para España y Latinoamérica.</p>
-      <p class="avail"><span class="tally" aria-hidden="true"></span><span data-i18n="avail">Disponible para nuevos proyectos, en Valladolid o en remoto</span></p>
+      <p class="avail"><span class="tally" aria-hidden="true"></span><span data-i18n="avail">Disponible para nuevos proyectos, en Valladolid, Madrid o remoto</span></p>
+      <p class="cv-links"><a href="cv/" data-i18n="cvView">Ver CV</a><a href="assets/cv/CV_Robert_Arocha_ES.pdf" download data-i18n="cvPdf">Descargar CV (PDF)</a></p>
     </div>
     <figure class="monitor">
       <div class="player" data-video="demo-reel">
@@ -295,7 +308,7 @@ footer p{margin:0}
   <section id="experiencia" class="wrap" aria-labelledby="t-exp">
     <h2 id="t-exp" data-i18n="expTitle">Experiencia</h2>
     <ol class="exp">
-      <li class="lead"><span class="yrs" data-i18n="eTltYrs">Julio 2016 – mayo 2021</span><h3 data-i18n="eTltRole">Fundador y gerente del departamento de postproducción</h3><span class="org" data-i18n="eTltOrg">Canal de TV TLT</span><p data-i18n="eTltText">Creé el departamento y dirigí un equipo de ingenieros de audio, coloristas en DaVinci Resolve, editores y postproductores. Supervisé la producción propia (montaje, audio, etalonaje y control de calidad) y adapté series extranjeras: doblaje y reestructuración en episodios con cortes comerciales.</p></li>
+      <li class="lead"><span class="yrs" data-i18n="eTltYrs">Julio 2016 – mayo 2021</span><h3 data-i18n="eTltRole">Fundador y gerente del departamento de postproducción</h3><span class="org" data-i18n="eTltOrg">Canal de TV TLT</span><p data-i18n="eTltText">Creé el departamento y dirigí un equipo multidisciplinario de 10 personas: ingenieros de audio, coloristas en DaVinci Resolve, editores y postproductores. Supervisé la producción propia (montaje, audio, etalonaje y control de calidad) y adapté series extranjeras: doblaje y reestructuración en episodios con cortes comerciales.</p></li>
       <li><span class="yrs" data-i18n="eVidYrs">2002–2005 y 2016–2024</span><h3 data-i18n="eVidRole">Director general (autónomo)</h3><span class="org">Videoevents</span><p data-i18n="eVidText">Eventos audiovisuales y producción de contenido audiovisual.</p></li>
       <li><span class="yrs" data-i18n="eMinYrs">Diciembre 2005 – 2016</span><h3 data-i18n="eMinRole">Editor y asesor audiovisual</h3><span class="org" data-i18n="eMinOrg">MINTUR, Ministerio de Turismo de Venezuela</span><p data-i18n="eMinText">Produje, dirigí y edité el programa Conoce Venezuela y los vídeos oficiales de promoción turística; asesoré en la compra de equipos.</p></li>
       <li><span class="yrs">2005 – 2015</span><h3 data-i18n="eProRole">Editor senior por proyecto</h3><span class="org" data-i18n="eProOrg">TV Azteca, Discovery Channel, AXN, Sony, HBO y E!</span><p data-i18n="eProText">¿Quién quiere ser millonario? (TV Azteca), The Amazing Race Latinoamérica (Discovery Channel y Space), promociones y especiales de Lost (AXN y Sony), HBO y E! Entertainment.</p></li>
@@ -481,17 +494,19 @@ footer p{margin:0}
       </figure>
     </div>
 
-    <h3 data-i18n="grpWeb">Webs y apps</h3>
-    <p class="group-intro" data-i18n="webIntro">En 2026 sumé el desarrollo web a la postproducción con el módulo Publicación de páginas web (MF0952_2), cursado en los institutos de formación FOCYL y Training Consulting. Hoy diseño, construyo y publico páginas y aplicaciones web dirigiendo agentes de IA: webs con pedidos y reservas por WhatsApp, panel de gestión para el dueño y un asistente con IA que atiende a los clientes.</p>
-    <h4 class="flow-title" data-i18n="flowTitle">Cómo trabajo</h4>
+    <h3 data-i18n="grpWeb">Además: webs y apps con IA</h3>
+    <p class="group-intro" data-i18n="webIntro">En 2026 sumé a la postproducción el desarrollo web (módulo MF0952_2, en FOCYL y Training Consulting). Diseño y publico webs y aplicaciones dirigiendo agentes de IA.</p>
+    <details class="flow-box">
+    <summary class="flow-title" data-i18n="flowTitle">Cómo trabajo</summary>
     <ol class="flow"><li><strong data-i18n="flowT1">Plan por fases</strong> <span data-i18n="flowD1">Reviso el proyecto, defino el alcance y lo divido en fases (prototipo, versión mínima, ampliaciones). No paso a la siguiente sin la aprobación del cliente.</span></li><li><strong data-i18n="flowT2">Desarrollo dirigido con IA</strong> <span data-i18n="flowD2">Construyo con agentes de IA (Claude Code y Lovable) sobre HTML, CSS, JavaScript y TypeScript, con Supabase como base de datos y Cloudflare para publicar. Reviso cada cambio antes de aceptarlo.</span></li><li><strong data-i18n="flowT3">Control de versiones</strong> <span data-i18n="flowD3">Cada mejora va en su propia rama de GitHub con un pull request, comprobaciones automáticas de seguridad y una Release con número de versión al publicar.</span></li><li><strong data-i18n="flowT4">Pruebas antes de publicar</strong> <span data-i18n="flowD4">Pruebo en navegador real en ordenador, portátil y móvil: que todo funcione, que las fichas queden alineadas, accesibilidad con teclado y rendimiento con Lighthouse y PageSpeed.</span></li><li><strong data-i18n="flowT5">Publicación y mantenimiento</strong> <span data-i18n="flowD5">Publico en Cloudflare con despliegue automático, optimizo imágenes y vídeo, documento cada proyecto y mantengo separados los mercados de España y Venezuela, con costes de infraestructura mínimos.</span></li></ol>
+    </details>
     <div class="works">
       <a class="site" href="https://mesacreativaccs.com/" target="_blank" rel="noopener">
         <span class="site-card"><picture class="phone"><source type="image/avif" srcset="assets/img/mesa-creativa-web.avif"><img src="assets/img/mesa-creativa-web.jpg" width="360" height="680" alt="Portada de mesacreativaccs.com en un móvil" loading="lazy" decoding="async"></picture></span>
         <span class="site-text">
           <span class="site-title" data-i18n="tMesa">Mesa Creativa, webs para negocios</span>
           <span class="site-url">mesacreativaccs.com</span>
-          <span class="site-desc" data-i18n="dMesa">Mi estudio de webs para pequeños negocios de Caracas: catálogos y menús con pedidos por WhatsApp, reservas online, un asistente con IA que responde a los clientes y un panel privado para el dueño, con usuario y contraseña, desde el que gestiona catálogo y precios, pedidos, reservas, la caja diaria con la tasa del BCV, novedades y proveedores, con manual de ayuda incluido.</span>
+          <span class="site-desc" data-i18n="dMesa">Mi estudio de webs para pequeños negocios de Caracas: pedidos y reservas por WhatsApp, asistente con IA y panel privado para el dueño, con la caja diaria a la tasa del BCV.</span>
           <span class="meta"><span data-i18n="mMesa">Diseño y desarrollo web</span><span class="go" data-i18n="goSite">Visitar la web</span></span>
         </span>
       </a>
@@ -500,7 +515,7 @@ footer p{margin:0}
         <span class="site-text">
           <span class="site-title" data-i18n="tMesaEs">Mesa Creativa España, webs y fotografía para restaurantes</span>
           <span class="site-url">mesacreativaccs.com/es</span>
-          <span class="site-desc" data-i18n="dMesaEs">La versión para España de mi estudio, enfocada en hostelería: carta digital con alérgenos en español e inglés, pedidos y reservas por WhatsApp con enlace a Google Calendar, asistente con IA, panel para que el dueño cambie platos y fotos desde el móvil, y fotografía y vídeo gastronómico. Con dos webs de ejemplo, una de ellas con vídeo y retrato del chef.</span>
+          <span class="site-desc" data-i18n="dMesaEs">La versión para España, enfocada en hostelería: carta bilingüe con alérgenos, pedidos y reservas por WhatsApp, asistente con IA, panel para el dueño y fotografía y vídeo gastronómico.</span>
           <span class="meta"><span data-i18n="mMesaEs">Diseño web, fotografía y vídeo</span><span class="go" data-i18n="goSite">Visitar la web</span></span>
         </span>
       </a>
@@ -509,7 +524,7 @@ footer p{margin:0}
         <span class="site-text">
           <a class="site-title stretch" href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener" data-i18n="tCotiza">Cotiza y Cierra, presupuestos por WhatsApp</a>
           <span class="site-url"><a href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener">cotiza-espana.pages.dev</a> · <a href="https://cotiza-venezuela.pages.dev/" target="_blank" rel="noopener">cotiza-venezuela.pages.dev</a></span>
-          <span class="site-desc" data-i18n="dCotiza">Aplicación web que convierte un mensaje desordenado de WhatsApp en un presupuesto claro con los precios del catálogo del propio negocio. Una persona lo revisa y confirma antes de enviarlo. Dos demos independientes: reparaciones del hogar en España (euros e IVA) e imprenta en Venezuela (dólares y bolívares con la tasa del BCV).</span>
+          <span class="site-desc" data-i18n="dCotiza">Convierte un mensaje desordenado de WhatsApp en un presupuesto claro con los precios del negocio; una persona lo revisa antes de enviarlo. Demos para España y Venezuela.</span>
           <span class="meta"><span data-i18n="mCotiza">Aplicación web, 2026</span><span class="links"><a class="go" href="https://cotiza-espana.pages.dev/" target="_blank" rel="noopener" data-i18n="goDemoEs">Demo España</a> <a class="go" href="https://cotiza-venezuela.pages.dev/" target="_blank" rel="noopener" data-i18n="goDemoVe">Demo Venezuela</a></span></span>
         </span>
       </div>
@@ -518,7 +533,7 @@ footer p{margin:0}
         <span class="site-text">
           <span class="site-title" data-i18n="tProsp">Prospector, inteligencia comercial local</span>
           <span class="site-url">caracas-prospector.robertpostpro.workers.dev</span>
-          <span class="site-desc" data-i18n="dProsp">Aplicaciones web que encuentran y ordenan clientes potenciales entre los negocios de una ciudad. Se busca por ciudad, zona, sector y categoría, y cada negocio recibe una puntuación de oportunidad de 0 a 100 según su necesidad, su presencia digital, su actividad comercial, el encaje con lo que se ofrece, el momento y lo fácil que es contactarlo. Separa los datos comprobados de las estimaciones, propone la siguiente acción comercial y sigue cada oportunidad hasta el cierre. Con usuario y contraseña, incluye panel de indicadores, buscador de prospección, ficha de cada empresa con sus señales y evidencias, embudo de oportunidades, análisis por sector y zona, ajustes de la puntuación y manual de uso. Versiones para Caracas, Valladolid y una marca de cosmética profesional en España.</span>
+          <span class="site-desc" data-i18n="dProsp">Inteligencia comercial con acceso por usuario: encuentra negocios por ciudad, zona y sector, los puntúa de 0 a 100 según su oportunidad y propone la siguiente acción comercial. Versiones para Caracas, Valladolid y una marca de cosmética en España.</span>
           <span class="meta"><span data-i18n="mProsp">Aplicación web, 2026</span><span class="go" data-i18n="lProsp">Acceso con usuario</span></span>
         </span>
       </a>
@@ -604,6 +619,7 @@ footer p{margin:0}
       <li data-i18n="cPlace">Valladolid, España</li>
       <li data-i18n="cLangs">Español nativo, inglés B2</li>
     </ul>
+    <p class="cv-links"><a href="cv/" data-i18n="cvView">Ver CV</a><a href="assets/cv/CV_Robert_Arocha_ES.pdf" download data-i18n="cvPdf">Descargar CV (PDF)</a></p>
   </section>
 </main>
 
