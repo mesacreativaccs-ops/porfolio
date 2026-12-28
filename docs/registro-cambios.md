@@ -37,3 +37,10 @@ Los respaldos de la versión anterior están en `E:\CLAUDE APP Y LANDING\CV Y PO
 - Errata «REEEL» corregida a «REEL» en el título animado del reel (fotograma a fotograma, conservando la animación) y en las portadas demo-reel-400/640/800/1280 (.jpg y .avif). El reel completo se volvió a codificar en 2 pasadas a 770 kbps con los mismos parámetros que el anterior (SSIM 0,992 frente al publicado; 24,2 MB). El reel corto se monta desde el reel corregido.
 - Archivos: index.html, en/index.html, tools/textos-en.json, docs/registro-cambios.md, assets/video/demo-reel.mp4, assets/video/demo-reel-corto.mp4, assets/video/demo-reel-corto.es.vtt y las 8 portadas demo-reel-*.
 - Versión anterior publicada: commit e2008cc. Respaldo: `2026-12-27 antes del reel corto.zip`.
+- Publicado en el commit 2918c64. PageSpeed después: 100 en las cuatro categorías, en móvil y en ordenador.
+
+## 2026-12-28 · Vídeos en el navegador interno de apps (LinkedIn)
+- En la app de LinkedIn (Android) ningún vídeo se reproducía: la pantalla completa fallaba o se cerraba sola y la página pausaba el vídeo. Ahora el vídeo empieza antes de pedir la pantalla completa, un error al pedirla no detiene nada, y si el navegador la cierra en menos de 1 s el vídeo sigue sonando dentro de la página.
+- Comprobado simulando 5 comportamientos de navegador (normal, rechaza, lanza error, entra y sale, sin pantalla completa): los tres tipos de vídeo suenan en todos.
+- Archivos: index.html, en/index.html, docs/registro-cambios.md.
+- Versión anterior publicada: commit 2918c64. Respaldo: `2026-12-28 antes del arreglo de videos en apps.zip`.

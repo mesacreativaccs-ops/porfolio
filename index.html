@@ -690,16 +690,19 @@ footer p{margin:0}
   }
 
   /* Pantalla completa al reproducir, en todos los dispositivos. Al terminar se cierra sola, el vídeo
-     vuelve a su portada y la página regresa al punto exacto en el que estaba. */
-  let saved = null, closing = false;
+     vuelve a su portada y la página regresa al punto exacto en el que estaba. Si el navegador no permite
+     la pantalla completa (por ejemplo, el navegador interno de la app de LinkedIn), el vídeo sigue en la página. */
+  let saved = null, closing = false, fsSince = 0;
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
   function full(v) {
     if (fsEl() === v || v.webkitDisplayingFullscreen) return;
     if (!saved) saved = { x: scrollX, y: scrollY };
     const req = v.requestFullscreen || v.webkitRequestFullscreen;
     if (req) {
-      const r = req.call(v, { navigationUI: "hide" });
-      if (r && r.then) r.then(() => landscape(v)).catch(() => {});
+      try {
+        const r = req.call(v, { navigationUI: "hide" });
+        if (r && r.then) r.then(() => landscape(v)).catch(() => {});
+      } catch (e) { saved = null; }
     } else if (v.webkitEnterFullscreen) {
       try { v.webkitEnterFullscreen(); } catch (e) { v.addEventListener("loadedmetadata", () => { try { v.webkitEnterFullscreen(); } catch (e2) {} }, { once: true }); }
     }
@@ -728,12 +731,18 @@ footer p{margin:0}
     setTimeout(() => { closing = false; }, 300);
   }
   /* Si el visitante sale antes de que termine (Esc o el botón del reproductor), se pausa y vuelve a su sitio. */
-  const onFsChange = () => { if (!fsEl() && current && !closing) { if (!current.paused) current.pause(); restore(); } };
+  const onFsChange = () => {
+    if (fsEl()) { fsSince = Date.now(); return; }
+    if (!current || closing) return;
+    if (Date.now() - fsSince < 1000) { saved = null; return; } // el navegador la cerró solo: seguir en la página
+    if (!current.paused) current.pause();
+    restore();
+  };
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
   document.querySelectorAll(".player").forEach((p) => {
     const btn = p.querySelector("button:not(.fs)");
-    btn.addEventListener("click", () => { const v = mount(p); full(v); v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+    btn.addEventListener("click", () => { const v = mount(p); v.play().catch(() => {}); full(v); v.focus({ preventScroll: true }); });
     /* Vista previa muda de 4 s al pasar el ratón: solo se descarga si el visitante la pide. */
     if (canPreview && p.dataset.preview !== undefined) {
       let pv = null;
