@@ -1,9 +1,10 @@
 /*
- * Porfolio: entrega los vídeos por trozos (peticiones Range, respuesta 206).
+ * Porfolio: entrega los vídeos y la música por trozos (peticiones Range, respuesta 206).
  * Los archivos estáticos de Workers devuelven siempre el archivo entero (200) y
- * sin su tamaño; en el móvil eso hacía que el vídeo se cortara con «network error».
- * Este Worker solo se ejecuta para /assets/video/*; el resto de la web se sirve
- * directamente, sin pasar por aquí.
+ * sin su tamaño; en el móvil eso hacía que el vídeo se cortara con «network error»
+ * y que la partitura volviera al principio al reanudarla tras una pausa.
+ * Este Worker solo se ejecuta para /assets/video/* y la música de la partitura
+ * (ver wrangler.jsonc); el resto de la web se sirve directamente, sin pasar por aquí.
  */
 export default {
   async fetch(request, env) {

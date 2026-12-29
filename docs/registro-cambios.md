@@ -44,3 +44,35 @@ Los respaldos de la versión anterior están en `E:\CLAUDE APP Y LANDING\CV Y PO
 - Comprobado simulando 5 comportamientos de navegador (normal, rechaza, lanza error, entra y sale, sin pantalla completa): los tres tipos de vídeo suenan en todos.
 - Archivos: index.html, en/index.html, docs/registro-cambios.md.
 - Versión anterior publicada: commit 2918c64. Respaldo: `2026-12-28 antes del arreglo de videos en apps.zip`.
+- Publicado en el commit 17f2973.
+
+## 2026-12-28 · Ficha suelta montada en el navegador de Xiaomi
+- En móvil con el navegador de Xiaomi, la ficha «Thunderbird» (última, sola y centrada) dejaba un hueco grande y el texto se montaba sobre el pie. Causa probable: ese navegador calcula las filas compartidas (subgrid) con el ancho completo. No se pudo reproducir en Chromium.
+- Esa ficha calcula ahora su propia altura (`display:block;grid-row:auto`), solo hasta 800 px de ancho.
+- Archivos: index.html, en/index.html, docs/registro-cambios.md.
+- Versión anterior publicada: commit 17f2973. Respaldo: `2026-12-28 antes del arreglo ficha Thunderbird (17f2973).zip`.
+- Pendiente: confirmar en el móvil Xiaomi.
+
+## 2026-12-28 · Fichas de webs en vertical en móvil y tableta
+- Hasta 800 px, las 5 fichas de webs muestran el teléfono entero (180 px de ancho, centrado) sin el recuadro 16:9 ni la franja de color. En ordenador no cambia.
+- Archivos: index.html, en/index.html, docs/registro-cambios.md.
+- Se sube junto con el arreglo anterior. Versión anterior: commit 17f2973 (mismo respaldo).
+- Publicado en el commit 946a247.
+
+## 2026-12-28 · Partitura: al reanudar tras una pausa volvía al principio
+- En la tableta (Samsung Galaxy Tab S11+), al pausar la partitura y darle a Reproducir otra vez, la música y la partitura volvían al compás 1. Causa: Cloudflare servía la grabación de Grieg entera, sin peticiones por trozos (Range), y el navegador no podía saltar al punto de la pausa. Reproducido en local con un servidor sin Range (vuelve a 0:02) y corregido con uno que sí las admite (sigue en 0:09).
+- Arreglo: la música de la partitura pasa por el mismo Worker que ya sirve los vídeos por trozos. No cambia nada de la página.
+- Archivos: wrangler.jsonc, worker/index.js, docs/registro-cambios.md.
+- El commit 4899563 subió solo este registro, preparado antes de conocer el commit 946a247, y borró sus dos entradas; quedan restauradas aquí. wrangler.jsonc y worker/index.js se suben ahora.
+- Respaldo: `2026-12-28 antes del arreglo de la partitura.zip`.
+
+## 2026-12-29 · «Remoto» pasa a «teletrabajo»
+- Disponibilidad: «Disponible para nuevos proyectos, en Valladolid, Madrid o en teletrabajo». La versión inglesa no cambia («or remotely»).
+- Archivos: index.html, docs/registro-cambios.md.
+- Se sube junto con el arreglo de la partitura. Versión anterior publicada: commit 4899563. Respaldo: `2026-12-29 antes de teletrabajo y partitura.zip`.
+
+## 2026-12-29 · Trayectoria: Estrenos y Estrellas
+- Nueva ficha en 1998: «Estrenos y Estrellas» (1998–2002 · Magazine), magazine de espectáculos de Noticiero Venevisión con Albani Lozada, editado en Avid Media Composer. Imagen: el logo de Noticiero Venevisión que ya usaba la partitura (no se usan fotos de la presentadora sacadas de internet).
+- Para no desajustar la música (72 fichas, una por compás), se quita la ficha repetida de «El Show de Joselo» de 1990 (sigue en 1988 y 1989). Los pies de foto que van por posición se corrigieron; las otras 71 fichas muestran lo mismo que antes, en español y en inglés.
+- Archivos: trayectoria.html, docs/registro-cambios.md.
+- Se sube junto con los dos cambios anteriores. Versión anterior publicada: commit 4899563 (mismo respaldo).
