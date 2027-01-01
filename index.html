@@ -120,8 +120,9 @@ video::cue{background:rgba(0,0,0,.8);color:#fff;line-height:1.35}
 .player{position:relative;aspect-ratio:var(--ar,16/9);background:#000;overflow:hidden}
 .player button{all:unset;position:absolute;inset:0;cursor:pointer;display:block}
 .player .pv{position:absolute;inset:0;pointer-events:none}
-.player picture,.player img,.player video{width:100%;height:100%;object-fit:var(--fit,cover);display:block}
+.player picture,.player img,.player video,.player iframe{width:100%;height:100%;object-fit:var(--fit,cover);display:block}
 .player video{object-fit:contain;background:#000}
+.player iframe{border:0}
 .player video:fullscreen{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
 .player video:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
 .player .play{position:absolute;left:50%;top:50%;width:4.5rem;height:4.5rem;translate:-50% -50%;border-radius:50%;background:rgba(20,21,23,.72);border:2px solid var(--text);transition:background-color .15s,border-color .15s}
@@ -171,7 +172,6 @@ h3:first-of-type{margin-top:0}
 .works.mixed{grid-template-columns:repeat(8,minmax(0,1fr))}
 .works.mixed>.work{grid-column:span 2}
 .works.mixed .wide{grid-column:span 4}
-@media (min-width:801px){.works.mixed .col2{grid-column:2/span 2}}
 @media (max-width:800px){
   .works,.works.three{grid-template-columns:1fr}
   .works.mixed{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -476,7 +476,7 @@ footer p{margin:0}
           <div class="meta"><span data-i18n="mFoto">Proyecto fotográfico</span><span class="tc">1:19</span></div>
         </figcaption>
       </figure>
-      <figure class="work col2">
+      <figure class="work">
         <div class="player" data-video="sigo-en-gratitud" data-preview style="--ar:9/16">
           <button type="button" aria-label="Reproducir el cortometraje Sigo en gratitud" data-i18n-aria="playGratitud">
             <picture><source type="image/avif" srcset="assets/img/sigo-en-gratitud-360.avif 360w, assets/img/sigo-en-gratitud-540.avif 540w" sizes="(min-width: 800px) 22vw, 50vw"><img src="assets/img/sigo-en-gratitud-540.jpg" srcset="assets/img/sigo-en-gratitud-360.jpg 360w, assets/img/sigo-en-gratitud-540.jpg 540w" sizes="(min-width: 800px) 22vw, 50vw" width="540" height="960" alt="" loading="lazy" decoding="async"></picture>
@@ -487,6 +487,19 @@ footer p{margin:0}
           <h4>Sigo en gratitud</h4>
           <p data-i18n="dGratitud">Cortometraje autobiográfico creado con IA generativa: de la infancia a la iluminación, el audio, la edición y el desarrollo web. Escribí el guion y dirigí con prompts la música y el montaje.</p>
           <div class="meta"><span data-i18n="mVertical">Vertical 9:16</span><span class="tc">1:28</span></div>
+        </figcaption>
+      </figure>
+      <figure class="work">
+        <div class="player" data-youtube="vlX2ez6Q8dQ" style="--ar:9/16">
+          <button type="button" aria-label="Reproducir en YouTube la historia El valor no avisa" data-i18n-aria="playValor">
+            <picture><source type="image/avif" srcset="assets/img/el-valor-no-avisa-360.avif 360w, assets/img/el-valor-no-avisa-720.avif 720w" sizes="(min-width: 800px) 22vw, 50vw"><img src="assets/img/el-valor-no-avisa-720.jpg" srcset="assets/img/el-valor-no-avisa-360.jpg 360w, assets/img/el-valor-no-avisa-720.jpg 720w" sizes="(min-width: 800px) 22vw, 50vw" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <figcaption>
+          <h4>El valor no avisa</h4>
+          <p data-i18n="dValor">Historia real contada con IA generativa: el amerizaje del vuelo 1549 en el río Hudson. Escribí el guion, dirigí con prompts la música y el montaje, y lo postproduje en Premiere Pro.</p>
+          <div class="meta"><span data-i18n="mShorts">YouTube · 9:16</span><span class="tc">1:26</span></div>
         </figcaption>
       </figure>
       <figure class="work">
@@ -744,8 +757,22 @@ footer p{margin:0}
   };
   document.addEventListener("fullscreenchange", onFsChange);
   document.addEventListener("webkitfullscreenchange", onFsChange);
+  /* Historias de YouTube: el reproductor de YouTube (sin cookies) solo se carga al pulsar la portada. */
+  function mountYouTube(p) {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + p.dataset.youtube + "?autoplay=1&rel=0&playsinline=1";
+    f.title = p.querySelector("button").getAttribute("aria-label").replace(/^\S+\s/, "");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    p.querySelector("button").replaceWith(f);
+    /* Como los demás vídeos: se abre a pantalla completa (si el navegador lo permite) y se queda en la página al salir. */
+    const req = f.requestFullscreen || f.webkitRequestFullscreen;
+    if (req) try { const r = req.call(f); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    f.focus({ preventScroll: true });
+  }
   document.querySelectorAll(".player").forEach((p) => {
     const btn = p.querySelector("button:not(.fs)");
+    if (p.dataset.youtube) { btn.addEventListener("click", () => mountYouTube(p), { once: true }); return; }
     btn.addEventListener("click", () => { const v = mount(p); v.play().catch(() => {}); full(v); v.focus({ preventScroll: true }); });
     /* Vista previa muda de 4 s al pasar el ratón: solo se descarga si el visitante la pide. */
     if (canPreview && p.dataset.preview !== undefined) {

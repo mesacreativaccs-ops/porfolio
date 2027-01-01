@@ -76,3 +76,11 @@ Los respaldos de la versión anterior están en `E:\CLAUDE APP Y LANDING\CV Y PO
 - Para no desajustar la música (72 fichas, una por compás), se quita la ficha repetida de «El Show de Joselo» de 1990 (sigue en 1988 y 1989). Los pies de foto que van por posición se corrigieron; las otras 71 fichas muestran lo mismo que antes, en español y en inglés.
 - Archivos: trayectoria.html, docs/registro-cambios.md.
 - Se sube junto con los dos cambios anteriores. Versión anterior publicada: commit 4899563 (mismo respaldo).
+- Publicado en el commit 08ff732. Robert comprobó el 29-12-2026 que, en la tableta, la partitura sigue desde el punto de la pausa.
+
+## 2027-01-01 · Primera historia de YouTube: «El valor no avisa»
+- Nueva ficha vertical «El valor no avisa» (1:26), el primer Short del canal de YouTube de Robert (vlX2ez6Q8dQ). Se ve como las demás fichas, con portada propia (assets/img/el-valor-no-avisa-360/720, .jpg y .avif), pero el vídeo se reproduce desde YouTube, sin compresión nuestra.
+- El reproductor de YouTube (youtube-nocookie.com) solo se carga al pulsar la portada: antes, la página no pide nada a YouTube (comprobado en móvil, tableta y ordenador), así que no afecta a la carga ni a Lighthouse. Al pulsar se abre a pantalla completa, si el navegador lo permite.
+- Las cuatro fichas verticales ocupan ahora una fila completa en el ordenador (se quita el desplazamiento .col2) y dos filas de dos en el móvil. Alineación comprobada a 1400, 1000 y 390 px, en español y en inglés.
+- Archivos: index.html, en/index.html, tools/textos-en.json, las 4 imágenes de portada, docs/registro-cambios.md.
+- Versión anterior publicada: commit 08ff732. Respaldo: `2027-01-01 antes de El valor no avisa.zip`.

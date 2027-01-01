@@ -159,5 +159,8 @@
  "reelShort": "Reel",
  "reelFull": "Full version",
  "chLabelFull": "Chapters of the full version",
- "chMilloFull": "Who Wants to Be a Millionaire? (Mexico)"
+ "chMilloFull": "Who Wants to Be a Millionaire? (Mexico)",
+ "playValor": "Play on YouTube the story El valor no avisa",
+ "dValor": "A true story told with generative AI: the landing of Flight 1549 on the Hudson River. I wrote the script, directed the music and the edit through prompts, and did the post-production in Premiere Pro.",
+ "mShorts": "YouTube · 9:16"
 }
